@@ -211,7 +211,7 @@
       font-weight: 800;
       color: #f1f5ff;
       outline: none;
-      max-width: 210px;
+      max-width: 220px;
     }
 
     /* 메인 콘텐츠 */
@@ -1593,7 +1593,7 @@
 
       <!-- 삼선 메뉴 내부 백서 100선 바로 열람 박스 -->
       <div class="drawer-wp-box" id="drawerWhitepaperBox">
-        <div class="drawer-100-title">📘 삼선 내 백서 100선 (1~100조)</div>
+        <div class="drawer-100-title" id="drawerWpBoxTitle">📘 삼선 내 백서 100선 (1~100조)</div>
         <input type="text" class="field-input" id="drawerWpFilterInput" placeholder="백서 1~100 검색..." style="padding:8px 10px; font-size:12px;" />
         <div class="drawer-wp-list" id="drawerWpList"></div>
       </div>
@@ -1928,16 +1928,26 @@
         if (idx === 3) return { pack: I18N_MAP.ja, langCode: "ja", name: rawLabel };
 
         const base = I18N_MAP.en;
+        const cleanLang = rawLabel.replace(/^\d+\.\s*/, "");
         return {
           langCode: "en",
           name: rawLabel,
           pack: {
             ...base,
-            heroHeadline: `[${rawLabel}] ${base.heroHeadline}`,
-            secDashboard: `[${rawLabel}] ${base.secDashboard}`,
-            secNodes: `[${rawLabel}] ${base.secNodes}`,
-            secRates: `[${rawLabel}] ${base.secRates}`,
-            asiTitle: `🤖 ASI · Bbini (${rawLabel})`
+            heroHeadline: `[${cleanLang}] ${base.heroHeadline}`,
+            heroMeta: `[${cleanLang}] ${base.heroMeta}`,
+            secDashboard: `[${cleanLang}] ${base.secDashboard}`,
+            profitSplit: `[${cleanLang}] ${base.profitSplit}`,
+            totalAssetLabel: `[${cleanLang}] ${base.totalAssetLabel}`,
+            piAssetLabel: `[${cleanLang}] ${base.piAssetLabel}`,
+            liveInterestLabel: `[${cleanLang}] ${base.liveInterestLabel}`,
+            secNodes: `[${cleanLang}] ${base.secNodes}`,
+            secRates: `[${cleanLang}] ${base.secRates}`,
+            secAsiRates: `[${cleanLang}] ${base.secAsiRates}`,
+            asiTitle: `🤖 ASI · Bbini (${cleanLang})`,
+            socialTitle: `📺 YouTube & TikTok (${cleanLang})`,
+            qrTitle: `📱 HKWB QR (${cleanLang})`,
+            drawerMenu: `HKWB · ${cleanLang}`
           }
         };
       }
@@ -2721,11 +2731,13 @@
         showToast("HKWB QR코드 · https://hkwb.world (추천인: ljw2358)");
       });
 
-      headerLangSelect.addEventListener("change", () => {
+      function handleLangChange() {
         const idx = parseInt(headerLangSelect.value, 10) || 0;
         applyLanguage(idx);
         showToast(`언어 전환: ${LANG_OPTIONS[idx]}`);
-      });
+      }
+      headerLangSelect.addEventListener("change", handleLangChange);
+      headerLangSelect.addEventListener("input", handleLangChange);
 
       renderEntryPatternDots();
       populateTermSelect();
