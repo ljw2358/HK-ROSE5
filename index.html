@@ -60,7 +60,7 @@
       position: relative;
     }
 
-    /* 상단 헤더 */
+    /* 상단 헤더 (1차 잠금 제거 완료) */
     .top-header {
       position: sticky;
       top: 0;
@@ -101,23 +101,17 @@
       text-shadow: 0 0 18px rgba(247, 201, 39, 0.25);
     }
 
-    .lock-pill {
+    .header-sub-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
+      padding: 7px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(34, 42, 74, 0.88);
-      border: 1px solid rgba(130, 150, 235, 0.35);
-      font-size: 13px;
-      font-weight: 700;
-      color: #e6ecff;
-    }
-
-    .lock-pill.unlocked {
-      background: rgba(22, 101, 52, 0.45);
-      border-color: rgba(74, 222, 128, 0.6);
-      color: #86efac;
+      background: rgba(26, 36, 74, 0.85);
+      border: 1px solid rgba(130, 150, 235, 0.32);
+      font-size: 12px;
+      font-weight: 800;
+      color: #cbd5e1;
     }
 
     /* 메인 콘텐츠 */
@@ -848,13 +842,13 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 상단 헤더 -->
+    <!-- 상단 헤더 (1차 잠금 없음) -->
     <header class="top-header">
       <div class="header-left">
         <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="메뉴 열기">≡</button>
         <div class="brand-title">HKWB</div>
       </div>
-      <button type="button" class="lock-pill" id="lockToggleBtn">🔒 1차 잠금</button>
+      <div class="header-sub-pill">hkwb.world · ljw2358</div>
     </header>
 
     <div class="toast-banner" id="toastBanner"></div>
@@ -1144,7 +1138,7 @@
     <aside class="drawer-panel">
       <div class="drawer-top-bar">
         <div class="brand-title">HKWB 메뉴</div>
-        <button type="button" class="lock-pill" id="closeDrawerBtn">✕ 닫기</button>
+        <button type="button" class="header-sub-pill" id="closeDrawerBtn">✕ 닫기</button>
       </div>
       <div class="hero-meta-line">추천인: ljw2358 · support@hkwb.world</div>
 
@@ -1188,7 +1182,6 @@
   <script>
     (function () {
       const state = {
-        locked: true,
         baseKrw: 12840000,
         piBalance: 11778.8954,
         liveInterestKrw: 482658.1952,
@@ -1205,7 +1198,7 @@
         showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
       }
 
-      // 언어 목록 생성 (기본 60개 + 확장 230개국 이상 지원)
+      // 언어 목록 생성
       const LANG_BASE = [
         "1. 한국어", "2. English", "3. 中文 (简体)", "4. 日本語", "5. Español",
         "6. Français", "7. Deutsch", "8. العربية", "9. Русский", "10. Português",
@@ -1259,21 +1252,6 @@
             " π";
         }
       }, 1000);
-
-      // 1차 잠금 토글
-      const lockBtn = document.getElementById("lockToggleBtn");
-      lockBtn.addEventListener("click", () => {
-        state.locked = !state.locked;
-        if (state.locked) {
-          lockBtn.textContent = "🔒 1차 잠금";
-          lockBtn.classList.remove("unlocked");
-          showToast("1차 잠금 상태가 활성화되었습니다.");
-        } else {
-          lockBtn.textContent = "🔓 1차 해제";
-          lockBtn.classList.add("unlocked");
-          showToast("1차 잠금이 해제되었습니다.");
-        }
-      });
 
       // 탭 전환
       const navBtns = document.querySelectorAll(".nav-tab-btn");
