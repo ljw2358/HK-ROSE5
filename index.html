@@ -82,6 +82,7 @@
       z-index: 65;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       padding: 4px 8px;
       border-radius: 12px;
       background: rgba(8, 14, 36, 0.98);
@@ -93,8 +94,8 @@
     .lang-select {
       position: relative;
       z-index: 66;
-      min-width: 120px;
-      max-width: 190px;
+      min-width: 126px;
+      max-width: 195px;
       padding: 6px 10px;
       border-radius: 9px;
       border: 1px solid rgba(255, 212, 59, 0.5);
@@ -269,7 +270,7 @@
       text-align: left;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.04);
       color: var(--text);
       cursor: pointer;
@@ -307,8 +308,8 @@
       text-align: left;
       padding: 9px 11px;
       border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(16, 27, 66, 0.95);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      background: rgba(16, 27, 66, 0.96);
       color: var(--text);
       font-size: 11.5px;
       font-weight: 800;
@@ -316,7 +317,7 @@
     }
     .wp-sub-btn:hover {
       border-color: var(--gold-bright);
-      background: rgba(255, 212, 59, 0.14);
+      background: rgba(255, 212, 59, 0.16);
       color: var(--gold-bright);
     }
 
@@ -681,8 +682,8 @@
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
-      z-index: 200;
+      background: rgba(0, 0, 0, 0.84);
+      z-index: 9999;
       display: none;
       align-items: center;
       justify-content: center;
@@ -691,22 +692,24 @@
     .modal-bg.open { display: flex; }
 
     .modal-card {
-      width: min(780px, 96vw);
+      width: min(820px, 96vw);
       max-height: 86vh;
       background: #0c1536;
-      border: 1px solid var(--gold);
+      border: 2px solid var(--gold);
       border-radius: 18px;
       padding: 20px;
       display: flex;
       flex-direction: column;
       gap: 12px;
       overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
     }
 
     .modal-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       padding-bottom: 10px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
@@ -719,6 +722,7 @@
       color: var(--text);
       line-height: 1.65;
       white-space: pre-line;
+      padding-right: 4px;
     }
 
     .modal-foot {
@@ -1247,6 +1251,82 @@
         bRateLbl: "Rates",
         bBankLbl: "Bank",
         bGlassesLbl: "Glasses"
+      },
+      ja: {
+        heroTitle: "人類と技術が共存する次世代デジタル金融",
+        refCodeLabel: "紹介コード:",
+        domainLabel: "公式ドメイン:",
+        dashTitle: "個人資産ダッシュボード",
+        allocBadge: "純利益配分: UBI 30% · 運営費 30% · HK社会財団 30%",
+        totAssetLabel: "統合推定資産",
+        piHoldLabel: "Pi連動資産",
+        accIntLabel: "リアルタイム累計利息",
+        tenTitle: "10大分散連動ネットワーク",
+        reliefBadge: "救援パートナー: 国境なき医師団 · セーブ・ザ・チルドレン · UNHCR",
+        ratesTitle: "期間別金利",
+        asiRateBadge: "ASIビニ毎時金利公示 · 中途解約 2% 適用",
+        supportTitle: "ASIコンサルティング & カスタマーセンター ビニ",
+        bHomeLbl: "ホーム",
+        bRateLbl: "金利",
+        bBankLbl: "銀行",
+        bGlassesLbl: "グラスフォン"
+      },
+      "zh-CN": {
+        heroTitle: "人类与技术共存的新一代数字金融",
+        refCodeLabel: "推荐码:",
+        domainLabel: "官方网站:",
+        dashTitle: "个人资产仪表板",
+        allocBadge: "净利润分配: UBI 30% · 运营费 30% · HK社会基金会 30%",
+        totAssetLabel: "综合估算资产",
+        piHoldLabel: "Pi联动资产",
+        accIntLabel: "实时累计利息",
+        tenTitle: "十大分布式联动网络",
+        reliefBadge: "救援伙伴: 无国界医生 · 救助儿童会 · 联合国难民署",
+        ratesTitle: "期限利率",
+        asiRateBadge: "ASI比尼每小时公布利率 · 提前解约适用 2%",
+        supportTitle: "ASI咨询 & 客服中心 比尼",
+        bHomeLbl: "首页",
+        bRateLbl: "利率",
+        bBankLbl: "银行",
+        bGlassesLbl: "眼镜手机"
+      },
+      "zh-TW": {
+        heroTitle: "人類與技術共存的新一代數位金融",
+        refCodeLabel: "推薦碼:",
+        domainLabel: "官方網域:",
+        dashTitle: "個人資產儀表板",
+        allocBadge: "淨利分配: UBI 30% · 營運費 30% · HK社會基金會 30%",
+        totAssetLabel: "綜合估算資產",
+        piHoldLabel: "Pi連動資產",
+        accIntLabel: "即時累計利息",
+        tenTitle: "十大分散式連動網路",
+        reliefBadge: "救援夥伴: 無國界醫生 · 救助兒童會 · 聯合國難民署",
+        ratesTitle: "期間利率",
+        asiRateBadge: "ASI比尼每小時公告利率 · 提前解約適用 2%",
+        supportTitle: "ASI諮詢 & 客服中心 比尼",
+        bHomeLbl: "首頁",
+        bRateLbl: "利率",
+        bBankLbl: "銀行",
+        bGlassesLbl: "眼鏡手機"
+      },
+      de: {
+        heroTitle: "Digitale Finanzwelt der nächsten Generation, in der Mensch und Technologie koexistieren",
+        refCodeLabel: "Empfehlungscode:",
+        domainLabel: "Offizielle Domain:",
+        dashTitle: "Persönliches Vermögens-Dashboard",
+        allocBadge: "Nettogewinn: UBI 30% · Betrieb 30% · HK Sozialstiftung 30%",
+        totAssetLabel: "Geschätztes Gesamtvermögen",
+        piHoldLabel: "Verknüpftes Pi-Guthaben",
+        accIntLabel: "Laufende Zinsen in Echtzeit",
+        tenTitle: "10 Verteilte Netzwerkmodule",
+        reliefBadge: "Hilfspartner: Ärzte ohne Grenzen · Save the Children · UNHCR",
+        ratesTitle: "Laufzeit-Zinssätze",
+        asiRateBadge: "Stündliche Zinsmitteilung durch ASI Bini · 2% Vorzeitige Kündigung",
+        supportTitle: "ASI Beratung & Kundencenter Bini",
+        bHomeLbl: "Start",
+        bRateLbl: "Zinsen",
+        bBankLbl: "Bank",
+        bGlassesLbl: "Brillen-Phone"
       }
     };
 
@@ -1276,12 +1356,15 @@
       })}`;
     }
 
-    function applyLocaleTexts(code) {
+    function applyLocaleTexts(code, name) {
       const dict = UI_LOCALE_TEXT[code] || UI_LOCALE_TEXT.ko;
       Object.entries(dict).forEach(([id, val]) => {
         const el = document.getElementById(id);
         if (el) el.textContent = val;
       });
+      if (!UI_LOCALE_TEXT[code] && name) {
+        document.getElementById("heroTitle").textContent = `${UI_LOCALE_TEXT.ko.heroTitle} (${name})`;
+      }
     }
 
     function updateMemberGreetingBanner() {
@@ -1446,7 +1529,7 @@
       langIdx = Number(e.target.value) || 0;
       const chosen = LANGS[langIdx] || LANGS[0];
       document.documentElement.lang = chosen.code;
-      applyLocaleTexts(chosen.code);
+      applyLocaleTexts(chosen.code, chosen.name);
       rebuildChat();
     });
 
@@ -1479,6 +1562,7 @@
         bigModalLink.style.display = "none";
       }
       bigModalBg.classList.add("open");
+      bigModalBody.scrollTop = 0;
     }
 
     function closeBigModal() {
@@ -1539,7 +1623,8 @@
         headBtn.type = "button";
         headBtn.style.cssText = "all:unset; cursor:pointer; display:flex; flex-direction:column; gap:5px; width:100%;";
         headBtn.innerHTML = `<div class="drawer-item-head"><span>${item.title}</span><span>›</span></div><div class="drawer-item-body">${item.body}</div>`;
-        headBtn.onclick = () => {
+        headBtn.onclick = (ev) => {
+          ev.stopPropagation();
           closeDrawer();
           openNavigatorDocument(item.key);
         };
@@ -1571,7 +1656,8 @@
         btn.type = "button";
         btn.className = "drawer-card";
         btn.innerHTML = `<div class="drawer-item-head"><span>${hub.title}</span><span>✦</span></div><div class="drawer-item-body">${hub.body}</div>`;
-        btn.onclick = () => {
+        btn.onclick = (ev) => {
+          ev.stopPropagation();
           closeDrawer();
           openBigModal(hub.title, hub.body, hub.url || "");
         };
