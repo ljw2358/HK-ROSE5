@@ -10,7 +10,6 @@
       --bg-grad-top: #180838;
       --bg-grad-mid: #0c0622;
       --card-bg: #111b3d;
-      --card-bg-2: #15214a;
       --card-border: rgba(124, 148, 255, 0.22);
       --card-border-gold: rgba(246, 200, 68, 0.72);
       --text-main: #f4f6ff;
@@ -19,8 +18,6 @@
       --accent-yellow-soft: rgba(247, 201, 39, 0.16);
       --accent-blue: #38bdf8;
       --accent-green: #22c55e;
-      --accent-purple: #7c3aed;
-      --danger: #ef4444;
       --radius-xl: 22px;
       --radius-lg: 18px;
       --radius-md: 14px;
@@ -646,12 +643,12 @@
       line-height: 1.1;
     }
 
-    /* 사이드 드로어 */
+    /* 사이드 드로어 (100개 항목 포함) */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.68);
+      background: rgba(0, 0, 0, 0.72);
       display: none;
     }
 
@@ -660,16 +657,23 @@
     }
 
     .drawer-panel {
-      width: 82%;
-      max-width: 340px;
+      width: 88%;
+      max-width: 380px;
       height: 100%;
       background: #0d1430;
       border-right: 1px solid rgba(124, 148, 255, 0.3);
-      padding: 20px 16px;
+      padding: 18px 14px 30px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       overflow-y: auto;
+    }
+
+    .drawer-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .drawer-item-btn {
@@ -678,12 +682,64 @@
       padding: 12px 14px;
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.05);
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: #f1f5f9;
     }
 
-    /* 모달 (6포즈 얼굴인식 & 신분증 등록 / 1차 잠금 안내) */
+    .drawer-100-box {
+      background: #080e24;
+      border: 1px solid rgba(247, 201, 39, 0.32);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .drawer-100-title {
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--accent-yellow);
+    }
+
+    .drawer-100-list {
+      max-height: 320px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .hundred-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(21, 33, 74, 0.85);
+      border: 1px solid rgba(124, 148, 255, 0.18);
+      font-size: 12px;
+      font-weight: 700;
+      color: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hundred-item-btn:active {
+      background: rgba(247, 201, 39, 0.18);
+      border-color: var(--accent-yellow);
+    }
+
+    .hundred-tag {
+      font-size: 11px;
+      color: var(--accent-blue);
+      white-space: nowrap;
+    }
+
+    /* 모달 (6포즈 얼굴인식 & 신분증 등록) */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1059,18 +1115,7 @@
     <div class="bottom-dock">
       <div class="lang-bar">
         <span class="lang-bar-label">🌐 60 LANGS</span>
-        <select class="lang-bar-select" id="langSelect" aria-label="언어 선택">
-          <option value="1. 한국어" selected>1. 한국어</option>
-          <option value="2. English">2. English</option>
-          <option value="3. 中文 (简体)">3. 中文 (简体)</option>
-          <option value="4. 日本語">4. 日本語</option>
-          <option value="5. Español">5. Español</option>
-          <option value="6. Français">6. Français</option>
-          <option value="7. Deutsch">7. Deutsch</option>
-          <option value="8. العربية">8. العربية</option>
-          <option value="9. Русский">9. Русский</option>
-          <option value="10. Português">10. Português</option>
-        </select>
+        <select class="lang-bar-select" id="langSelect" aria-label="언어 선택"></select>
       </div>
 
       <nav class="bottom-tabs" aria-label="하단 메뉴">
@@ -1094,17 +1139,27 @@
     </div>
   </div>
 
-  <!-- 햄버거 드로어 -->
+  <!-- 햄버거 드로어 (100개 항목 포함) -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer-panel">
-      <div class="brand-title">HKWB 메뉴</div>
+      <div class="drawer-top-bar">
+        <div class="brand-title">HKWB 메뉴</div>
+        <button type="button" class="lock-pill" id="closeDrawerBtn">✕ 닫기</button>
+      </div>
       <div class="hero-meta-line">추천인: ljw2358 · support@hkwb.world</div>
+
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-home">🏠 홈 · 자산 대시보드</button>
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-rates">📈 기간별 이율 &amp; ASI 삐니</button>
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-bank">🏛️ 은행 (COMING SOON)</button>
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-glasses">👓 안경폰 (COMING SOON)</button>
       <button type="button" class="drawer-item-btn" id="drawerKycBtn">🪪 6포즈 얼굴인식 &amp; 신분증 등록</button>
-      <button type="button" class="modal-btn-secondary" id="closeDrawerBtn">닫기</button>
+
+      <!-- 햄버거 메뉴 내 100개 항목 리스트 -->
+      <div class="drawer-100-box">
+        <div class="drawer-100-title">📋 100대 분산 연동 · 허브 · 글로벌 항목 (1~100)</div>
+        <input type="text" class="field-input" id="hundredFilterInput" placeholder="1~100 항목 검색..." style="padding:10px 12px; font-size:13px;" />
+        <div class="drawer-100-list" id="hundredItemList"></div>
+      </div>
     </aside>
   </div>
 
@@ -1149,6 +1204,42 @@
         clearTimeout(showToast._t);
         showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
       }
+
+      // 언어 목록 생성 (기본 60개 + 확장 230개국 이상 지원)
+      const LANG_BASE = [
+        "1. 한국어", "2. English", "3. 中文 (简体)", "4. 日本語", "5. Español",
+        "6. Français", "7. Deutsch", "8. العربية", "9. Русский", "10. Português",
+        "11. 中文 (繁體)", "12. हिन्दी", "13. Bahasa Indonesia", "14. Tiếng Việt", "15. ไทย",
+        "16. Türkçe", "17. Italiano", "18. Polski", "19. Nederlands", "20. Svenska",
+        "21. Norsk", "22. Dansk", "23. Suomi", "24. עברית", "25. فارسی",
+        "26. اردو", "27. বাংলা", "28. தமிழ்", "29. తెలుగు", "30. मराठी",
+        "31. ગુજરાતી", "32. ಕನ್ನಡ", "33. മലയാളം", "34. ਪੰਜਾਬੀ", "35. ខ្មែរ",
+        "36. ລາວ", "37. မြန်မာ", "38. Монгол", "39. Қазақ", "40. Oʻzbek",
+        "41. Українська", "42. Čeština", "43. Magyar", "44. Română", "45. Ελληνικά",
+        "46. Български", "47. Hrvatski", "48. Srpski", "49. Slovenčina", "50. Slovenščina",
+        "51. Lietuvių", "52. Latviešu", "53. Eesti", "54. Català", "55. Euskara",
+        "56. Galego", "57. Kiswahili", "58. Zulu", "59. Tagalog", "60. Malay"
+      ];
+
+      const langSelect = document.getElementById("langSelect");
+      const heroLangBadge = document.getElementById("heroLangBadge");
+
+      LANG_BASE.forEach((label, idx) => {
+        const opt = document.createElement("option");
+        opt.value = label;
+        opt.textContent = label;
+        if (idx === 0) opt.selected = true;
+        langSelect.appendChild(opt);
+      });
+
+      langSelect.addEventListener("change", () => {
+        heroLangBadge.textContent = langSelect.value;
+        showToast("선택된 언어: " + langSelect.value);
+      });
+
+      heroLangBadge.addEventListener("click", () => {
+        showToast("현재 선택 언어: " + langSelect.value);
+      });
 
       // 초단위 실시간 누적 이자 반영
       const liveInterestEl = document.getElementById("liveInterestValue");
@@ -1196,8 +1287,66 @@
         btn.addEventListener("click", () => switchTab(btn.dataset.tab));
       });
 
-      // 햄버거 드로어
+      // 햄버거 드로어 & 100개 항목 생성
       const drawerBackdrop = document.getElementById("drawerBackdrop");
+      const hundredItemList = document.getElementById("hundredItemList");
+      const hundredFilterInput = document.getElementById("hundredFilterInput");
+
+      const CORE_TOPICS = [
+        "지갑연결 노드", "송금 노드", "결제 노드", "예치 노드(중도2%)", "보상 노드",
+        "기본소득(UBI) 노드", "스왑 노드", "DEX 스왑 노드", "LP 스테이킹 노드", "PI 수량 검증 노드",
+        "6개월 가변이율(4~7%)", "1년 가변이율(6~10%)", "2년 가변이율(8~14%)", "3년 가변이율(10~18%)", "5년 가변이율(15~23%)",
+        "순이익 UBI 30%", "순이익 경영비 30%", "HK 사회재단 30%", "유동성풀:예치 (7:3)", "ASI 고객센터 삐니",
+        "6포즈 얼굴인식(정면3초)", "6포즈 얼굴인식(우측3초)", "6포즈 얼굴인식(좌측3초)", "6포즈 얼굴인식(상단3초)", "6포즈 얼굴인식(하단3초)",
+        "6포즈 얼굴인식(웃음3초)", "운전면허증·주민등록증 등록", "국경없는의사회 파트너", "세이브더칠드런 파트너", "유엔난민기구 파트너",
+        "HK-BANK 인터넷뱅킹", "HK-NEXUS 안경폰(30g)", "HK-NEXUS 36시간 배터리", "HK-NEXUS 태양광 충전", "HK-NEXUS 다초점·변색",
+        "HK-NEXUS 테라급 메모리", "HK-NEXUS 피로도 체크", "HK-NEXUS 독립 카톡·문자", "SK·LG·KT 전국 AS망", "HK 내비게이터 · 로봇",
+        "HK 내비게이터 · 스마트글라스", "HK 내비게이터 · UAM", "HK 내비게이터 · 인공태양", "HK 내비게이터 · 양자바이오", "HK 내비게이터 · 우주모빌리티",
+        "HK 내비게이터 · 폰뱅크", "HK 내비게이터 · 국방기술", "165층 랜드마크 허브", "230개국 다국어 확장", "추천인 ljw2358 · hkwb.world"
+      ];
+
+      const hundredItems = [];
+      for (let i = 1; i <= 100; i++) {
+        const name = CORE_TOPICS[(i - 1) % CORE_TOPICS.length];
+        const tag = i <= 10 ? "10대망" : i <= 50 ? "핵심허브" : "글로벌 #" + i;
+        hundredItems.push({ num: i, name: name, tag: tag });
+      }
+
+      function renderHundredItems(filterText) {
+        const q = (filterText || "").trim().toLowerCase();
+        hundredItemList.innerHTML = "";
+        hundredItems
+          .filter((item) => !q || String(item.num).includes(q) || item.name.toLowerCase().includes(q) || item.tag.toLowerCase().includes(q))
+          .forEach((item) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "hundred-item-btn";
+            btn.innerHTML = `<span>${item.num}. ${item.name}</span><span class="hundred-tag">${item.tag}</span>`;
+            btn.addEventListener("click", () => {
+              drawerBackdrop.classList.remove("open");
+              if (item.name.includes("이율") || item.name.includes("삐니")) {
+                switchTab("tab-rates");
+              } else if (item.name.includes("HK-BANK")) {
+                switchTab("tab-bank");
+              } else if (item.name.includes("안경폰") || item.name.includes("HK-NEXUS")) {
+                switchTab("tab-glasses");
+              } else if (item.name.includes("얼굴인식") || item.name.includes("신분증")) {
+                openKycModal(item.name);
+              } else {
+                switchTab("tab-home");
+              }
+              showToast(`[${item.num}] ${item.name} 선택됨`);
+            });
+            hundredItemList.appendChild(btn);
+          });
+      }
+
+      renderHundredItems("");
+
+      hundredFilterInput.addEventListener("input", (e) => {
+        renderHundredItems(e.target.value);
+      });
+
       document.getElementById("openDrawerBtn").addEventListener("click", () => {
         drawerBackdrop.classList.add("open");
       });
@@ -1212,17 +1361,6 @@
           switchTab(btn.dataset.drawerTab);
           drawerBackdrop.classList.remove("open");
         });
-      });
-
-      // 언어 선택 동기화
-      const langSelect = document.getElementById("langSelect");
-      const heroLangBadge = document.getElementById("heroLangBadge");
-      langSelect.addEventListener("change", () => {
-        heroLangBadge.textContent = langSelect.value;
-        showToast("선택된 언어: " + langSelect.value);
-      });
-      heroLangBadge.addEventListener("click", () => {
-        showToast("현재 선택 언어: " + langSelect.value);
       });
 
       // 예치 계산기 (1겹 / 2겹 / 3겹)
