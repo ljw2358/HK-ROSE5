@@ -33,7 +33,6 @@
       min-height: 100vh;
       padding-bottom: calc(var(--bottom-h) + 28px);
       line-height: 1.5;
-      top: 0 !important;
     }
 
     .topbar {
@@ -94,12 +93,12 @@
     .lang-select {
       position: relative;
       z-index: 66;
-      min-width: 116px;
+      min-width: 120px;
       max-width: 190px;
       padding: 6px 10px;
       border-radius: 9px;
       border: 1px solid rgba(255, 212, 59, 0.5);
-      background: linear-gradient(135deg, #1b153d, #0f1b3d);
+      background: #0f1b3d;
       color: #fde68a;
       font-size: 12px;
       font-weight: 800;
@@ -109,7 +108,6 @@
 
     .lang-select:hover,
     .lang-select:focus {
-      background: linear-gradient(135deg, #251c52, #15244f);
       border-color: var(--gold);
       color: var(--gold-bright);
     }
@@ -271,8 +269,8 @@
       text-align: left;
       padding: 12px 14px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text);
       cursor: pointer;
       display: flex;
@@ -298,7 +296,7 @@
     }
 
     .wp-sub-grid {
-      margin-top: 6px;
+      margin-top: 8px;
       display: grid;
       grid-template-columns: repeat(1, minmax(0, 1fr));
       gap: 6px;
@@ -309,8 +307,8 @@
       text-align: left;
       padding: 9px 11px;
       border-radius: 10px;
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      background: rgba(16, 27, 66, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(16, 27, 66, 0.95);
       color: var(--text);
       font-size: 11.5px;
       font-weight: 800;
@@ -318,6 +316,7 @@
     }
     .wp-sub-btn:hover {
       border-color: var(--gold-bright);
+      background: rgba(255, 212, 59, 0.14);
       color: var(--gold-bright);
     }
 
@@ -1124,15 +1123,15 @@
     ];
 
     const HUBS_9 = [
-      { title: "1. 로봇: HK-ROBOT", body: "• 휴머노이드·산업·서비스 로봇 연계" },
+      { title: "1. 로봇: HK-ROBOT", body: "• 휴머노이드·산업·서비스 로봇 연계\n• 추천인 ljw2358 · 문의 support@hkwb.world" },
       { title: "2. 스마트 글래스: HK-NEXUS", body: "• 30g 이하·36시간 배터리·단독 구동 안경폰\n• 다초점/변색 렌즈·1인칭/3인칭 촬영·피로 체크·SK·KT·LG A/S", url: "https://ljw2358.github.io/HK-NEXUS" },
-      { title: "3. 도심항공교통: HK-UAM", body: "• 도심 항공 모빌리티 및 버티포트 연계" },
-      { title: "4. 인공태양: HK-FUSION", body: "• 핵융합 청정 에너지 연구·전력 연계" },
-      { title: "5. 퀀텀바이오: HK-QUANTUMBIO", body: "• 양자 기반 바이오·헬스케어 연구" },
-      { title: "6. 우주모빌리티: HK-SPACE", body: "• 우주·궤도 수송 및 위성 모빌리티" },
-      { title: "7. 부품뱅크: HK-PARTSBANK", body: "• 로봇·안경폰·모빌리티 핵심 부품 공급망" },
-      { title: "8. 국방기술: HK-DEFENCE-HUB", body: "• 무인·센서·보안 방산 기술 허브" },
-      { title: "9. T165 초특급 랜드마크 허브", body: "• 165층 랜드마크 허브 · 구호단체 우선 입주" }
+      { title: "3. 도심항공교통: HK-UAM", body: "• 도심 항공 모빌리티 및 버티포트 연계\n• 차세대 항공 이동 허브 연동" },
+      { title: "4. 인공태양: HK-FUSION", body: "• 핵융합 청정 에너지 연구·전력 연계\n• 지속가능 에너지 인프라 구상" },
+      { title: "5. 퀀텀바이오: HK-QUANTUMBIO", body: "• 양자 기반 바이오·헬스케어 연구\n• 미래 생명과학 기술 허브" },
+      { title: "6. 우주모빌리티: HK-SPACE", body: "• 우주·궤도 수송 및 위성 모빌리티\n• 우주 이동·통신 인프라 허브" },
+      { title: "7. 부품뱅크: HK-PARTSBANK", body: "• 로봇·안경폰·모빌리티 핵심 부품 공급망\n• 안정적 부품 조달·유통 허브" },
+      { title: "8. 국방기술: HK-DEFENCE-HUB", body: "• 무인·센서·보안 방산 기술 허브\n• 고신뢰 보안·방산 기술 연계" },
+      { title: "9. T165 초특급 랜드마크 허브", body: "• 165층 랜드마크 허브 구상\n• 국경없는의사회·세이브더칠드런·유엔난민기구 입주 우선권" }
     ];
 
     const TEN_NODES = [
@@ -1210,6 +1209,47 @@
       "Q20. LP 스테이킹과 DEX 스왑은 어떻게 동작하나요? — 수량을 입력한 뒤 2겹 미리보기와 3겹 즉시 실행으로 잔고에 반영됩니다."
     ];
 
+    const UI_LOCALE_TEXT = {
+      ko: {
+        heroTitle: "인류와 기술이 공존하는 차세대 디지털 금융",
+        refCodeLabel: "추천인 코드:",
+        domainLabel: "공식 도메인:",
+        dashTitle: "개인 자산 대시보드",
+        allocBadge: "순이익 배분: UBI 30% · 경영비 30% · HK 사회재단 30%",
+        totAssetLabel: "통합 추정 자산",
+        piHoldLabel: "파이코인 연동 자산",
+        accIntLabel: "실시간 누적 이자",
+        tenTitle: "10대 분산 연동망",
+        reliefBadge: "구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
+        ratesTitle: "기간별 이율",
+        asiRateBadge: "ASI 삐니 매시간 이율 고시 · 중도 해지 2% 적용",
+        supportTitle: "ASI 컨설팅 & 고객센터 삐니",
+        bHomeLbl: "홈",
+        bRateLbl: "이율",
+        bBankLbl: "은행",
+        bGlassesLbl: "안경폰"
+      },
+      en: {
+        heroTitle: "Next-Generation Digital Finance Where Humanity and Technology Coexist",
+        refCodeLabel: "Referral ID:",
+        domainLabel: "Official Domain:",
+        dashTitle: "Personal Asset Dashboard",
+        allocBadge: "Net Profit: UBI 30% · Operations 30% · HK Social Foundation 30%",
+        totAssetLabel: "Estimated Total Assets",
+        piHoldLabel: "Pi Linked Balance",
+        accIntLabel: "Live Accrued Interest",
+        tenTitle: "10 Distributed Network Modules",
+        reliefBadge: "Relief Partners: MSF · Save the Children · UNHCR",
+        ratesTitle: "Term Deposit Rates",
+        asiRateBadge: "Hourly Rate Notice by ASI Bini · 2% Early Termination",
+        supportTitle: "ASI Consulting & Support Center Bini",
+        bHomeLbl: "Home",
+        bRateLbl: "Rates",
+        bBankLbl: "Bank",
+        bGlassesLbl: "Glasses"
+      }
+    };
+
     let langIdx = 0;
     let faceRegistered = false;
     let faceStepIdx = 0;
@@ -1234,6 +1274,14 @@
         minimumFractionDigits: 4,
         maximumFractionDigits: 4
       })}`;
+    }
+
+    function applyLocaleTexts(code) {
+      const dict = UI_LOCALE_TEXT[code] || UI_LOCALE_TEXT.ko;
+      Object.entries(dict).forEach(([id, val]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      });
     }
 
     function updateMemberGreetingBanner() {
@@ -1374,8 +1422,9 @@
     function rebuildChat() {
       const holdStr = piHoldings.toFixed(4);
       const accStr = formatKRW(accumulatedInterestKRW);
+      const activeLang = LANGS[langIdx] || LANGS[0];
       chatMessages = [
-        { cls: "bubble-asi", text: "삐니: ASI 컨설팅을 이용해 보세요. 무엇을 도와드릴까요?" },
+        { cls: "bubble-asi", text: `삐니: ASI 컨설팅을 이용해 보세요 (${activeLang.name} 선택됨). 무엇을 도와드릴까요?` },
         { cls: "bubble-asi", text: `삐니: ASI 컨설팅 안내 · 잔고 ${holdStr} π · 누적이자 +${accStr}` }
       ];
       renderChat();
@@ -1395,7 +1444,9 @@
 
     fixedLangSelect.addEventListener("change", (e) => {
       langIdx = Number(e.target.value) || 0;
-      document.documentElement.lang = LANGS[langIdx].code;
+      const chosen = LANGS[langIdx] || LANGS[0];
+      document.documentElement.lang = chosen.code;
+      applyLocaleTexts(chosen.code);
       rebuildChat();
     });
 
