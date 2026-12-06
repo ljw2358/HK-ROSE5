@@ -56,7 +56,7 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 132px;
+      padding-bottom: 92px;
       position: relative;
     }
 
@@ -555,7 +555,7 @@
       font-weight: 900;
     }
 
-    /* 하단 고정 60 LANGS 바 + 4탭 네비게이션 */
+    /* 하단 고정 4탭 네비게이션 (하단 언어창 삭제됨) */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -569,36 +569,10 @@
       backdrop-filter: blur(12px);
     }
 
-    .lang-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .lang-bar-label {
-      font-size: 12px;
-      font-weight: 900;
-      color: #93c5fd;
-      white-space: nowrap;
-    }
-
-    .lang-bar-select {
-      flex: 1;
-      padding: 8px 12px;
-      border-radius: 10px;
-      background: #172247;
-      border: 1px solid rgba(147, 197, 253, 0.35);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 800;
-    }
-
     .bottom-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 8px;
+      padding: 8px 4px 10px;
     }
 
     .nav-tab-btn {
@@ -846,7 +820,7 @@
         <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="메뉴 열기">≡</button>
         <div class="brand-title">HKWB</div>
       </div>
-      <select class="header-lang-select" id="headerLangSelect" aria-label="상단 언어 선택"></select>
+      <select class="header-lang-select" id="headerLangSelect" aria-label="언어 선택"></select>
     </header>
 
     <div class="toast-banner" id="toastBanner"></div>
@@ -855,7 +829,7 @@
     <main class="main-content">
       <!-- 탭 1: 홈 -->
       <section class="tab-panel active" id="tab-home">
-        <!-- 히어로 카드 (1. 한국어 버튼 삭제됨) -->
+        <!-- 히어로 카드 -->
         <div class="hero-card">
           <h1 class="hero-headline">인류와 기술이 공존하는 차세대 디지털 금융</h1>
           <div class="hero-sub-box">
@@ -1102,13 +1076,8 @@
       </section>
     </main>
 
-    <!-- 하단 고정 60 LANGS 바 + 4탭 네비게이션 -->
+    <!-- 하단 고정 4탭 네비게이션 (하단 언어창 삭제됨) -->
     <div class="bottom-dock">
-      <div class="lang-bar">
-        <span class="lang-bar-label">🌐 60 LANGS</span>
-        <select class="lang-bar-select" id="langSelect" aria-label="언어 선택"></select>
-      </div>
-
       <nav class="bottom-tabs" aria-label="하단 메뉴">
         <button type="button" class="nav-tab-btn active" data-tab="tab-home">
           <span class="nav-tab-icon">🏠</span>
@@ -1211,31 +1180,19 @@
         "56. Galego", "57. Kiswahili", "58. Zulu", "59. Tagalog", "60. Malay"
       ];
 
-      const langSelect = document.getElementById("langSelect");
       const headerLangSelect = document.getElementById("headerLangSelect");
 
       LANG_BASE.forEach((label, idx) => {
-        const opt1 = document.createElement("option");
-        opt1.value = label;
-        opt1.textContent = label;
-        if (idx === 0) opt1.selected = true;
-        langSelect.appendChild(opt1);
-
-        const opt2 = document.createElement("option");
-        opt2.value = label;
-        opt2.textContent = label;
-        if (idx === 0) opt2.selected = true;
-        headerLangSelect.appendChild(opt2);
+        const opt = document.createElement("option");
+        opt.value = label;
+        opt.textContent = label;
+        if (idx === 0) opt.selected = true;
+        headerLangSelect.appendChild(opt);
       });
 
-      function syncLanguage(val) {
-        langSelect.value = val;
-        headerLangSelect.value = val;
-        showToast("선택된 언어: " + val);
-      }
-
-      langSelect.addEventListener("change", () => syncLanguage(langSelect.value));
-      headerLangSelect.addEventListener("change", () => syncLanguage(headerLangSelect.value));
+      headerLangSelect.addEventListener("change", () => {
+        showToast("선택된 언어: " + headerLangSelect.value);
+      });
 
       // 초단위 실시간 누적 이자 반영
       const liveInterestEl = document.getElementById("liveInterestValue");
