@@ -60,7 +60,7 @@
       position: relative;
     }
 
-    /* 상단 헤더 (1차 잠금 제거 완료) */
+    /* 상단 헤더 (1차 잠금 위치에 언어 선택 드롭다운 직접 배치) */
     .top-header {
       position: sticky;
       top: 0;
@@ -101,17 +101,18 @@
       text-shadow: 0 0 18px rgba(247, 201, 39, 0.25);
     }
 
-    .header-sub-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    /* 상단 우측 1차 잠금 위치에 들어가는 언어 셀렉터 */
+    .header-lang-select {
       padding: 7px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(26, 36, 74, 0.85);
-      border: 1px solid rgba(130, 150, 235, 0.32);
-      font-size: 12px;
+      background: rgba(26, 36, 74, 0.92);
+      border: 1px solid rgba(132, 156, 255, 0.45);
+      font-size: 13px;
       font-weight: 800;
-      color: #cbd5e1;
+      color: #eef2ff;
+      outline: none;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(124, 148, 255, 0.15);
     }
 
     /* 메인 콘텐츠 */
@@ -842,13 +843,14 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 상단 헤더 (1차 잠금 없음) -->
+    <!-- 상단 헤더 (우측 1차 잠금 위치에 언어 선택 셀렉터 배치) -->
     <header class="top-header">
       <div class="header-left">
         <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="메뉴 열기">≡</button>
         <div class="brand-title">HKWB</div>
       </div>
-      <div class="header-sub-pill">hkwb.world · ljw2358</div>
+      <!-- 기존 1차 잠금 버튼 위치에 들어가는 언어 선택 드롭다운 -->
+      <select class="header-lang-select" id="headerLangSelect" aria-label="상단 언어 선택"></select>
     </header>
 
     <div class="toast-banner" id="toastBanner"></div>
@@ -1105,7 +1107,7 @@
       </section>
     </main>
 
-    <!-- 하단 고정 60 LANGS + 4탭 -->
+    <!-- 하단 고정 60 LANGS 바 + 4탭 네비게이션 -->
     <div class="bottom-dock">
       <div class="lang-bar">
         <span class="lang-bar-label">🌐 60 LANGS</span>
@@ -1138,7 +1140,7 @@
     <aside class="drawer-panel">
       <div class="drawer-top-bar">
         <div class="brand-title">HKWB 메뉴</div>
-        <button type="button" class="header-sub-pill" id="closeDrawerBtn">✕ 닫기</button>
+        <button type="button" class="lang-badge-btn" id="closeDrawerBtn">✕ 닫기</button>
       </div>
       <div class="hero-meta-line">추천인: ljw2358 · support@hkwb.world</div>
 
@@ -1198,7 +1200,7 @@
         showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
       }
 
-      // 언어 목록 생성
+      // 언어 목록 생성 (60 LANGS)
       const LANG_BASE = [
         "1. 한국어", "2. English", "3. 中文 (简体)", "4. 日本語", "5. Español",
         "6. Français", "7. Deutsch", "8. العربية", "9. Русский", "10. Português",
@@ -1215,24 +1217,34 @@
       ];
 
       const langSelect = document.getElementById("langSelect");
+      const headerLangSelect = document.getElementById("headerLangSelect");
       const heroLangBadge = document.getElementById("heroLangBadge");
 
+      // 상단 언어 선택창과 하단 60 LANGS 셀렉터에 옵션 동시 세팅
       LANG_BASE.forEach((label, idx) => {
-        const opt = document.createElement("option");
-        opt.value = label;
-        opt.textContent = label;
-        if (idx === 0) opt.selected = true;
-        langSelect.appendChild(opt);
+        const opt1 = document.createElement("option");
+        opt1.value = label;
+        opt1.textContent = label;
+        if (idx === 0) opt1.selected = true;
+        langSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = label;
+        opt2.textContent = label;
+        if (idx === 0) opt2.selected = true;
+        headerLangSelect.appendChild(opt2);
       });
 
-      langSelect.addEventListener("change", () => {
-        heroLangBadge.textContent = langSelect.value;
-        showToast("선택된 언어: " + langSelect.value);
-      });
+      function syncLanguage(val) {
+        langSelect.value = val;
+        headerLangSelect.value = val;
+        heroLangBadge.textContent = val;
+        showToast("선택된 언어: " + val);
+      }
 
-      heroLangBadge.addEventListener("click", () => {
-        showToast("현재 선택 언어: " + langSelect.value);
-      });
+      langSelect.addEventListener("change", () => syncLanguage(langSelect.value));
+      headerLangSelect.addEventListener("change", () => syncLanguage(headerLangSelect.value));
+      heroLangBadge.addEventListener("click", () => showToast("현재 선택 언어: " + headerLangSelect.value));
 
       // 초단위 실시간 누적 이자 반영
       const liveInterestEl = document.getElementById("liveInterestValue");
