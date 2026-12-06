@@ -60,7 +60,7 @@
       position: relative;
     }
 
-    /* 상단 헤더 (1차 잠금 위치에 언어 선택 드롭다운 직접 배치) */
+    /* 상단 헤더 (우측 언어 선택창) */
     .top-header {
       position: sticky;
       top: 0;
@@ -101,18 +101,16 @@
       text-shadow: 0 0 18px rgba(247, 201, 39, 0.25);
     }
 
-    /* 상단 우측 1차 잠금 위치에 들어가는 언어 셀렉터 */
     .header-lang-select {
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: var(--radius-pill);
-      background: rgba(26, 36, 74, 0.92);
-      border: 1px solid rgba(132, 156, 255, 0.45);
+      background: rgba(34, 42, 74, 0.92);
+      border: 1px solid rgba(130, 150, 235, 0.42);
       font-size: 13px;
       font-weight: 800;
       color: #eef2ff;
       outline: none;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(124, 148, 255, 0.15);
+      max-width: 148px;
     }
 
     /* 메인 콘텐츠 */
@@ -156,7 +154,6 @@
       border: 1px solid rgba(120, 145, 255, 0.24);
       border-radius: var(--radius-lg);
       padding: 16px 15px;
-      margin-bottom: 16px;
     }
 
     .hero-sub-brand {
@@ -172,19 +169,6 @@
       color: #d6defa;
       line-height: 1.5;
       word-break: break-all;
-    }
-
-    .lang-badge-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 9px 18px;
-      border-radius: var(--radius-pill);
-      background: rgba(26, 36, 74, 0.92);
-      border: 1px solid rgba(132, 156, 255, 0.36);
-      font-size: 14px;
-      font-weight: 800;
-      color: #eef2ff;
     }
 
     /* 섹션 타이틀 & 배지 */
@@ -682,6 +666,19 @@
       color: #f1f5f9;
     }
 
+    .drawer-close-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      background: rgba(26, 36, 74, 0.92);
+      border: 1px solid rgba(132, 156, 255, 0.36);
+      font-size: 13px;
+      font-weight: 800;
+      color: #eef2ff;
+    }
+
     .drawer-100-box {
       background: #080e24;
       border: 1px solid rgba(247, 201, 39, 0.32);
@@ -843,13 +840,12 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 상단 헤더 (우측 1차 잠금 위치에 언어 선택 셀렉터 배치) -->
+    <!-- 상단 헤더 (우측 언어 선택창) -->
     <header class="top-header">
       <div class="header-left">
         <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="메뉴 열기">≡</button>
         <div class="brand-title">HKWB</div>
       </div>
-      <!-- 기존 1차 잠금 버튼 위치에 들어가는 언어 선택 드롭다운 -->
       <select class="header-lang-select" id="headerLangSelect" aria-label="상단 언어 선택"></select>
     </header>
 
@@ -859,14 +855,13 @@
     <main class="main-content">
       <!-- 탭 1: 홈 -->
       <section class="tab-panel active" id="tab-home">
-        <!-- 히어로 카드 -->
+        <!-- 히어로 카드 (1. 한국어 버튼 삭제됨) -->
         <div class="hero-card">
           <h1 class="hero-headline">인류와 기술이 공존하는 차세대 디지털 금융</h1>
           <div class="hero-sub-box">
             <div class="hero-sub-brand">HKWB</div>
             <div class="hero-meta-line">추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB)</div>
           </div>
-          <button type="button" class="lang-badge-btn" id="heroLangBadge">1. 한국어</button>
         </div>
 
         <!-- 개인 자산 대시보드 -->
@@ -1140,7 +1135,7 @@
     <aside class="drawer-panel">
       <div class="drawer-top-bar">
         <div class="brand-title">HKWB 메뉴</div>
-        <button type="button" class="lang-badge-btn" id="closeDrawerBtn">✕ 닫기</button>
+        <button type="button" class="drawer-close-pill" id="closeDrawerBtn">✕ 닫기</button>
       </div>
       <div class="hero-meta-line">추천인: ljw2358 · support@hkwb.world</div>
 
@@ -1218,9 +1213,7 @@
 
       const langSelect = document.getElementById("langSelect");
       const headerLangSelect = document.getElementById("headerLangSelect");
-      const heroLangBadge = document.getElementById("heroLangBadge");
 
-      // 상단 언어 선택창과 하단 60 LANGS 셀렉터에 옵션 동시 세팅
       LANG_BASE.forEach((label, idx) => {
         const opt1 = document.createElement("option");
         opt1.value = label;
@@ -1238,13 +1231,11 @@
       function syncLanguage(val) {
         langSelect.value = val;
         headerLangSelect.value = val;
-        heroLangBadge.textContent = val;
         showToast("선택된 언어: " + val);
       }
 
       langSelect.addEventListener("change", () => syncLanguage(langSelect.value));
       headerLangSelect.addEventListener("change", () => syncLanguage(headerLangSelect.value));
-      heroLangBadge.addEventListener("click", () => showToast("현재 선택 언어: " + headerLangSelect.value));
 
       // 초단위 실시간 누적 이자 반영
       const liveInterestEl = document.getElementById("liveInterestValue");
