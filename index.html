@@ -36,7 +36,7 @@
       min-height: 100%;
       background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg-grad-mid) 28%, var(--bg-main) 100%);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Noto Sans SC", "Noto Sans JP", sans-serif;
       line-height: 1.45;
       overflow-x: hidden;
     }
@@ -56,11 +56,11 @@
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
-      padding-bottom: 144px;
+      padding-bottom: 92px;
       position: relative;
     }
 
-    /* 상단 헤더 (우측 언어 선택창) */
+    /* 상단 헤더 */
     .top-header {
       position: sticky;
       top: 0;
@@ -69,7 +69,7 @@
       align-items: center;
       justify-content: space-between;
       padding: 12px 16px;
-      background: rgba(10, 8, 26, 0.92);
+      background: rgba(10, 8, 26, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
@@ -104,13 +104,13 @@
     .header-lang-select {
       padding: 8px 13px;
       border-radius: var(--radius-pill);
-      background: rgba(34, 42, 74, 0.92);
-      border: 1px solid rgba(130, 150, 235, 0.42);
+      background: rgba(34, 42, 74, 0.95);
+      border: 1px solid rgba(130, 150, 235, 0.48);
       font-size: 13px;
       font-weight: 800;
       color: #eef2ff;
       outline: none;
-      max-width: 148px;
+      max-width: 162px;
     }
 
     /* 메인 콘텐츠 */
@@ -168,7 +168,7 @@
       font-weight: 600;
       color: #d6defa;
       line-height: 1.5;
-      word-break: break-all;
+      word-break: break-word;
     }
 
     /* 섹션 타이틀 & 배지 */
@@ -480,7 +480,7 @@
       font-weight: 900;
     }
 
-    /* 유튜브 & 틱톡 채널 카드 (열·높이·여백·줄 정렬 완전 일치) */
+    /* 유튜브 & 틱톡 채널 카드 */
     .social-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -569,7 +569,7 @@
       font-weight: 900;
     }
 
-    /* 하단 고정 독 (60 LANGS 언어 바 + 4탭 네비게이션) */
+    /* 하단 고정 4탭 네비게이션 */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -583,38 +583,10 @@
       backdrop-filter: blur(12px);
     }
 
-    .bottom-lang-strip {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 12px 6px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .bottom-lang-badge {
-      font-size: 12px;
-      font-weight: 900;
-      color: var(--accent-blue);
-      white-space: nowrap;
-    }
-
-    .bottom-lang-select {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: #091028;
-      border: 1px solid rgba(247, 201, 39, 0.45);
-      color: #f7c927;
-      font-size: 13px;
-      font-weight: 800;
-      outline: none;
-    }
-
     .bottom-tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px 10px;
+      padding: 8px 4px 10px;
     }
 
     .nav-tab-btn {
@@ -888,13 +860,13 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- 상단 헤더 (우측 언어 선택창) -->
+    <!-- 상단 헤더 -->
     <header class="top-header">
       <div class="header-left">
-        <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="메뉴 열기">≡</button>
-        <div class="brand-title">HKWB</div>
+        <button type="button" class="menu-btn" id="openDrawerBtn" aria-label="Menu">≡</button>
+        <div class="brand-title" id="brandTitle">HKWB</div>
       </div>
-      <select class="header-lang-select" id="headerLangSelect" aria-label="상단 언어 선택"></select>
+      <select class="header-lang-select" id="headerLangSelect" aria-label="Language"></select>
     </header>
 
     <div class="toast-banner" id="toastBanner"></div>
@@ -905,184 +877,169 @@
       <section class="tab-panel active" id="tab-home">
         <!-- 히어로 카드 -->
         <div class="hero-card">
-          <h1 class="hero-headline">인류와 기술이 공존하는 차세대 디지털 금융</h1>
+          <h1 class="hero-headline" id="heroHeadline">인류와 기술이 공존하는 차세대 디지털 금융</h1>
           <div class="hero-sub-box">
             <div class="hero-sub-brand">HKWB</div>
-            <div class="hero-meta-line">추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB)</div>
+            <div class="hero-meta-line" id="heroMetaLine">추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB)</div>
           </div>
         </div>
 
         <!-- 개인 자산 대시보드 -->
         <div class="section-header">
-          <h2 class="section-title">개인 자산 대시보드</h2>
-          <div class="info-pill-bar">순이익 배분: UBI 30% · 경영비 30% · HK 사회재단 30%</div>
+          <h2 class="section-title" id="secDashboardTitle">개인 자산 대시보드</h2>
+          <div class="info-pill-bar" id="profitSplitPill">순이익 배분: UBI 30% · 경영비 30% · HK 사회재단 30%</div>
         </div>
 
         <div class="stat-card">
-          <div class="stat-label">통합 추정 자산</div>
+          <div class="stat-label" id="totalAssetLabel">통합 추정 자산</div>
           <div class="stat-value-krw" id="totalAssetKrw">₩ 12,840,000</div>
         </div>
 
         <div class="stat-card">
-          <div class="stat-label">파이코인 연동 자산</div>
+          <div class="stat-label" id="piAssetLabel">파이코인 연동 자산</div>
           <div class="stat-value-pi" id="piAssetValue">11,778.8954 π</div>
-          <div class="stat-desc">메인넷 원장 연동 잔고</div>
+          <div class="stat-desc" id="piAssetDesc">메인넷 원장 연동 잔고</div>
         </div>
 
         <div class="stat-card">
-          <div class="stat-label">실시간 누적 이자</div>
+          <div class="stat-label" id="liveInterestLabel">실시간 누적 이자</div>
           <div class="stat-value-interest" id="liveInterestValue">₩ 482,658.1952</div>
-          <div class="stat-desc">초단위 실시간 누적 반영</div>
+          <div class="stat-desc" id="liveInterestDesc">초단위 실시간 누적 반영</div>
         </div>
 
         <!-- 10대 분산 연동망 -->
         <div class="section-header">
-          <h2 class="section-title">10대 분산 연동망</h2>
-          <div class="info-pill-bar">구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구</div>
+          <h2 class="section-title" id="secNodesTitle">10대 분산 연동망</h2>
+          <div class="info-pill-bar" id="reliefPill">구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구</div>
         </div>
 
         <div class="grid-2" id="networkNodesGrid">
-          <button type="button" class="node-tile" data-node="지갑연결">
+          <button type="button" class="node-tile" data-node-key="wallet">
             <div class="node-icon-box">🔗</div>
-            <div class="node-title">지갑연결</div>
-            <div class="node-sub">연동 · 상태</div>
+            <div class="node-title" id="nodeTitleWallet">지갑연결</div>
+            <div class="node-sub" id="nodeSubWallet">연동 · 상태</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="송금">
+          <button type="button" class="node-tile" data-node-key="transfer">
             <div class="node-icon-box">➤</div>
-            <div class="node-title">송금</div>
-            <div class="node-sub">주소 · 전송</div>
+            <div class="node-title" id="nodeTitleTransfer">송금</div>
+            <div class="node-sub" id="nodeSubTransfer">주소 · 전송</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="결제">
+          <button type="button" class="node-tile" data-node-key="payment">
             <div class="node-icon-box">💳</div>
-            <div class="node-title">결제</div>
-            <div class="node-sub">수단 · 승인</div>
+            <div class="node-title" id="nodeTitlePayment">결제</div>
+            <div class="node-sub" id="nodeSubPayment">수단 · 승인</div>
           </button>
 
-          <button type="button" class="node-tile highlight-gold" data-node="예치">
+          <button type="button" class="node-tile highlight-gold" data-node-key="deposit">
             <div class="node-icon-box">🏛️</div>
-            <div class="node-title">예치</div>
-            <div class="node-sub">기간이율 · 중도2%</div>
+            <div class="node-title" id="nodeTitleDeposit">예치</div>
+            <div class="node-sub" id="nodeSubDeposit">기간이율 · 중도2%</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="보상">
+          <button type="button" class="node-tile" data-node-key="reward">
             <div class="node-icon-box">🎁</div>
-            <div class="node-title">보상</div>
-            <div class="node-sub">활동 · 수령</div>
+            <div class="node-title" id="nodeTitleReward">보상</div>
+            <div class="node-sub" id="nodeSubReward">활동 · 수령</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="기본소득">
+          <button type="button" class="node-tile" data-node-key="ubi">
             <div class="node-icon-box">🌱</div>
-            <div class="node-title">기본소득</div>
-            <div class="node-sub">UBI · 수령</div>
+            <div class="node-title" id="nodeTitleUbi">기본소득</div>
+            <div class="node-sub" id="nodeSubUbi">UBI · 수령</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="스왑">
+          <button type="button" class="node-tile" data-node-key="swap">
             <div class="node-icon-box">⇄</div>
-            <div class="node-title">스왑</div>
-            <div class="node-sub">자산 · 교환</div>
+            <div class="node-title" id="nodeTitleSwap">스왑</div>
+            <div class="node-sub" id="nodeSubSwap">자산 · 교환</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="DEX 스왑">
+          <button type="button" class="node-tile" data-node-key="dex">
             <div class="node-icon-box">⚡</div>
-            <div class="node-title">DEX 스왑</div>
-            <div class="node-sub">풀 · 체결</div>
+            <div class="node-title" id="nodeTitleDex">DEX 스왑</div>
+            <div class="node-sub" id="nodeSubDex">풀 · 체결</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="LP 스테이킹">
+          <button type="button" class="node-tile" data-node-key="lp">
             <div class="node-icon-box">❖</div>
-            <div class="node-title">LP 스테이킹</div>
-            <div class="node-sub">유동성 · 예치</div>
+            <div class="node-title" id="nodeTitleLp">LP 스테이킹</div>
+            <div class="node-sub" id="nodeSubLp">유동성 · 예치</div>
           </button>
 
-          <button type="button" class="node-tile" data-node="PI 수량">
+          <button type="button" class="node-tile" data-node-key="piQty">
             <div class="node-icon-box">π</div>
-            <div class="node-title">PI 수량</div>
-            <div class="node-sub">원장 · 검증</div>
+            <div class="node-title" id="nodeTitlePiQty">PI 수량</div>
+            <div class="node-sub" id="nodeSubPiQty">원장 · 검증</div>
           </button>
         </div>
 
         <!-- 1겹 / 2겹 / 3겹 예치 계산기 -->
         <div class="layer-card">
           <div class="layer-header">
-            <span>🧅 1겹 · 4. 예치 — 수량 &amp; 기간별 이율 선택</span>
+            <span id="layer1Title">🧅 1겹 · 4. 예치 — 수량 &amp; 기간별 이율 선택</span>
             <span>▾</span>
           </div>
-          <input type="number" class="field-input" id="depositAmountInput" value="1000" min="1" step="any" placeholder="예치 수량 입력 (π)" />
-          <select class="field-select" id="depositTermSelect">
-            <option value="6m" data-min="4" data-max="7" data-mid="5.5" data-label="6개월 (4~7%)">6개월 · 4~7%</option>
-            <option value="1y" data-min="6" data-max="10" data-mid="8" data-label="1년 (6~10%)">1년 · 6~10%</option>
-            <option value="2y" data-min="8" data-max="14" data-mid="11" data-label="2년 (8~14%)" selected>2년 · 8~14%</option>
-            <option value="3y" data-min="10" data-max="18" data-mid="14" data-label="3년 (10~18%)">3년 · 10~18%</option>
-            <option value="5y" data-min="15" data-max="23" data-mid="19" data-label="5년 (15~23%)">5년 · 15~23%</option>
-          </select>
+          <input type="number" class="field-input" id="depositAmountInput" value="1000" min="1" step="any" />
+          <select class="field-select" id="depositTermSelect"></select>
         </div>
 
         <div class="layer-card">
           <div class="layer-header">
-            <span>🧅 2겹 · 만기 이자 &amp; 중도 해지(2% 적용) 계산</span>
+            <span id="layer2Title">🧅 2겹 · 만기 이자 &amp; 중도 해지(2% 적용) 계산</span>
             <span>▾</span>
           </div>
-          <div class="calc-summary-box" id="calcSummaryBox">
-            <div>선택 기간: 2년 (8~14%)</div>
-            <div>만기 예상 이자(기준): +110.0000 π</div>
-            <div>중도 해지 시(2% 적용): +20.0000 π (총 수령 1020.0000 π)</div>
-          </div>
+          <div class="calc-summary-box" id="calcSummaryBox"></div>
         </div>
 
         <div class="layer-card">
           <div class="layer-header">
-            <span>🧅 3겹 · 예치 실행 / 중도 해지(2% 적용) 실행</span>
+            <span id="layer3Title">🧅 3겹 · 예치 실행 / 중도 해지(2% 적용) 실행</span>
             <span>▾</span>
           </div>
           <div class="action-btn-row">
             <button type="button" class="btn-deposit-exec" id="btnDepositExec">예치 실행</button>
             <button type="button" class="btn-early-cancel" id="btnEarlyCancel">중도 해지 (2% 적용)</button>
           </div>
-          <div class="active-deposit-banner" id="activeDepositBanner">
-            현재 예치 원금: 100.0000 π (1년 (6~10%))
-          </div>
+          <div class="active-deposit-banner" id="activeDepositBanner"></div>
         </div>
 
-        <!-- ASI 컨설팅 · 삐니 & 유튜브 · 틱톡 카드 (홈 화면에서도 바로 확인/이용 가능) -->
+        <!-- ASI 컨설팅 · 삐니 & 유튜브 · 틱톡 카드 -->
         <div class="chat-card">
           <div>
-            <div class="chat-top-title">🤖 ASI 컨설팅 · 삐니</div>
-            <div class="chat-top-sub">ASI 컨설팅을 이용하시고 자산 운용 안내를 받아보세요.</div>
+            <div class="chat-top-title" id="asiTitleHome">🤖 ASI 컨설팅 · 삐니</div>
+            <div class="chat-top-sub" id="asiSubHome">ASI 컨설팅을 이용하시고 자산 운용 안내를 받아보세요.</div>
           </div>
 
-          <div class="chat-history" id="chatHistoryHome">
-            <div class="chat-bubble-ai">삐니: ASI 컨설팅을 이용해 보세요. 무엇을 도와드릴까요?</div>
-            <div class="chat-bubble-ai" id="chatStatusBubbleHome">삐니: ASI 컨설팅 안내 · 잔고 11778.8954 π · 누적 이자 +₩ 482657.3672 π</div>
-          </div>
+          <div class="chat-history" id="chatHistoryHome"></div>
 
           <div class="chat-input-row">
-            <input type="text" class="field-input" id="chatInputHome" placeholder="ASI 컨설팅 · 삐니에게 문의" />
+            <input type="text" class="field-input" id="chatInputHome" />
             <button type="button" class="chat-send-btn" id="chatSendBtnHome">전송</button>
           </div>
         </div>
 
-        <div class="chat-card">
+        <div class="chat-card" id="socialCardHome">
           <div>
-            <div class="chat-top-title">📺 유튜브 &amp; 틱톡</div>
-            <div class="chat-top-sub">ASI 컨설팅 안내 · 글로벌 채널</div>
+            <div class="chat-top-title" id="socialTitleHome">📺 유튜브 &amp; 틱톡</div>
+            <div class="chat-top-sub" id="socialSubHome">ASI 컨설팅 안내 · 글로벌 채널</div>
           </div>
 
           <div class="social-grid">
-            <button type="button" class="yt-box" id="ytChannelBtnHome">
-              <div class="social-platform">▶ YouTube</div>
+            <button type="button" class="yt-box" id="ytChannelBtnHome" data-social="youtube">
+              <div class="social-platform" id="ytLabelHome">▶ YouTube</div>
               <div class="social-handle">@Hyekong2026</div>
             </button>
-            <button type="button" class="tt-box" id="ttChannelBtnHome">
-              <div class="social-platform">♪ TikTok</div>
+            <button type="button" class="tt-box" id="ttChannelBtnHome" data-social="tiktok">
+              <div class="social-platform" id="ttLabelHome">♪ TikTok</div>
               <div class="social-handle">@Hyekong2026</div>
             </button>
           </div>
 
           <div class="contact-footer-row">
-            <span>문의: support@hkwb.world</span>
-            <span>추천인: ljw2358</span>
+            <span id="supportEmailHome">문의: support@hkwb.world</span>
+            <span id="referralFooterHome">추천인: ljw2358</span>
           </div>
         </div>
       </section>
@@ -1090,85 +1047,50 @@
       <!-- 탭 2: 이율 -->
       <section class="tab-panel" id="tab-rates">
         <div class="section-header">
-          <h2 class="section-title">기간별 이율</h2>
-          <div class="info-pill-bar">ASI 삐니 매시간 이율 고시 · 중도 해지 2% 적용</div>
+          <h2 class="section-title" id="secRatesTitle">기간별 이율</h2>
+          <div class="info-pill-bar" id="ratesPill">ASI 삐니 매시간 이율 고시 · 중도 해지 2% 적용</div>
         </div>
 
-        <div class="grid-2">
-          <div class="rate-tile">
-            <div class="rate-period">6개월</div>
-            <div class="rate-range">4~7%</div>
-            <div class="rate-note">삐니 시간별 고시 · 중도 2%</div>
-          </div>
-          <div class="rate-tile">
-            <div class="rate-period">1년</div>
-            <div class="rate-range">6~10%</div>
-            <div class="rate-note">삐니 시간별 고시 · 중도 2%</div>
-          </div>
-          <div class="rate-tile">
-            <div class="rate-period">2년</div>
-            <div class="rate-range">8~14%</div>
-            <div class="rate-note">삐니 시간별 고시 · 중도 2%</div>
-          </div>
-          <div class="rate-tile">
-            <div class="rate-period">3년</div>
-            <div class="rate-range">10~18%</div>
-            <div class="rate-note">삐니 시간별 고시 · 중도 2%</div>
-          </div>
-          <div class="rate-tile">
-            <div class="rate-period">5년</div>
-            <div class="rate-range">15~23%</div>
-            <div class="rate-note">삐니 시간별 고시 · 중도 2%</div>
-          </div>
-          <div class="rate-tile">
-            <div class="rate-period">프로모션</div>
-            <div class="rate-range">최대 31.4%</div>
-            <div class="rate-note">삐니 시간별 고시 · 중도 2%</div>
-          </div>
-        </div>
+        <div class="grid-2" id="ratesGrid"></div>
 
         <div class="section-header">
-          <h2 class="section-title">ASI 컨설팅 &amp; 고객센터 삐니</h2>
+          <h2 class="section-title" id="secAsiRatesTitle">ASI 컨설팅 &amp; 고객센터 삐니</h2>
         </div>
 
         <div class="chat-card">
           <div>
-            <div class="chat-top-title">🤖 ASI 컨설팅 · 삐니</div>
-            <div class="chat-top-sub">ASI 컨설팅을 이용하시고 자산 운용 안내를 받아보세요.</div>
+            <div class="chat-top-title" id="asiTitleRates">🤖 ASI 컨설팅 · 삐니</div>
+            <div class="chat-top-sub" id="asiSubRates">ASI 컨설팅을 이용하시고 자산 운용 안내를 받아보세요.</div>
           </div>
 
-          <div class="chat-history" id="chatHistoryRates">
-            <div class="chat-bubble-ai">삐니: ASI 컨설팅을 이용해 보세요. 무엇을 도와드릴까요?</div>
-            <div class="chat-bubble-ai" id="chatStatusBubbleRates">삐니: ASI 컨설팅 안내 · 잔고 11778.8954 π · 누적 이자 +₩ 482657.3672 π</div>
-          </div>
+          <div class="chat-history" id="chatHistoryRates"></div>
 
           <div class="chat-input-row">
-            <input type="text" class="field-input" id="chatInputRates" placeholder="ASI 컨설팅 · 삐니에게 문의" />
+            <input type="text" class="field-input" id="chatInputRates" />
             <button type="button" class="chat-send-btn" id="chatSendBtnRates">전송</button>
           </div>
         </div>
 
-        <!-- 유튜브 & 틱톡 (ASI 컨설팅 & 고객센터 삐니 아래 배치) -->
-        <div class="chat-card">
+        <div class="chat-card" id="socialCardRates">
           <div>
-            <div class="chat-top-title">📺 유튜브 &amp; 틱톡</div>
-            <div class="chat-top-sub">ASI 컨설팅 안내 · 글로벌 채널</div>
+            <div class="chat-top-title" id="socialTitleRates">📺 유튜브 &amp; 틱톡</div>
+            <div class="chat-top-sub" id="socialSubRates">ASI 컨설팅 안내 · 글로벌 채널</div>
           </div>
 
           <div class="social-grid">
-            <button type="button" class="yt-box" id="ytChannelBtnRates">
-              <div class="social-platform">▶ YouTube</div>
+            <button type="button" class="yt-box" id="ytChannelBtnRates" data-social="youtube">
+              <div class="social-platform" id="ytLabelRates">▶ YouTube</div>
               <div class="social-handle">@Hyekong2026</div>
             </button>
-            <button type="button" class="tt-box" id="ttChannelBtnRates">
-              <div class="social-platform">♪ TikTok</div>
+            <button type="button" class="tt-box" id="ttChannelBtnRates" data-social="tiktok">
+              <div class="social-platform" id="ttLabelRates">♪ TikTok</div>
               <div class="social-handle">@Hyekong2026</div>
             </button>
           </div>
 
           <div class="contact-footer-row">
-            <span>문의: support@hkwb.world</span>
-            <span>추천인: ljw2358</span>
+            <span id="supportEmailRates">문의: support@hkwb.world</span>
+            <span id="referralFooterRates">추천인: ljw2358</span>
           </div>
         </div>
       </section>
@@ -1177,8 +1099,8 @@
       <section class="tab-panel" id="tab-bank">
         <div class="coming-card">
           <span class="coming-badge">COMING SOON</span>
-          <h2 class="section-title">HKWB 인터넷 뱅킹 · HK-BANK</h2>
-          <p class="stat-desc">HKWB Web3 코어와 연동되는 인터넷 뱅킹 서비스가 준비 중입니다. (ljw2358.github.io/HK-BANK)</p>
+          <h2 class="section-title" id="bankTabTitle">HKWB 인터넷 뱅킹 · HK-BANK</h2>
+          <p class="stat-desc" id="bankTabDesc">HKWB Web3 코어와 연동되는 인터넷 뱅킹 서비스가 준비 중입니다. (ljw2358.github.io/HK-BANK)</p>
         </div>
       </section>
 
@@ -1186,34 +1108,30 @@
       <section class="tab-panel" id="tab-glasses">
         <div class="coming-card">
           <span class="coming-badge">COMING SOON</span>
-          <h2 class="section-title">HK-NEXUS 스마트 안경폰</h2>
-          <p class="stat-desc">독립형 스마트 글라스 폰 플랫폼이 준비 중입니다. (lzw2358.github.io/hk-nexus)</p>
+          <h2 class="section-title" id="glassesTabTitle">HK-NEXUS 스마트 안경폰</h2>
+          <p class="stat-desc" id="glassesTabDesc">독립형 스마트 글라스 폰 플랫폼이 준비 중입니다. (lzw2358.github.io/hk-nexus)</p>
         </div>
       </section>
     </main>
 
-    <!-- 하단 고정 독 (60 LANGS 언어 바 + 4탭 네비게이션) -->
+    <!-- 하단 고정 4탭 네비게이션 -->
     <div class="bottom-dock">
-      <div class="bottom-lang-strip">
-        <span class="bottom-lang-badge">🌐 60 LANGS</span>
-        <select class="bottom-lang-select" id="bottomLangSelect" aria-label="하단 언어 선택"></select>
-      </div>
-      <nav class="bottom-tabs" aria-label="하단 메뉴">
+      <nav class="bottom-tabs" aria-label="Bottom Navigation">
         <button type="button" class="nav-tab-btn active" data-tab="tab-home">
           <span class="nav-tab-icon">🏠</span>
-          <span>홈</span>
+          <span id="navTabHome">홈</span>
         </button>
         <button type="button" class="nav-tab-btn" data-tab="tab-rates">
           <span class="nav-tab-icon">📈</span>
-          <span>이율</span>
+          <span id="navTabRates">이율</span>
         </button>
         <button type="button" class="nav-tab-btn" data-tab="tab-bank">
           <span class="nav-tab-icon">🏛️</span>
-          <span>은행</span>
+          <span id="navTabBank">은행</span>
         </button>
         <button type="button" class="nav-tab-btn" data-tab="tab-glasses">
           <span class="nav-tab-icon">👓</span>
-          <span>안경폰</span>
+          <span id="navTabGlasses">안경폰</span>
         </button>
       </nav>
     </div>
@@ -1223,44 +1141,44 @@
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer-panel">
       <div class="drawer-top-bar">
-        <div class="brand-title">HKWB 메뉴</div>
+        <div class="brand-title" id="drawerMenuTitle">HKWB 메뉴</div>
         <button type="button" class="drawer-close-pill" id="closeDrawerBtn">✕ 닫기</button>
       </div>
-      <div class="hero-meta-line">추천인: ljw2358 · support@hkwb.world</div>
+      <div class="hero-meta-line" id="drawerContactMeta">추천인: ljw2358 · support@hkwb.world</div>
 
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-home">
-        <span>🏠 홈 · 자산 대시보드</span>
+        <span id="drawerItemHome">🏠 홈 · 자산 대시보드</span>
         <span>›</span>
       </button>
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-rates">
-        <span>📈 기간별 이율 &amp; ASI 삐니</span>
+        <span id="drawerItemRates">📈 기간별 이율 &amp; ASI 삐니</span>
         <span>›</span>
       </button>
       <button type="button" class="drawer-item-btn accent-gold" id="drawerWhitepaperBtn">
-        <span>📘 백서 (Whitepaper)</span>
-        <span>보기</span>
+        <span id="drawerItemWhitepaper">📘 백서 (Whitepaper)</span>
+        <span id="drawerViewBadge1">보기</span>
       </button>
       <button type="button" class="drawer-item-btn accent-gold" id="drawerFaqBtn">
-        <span>❓ FAQ (자주 묻는 질문)</span>
-        <span>보기</span>
+        <span id="drawerItemFaq">❓ FAQ (자주 묻는 질문)</span>
+        <span id="drawerViewBadge2">보기</span>
       </button>
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-bank">
-        <span>🏛️ 은행 (COMING SOON)</span>
+        <span id="drawerItemBank">🏛️ 은행 (COMING SOON)</span>
         <span>›</span>
       </button>
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-glasses">
-        <span>👓 안경폰 (COMING SOON)</span>
+        <span id="drawerItemGlasses">👓 안경폰 (COMING SOON)</span>
         <span>›</span>
       </button>
       <button type="button" class="drawer-item-btn" id="drawerKycBtn">
-        <span>🪪 6포즈 얼굴인식 &amp; 신분증 등록</span>
+        <span id="drawerItemKyc">🪪 6포즈 얼굴인식 &amp; 신분증 등록</span>
         <span>›</span>
       </button>
 
       <!-- 햄버거 메뉴 내 100개 항목 리스트 -->
       <div class="drawer-100-box">
-        <div class="drawer-100-title">📋 100대 분산 연동 · 허브 · 글로벌 항목 (1~100)</div>
-        <input type="text" class="field-input" id="hundredFilterInput" placeholder="1~100 항목 검색..." style="padding:10px 12px; font-size:13px;" />
+        <div class="drawer-100-title" id="drawerHundredTitle">📋 100대 분산 연동 · 허브 · 글로벌 항목 (1~100)</div>
+        <input type="text" class="field-input" id="hundredFilterInput" style="padding:10px 12px; font-size:13px;" />
         <div class="drawer-100-list" id="hundredItemList"></div>
       </div>
     </aside>
@@ -1287,8 +1205,8 @@
       </div>
 
       <div id="idUploadBox" style="display:none; flex-direction:column; gap:10px;">
-        <label class="stat-label" for="idHolderNameInput">신분증(운전면허증 / 주민등록증) 성함 입력</label>
-        <input type="text" class="field-input" id="idHolderNameInput" placeholder="예: 홍길동" />
+        <label class="stat-label" for="idHolderNameInput" id="idNameLabel">신분증(운전면허증 / 주민등록증) 성함 입력</label>
+        <input type="text" class="field-input" id="idHolderNameInput" />
         <button type="button" class="modal-btn-primary" id="completeIdRegBtn">신분증 등록 완료</button>
       </div>
 
@@ -1300,12 +1218,17 @@
   <script>
     (function () {
       const state = {
+        langIndex: 0,
         baseKrw: 12840000,
         piBalance: 11778.8954,
         liveInterestKrw: 482658.1952,
         activePrincipalPi: 100.0,
-        activeTermLabel: "1년 (6~10%)",
-        verifiedMemberName: ""
+        activeTermCode: "1y",
+        verifiedMemberName: "",
+        chatMessages: [{ sender: "ai", type: "greeting" }],
+        activeDocType: "whitepaper",
+        activeKycNodeKey: "deposit",
+        currentTabId: "tab-home"
       };
 
       const toastEl = document.getElementById("toastBanner");
@@ -1316,8 +1239,8 @@
         showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
       }
 
-      // 상단 & 하단 언어 목록 생성 (60 LANGS 동기화)
-      const LANG_BASE = [
+      // 60개 언어 목록
+      const LANG_OPTIONS = [
         "1. 한국어", "2. English", "3. 中文 (简体)", "4. 日本語", "5. Español",
         "6. Français", "7. Deutsch", "8. العربية", "9. Русский", "10. Português",
         "11. 中文 (繁體)", "12. हिन्दी", "13. Bahasa Indonesia", "14. Tiếng Việt", "15. ไทย",
@@ -1332,116 +1255,985 @@
         "56. Galego", "57. Kiswahili", "58. Zulu", "59. Tagalog", "60. Malay"
       ];
 
-      const headerLangSelect = document.getElementById("headerLangSelect");
-      const bottomLangSelect = document.getElementById("bottomLangSelect");
+      // 핵심 번역 사전
+      const I18N = {
+        ko: {
+          htmlLang: "ko",
+          heroHeadline: "인류와 기술이 공존하는 차세대 디지털 금융",
+          heroMeta: "추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "개인 자산 대시보드",
+          profitSplit: "순이익 배분: UBI 30% · 경영비 30% · HK 사회재단 30%",
+          totalAssetLabel: "통합 추정 자산",
+          piAssetLabel: "파이코인 연동 자산",
+          piAssetDesc: "메인넷 원장 연동 잔고",
+          liveInterestLabel: "실시간 누적 이자",
+          liveInterestDesc: "초단위 실시간 누적 반영",
+          secNodes: "10대 분산 연동망",
+          reliefPill: "구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
+          nodes: {
+            wallet: ["지갑연결", "연동 · 상태"],
+            transfer: ["송금", "주소 · 전송"],
+            payment: ["결제", "수단 · 승인"],
+            deposit: ["예치", "기간이율 · 중도2%"],
+            reward: ["보상", "활동 · 수령"],
+            ubi: ["기본소득", "UBI · 수령"],
+            swap: ["스왑", "자산 · 교환"],
+            dex: ["DEX 스왑", "풀 · 체결"],
+            lp: ["LP 스테이킹", "유동성 · 예치"],
+            piQty: ["PI 수량", "원장 · 검증"]
+          },
+          layer1: "🧅 1겹 · 4. 예치 — 수량 & 기간별 이율 선택",
+          depositPlaceholder: "예치 수량 입력 (π)",
+          terms: {
+            "6m": ["6개월 · 4~7%", "6개월 (4~7%)"],
+            "1y": ["1년 · 6~10%", "1년 (6~10%)"],
+            "2y": ["2년 · 8~14%", "2년 (8~14%)"],
+            "3y": ["3년 · 10~18%", "3년 (10~18%)"],
+            "5y": ["5년 · 15~23%", "5년 (15~23%)"]
+          },
+          layer2: "🧅 2겹 · 만기 이자 & 중도 해지(2% 적용) 계산",
+          calcPeriodLine: (label) => `선택 기간: ${label}`,
+          calcExpectedLine: (val) => `만기 예상 이자(기준): +${val} π`,
+          calcEarlyLine: (bonus, total) => `중도 해지 시(2% 적용): +${bonus} π (총 수령 ${total} π)`,
+          layer3: "🧅 3겹 · 예치 실행 / 중도 해지(2% 적용) 실행",
+          btnDepositExec: "예치 실행",
+          btnEarlyCancel: "중도 해지 (2% 적용)",
+          activeDepositText: (amt, label) => `현재 예치 원금: ${amt} π (${label})`,
+          asiTitle: "🤖 ASI 컨설팅 · 삐니",
+          asiSub: "ASI 컨설팅을 이용하시고 자산 운용 안내를 받아보세요.",
+          asiGreeting: "삐니: ASI 컨설팅을 이용해 보세요. 무엇을 도와드릴까요?",
+          asiStatus: (bal, intr) => `삐니: ASI 컨설팅 안내 · 잔고 ${bal} π · 누적 이자 +₩ ${intr} π`,
+          asiReply: (q) => `삐니: 문의하신 '${q}' 내용을 확인했습니다. 기간별 이율은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며 중도 해지는 2%가 적용됩니다.`,
+          chatPlaceholder: "ASI 컨설팅 · 삐니에게 문의",
+          chatSend: "전송",
+          socialTitle: "📺 유튜브 & 틱톡",
+          socialSub: "ASI 컨설팅 안내 · 글로벌 채널",
+          ytLabel: "▶ YouTube",
+          ttLabel: "♪ TikTok",
+          supportEmail: "문의: support@hkwb.world",
+          referralFooter: "추천인: ljw2358",
+          secRates: "기간별 이율",
+          ratesPill: "ASI 삐니 매시간 이율 고시 · 중도 해지 2% 적용",
+          rateNote: "삐니 시간별 고시 · 중도 2%",
+          promoLabel: "프로모션",
+          promoMax: "최대 31.4%",
+          secAsiRates: "ASI 컨설팅 & 고객센터 삐니",
+          bankTitle: "HKWB 인터넷 뱅킹 · HK-BANK",
+          bankDesc: "HKWB Web3 코어와 연동되는 인터넷 뱅킹 서비스가 준비 중입니다. (ljw2358.github.io/HK-BANK)",
+          glassesTitle: "HK-NEXUS 스마트 안경폰",
+          glassesDesc: "독립형 스마트 글라스 폰 플랫폼이 준비 중입니다. (lzw2358.github.io/hk-nexus)",
+          navHome: "홈",
+          navRates: "이율",
+          navBank: "은행",
+          navGlasses: "안경폰",
+          drawerMenuTitle: "HKWB 메뉴",
+          closeBtn: "✕ 닫기",
+          drawerContactMeta: "추천인: ljw2358 · support@hkwb.world",
+          drawerHome: "🏠 홈 · 자산 대시보드",
+          drawerRates: "📈 기간별 이율 & ASI 삐니",
+          drawerWhitepaper: "📘 백서 (Whitepaper)",
+          drawerFaq: "❓ FAQ (자주 묻는 질문)",
+          drawerBank: "🏛️ 은행 (COMING SOON)",
+          drawerGlasses: "👓 안경폰 (COMING SOON)",
+          drawerKyc: "🪪 6포즈 얼굴인식 & 신분증 등록",
+          viewBadge: "보기",
+          hundredTitle: "📋 100대 분산 연동 · 허브 · 글로벌 항목 (1~100)",
+          hundredSearchPlaceholder: "1~100 항목 검색...",
+          whitepaperModalTitle: "📘 HKWB 백서 (Whitepaper)",
+          faqModalTitle: "❓ HKWB FAQ (자주 묻는 질문)",
+          closeModalBtn: "닫기",
+          whitepaperSections: [
+            {
+              title: "1. HKWB 플랫폼 아키텍처",
+              body: "HKWB(hkwb.world)는 Web3 디지털 금융 코어를 중심으로 인터넷 뱅킹(HK-BANK)과 독립형 스마트 안경폰(HK-NEXUS)을 연계하는 차세대 금융 네트워크입니다."
+            },
+            {
+              title: "2. 10대 분산 연동망",
+              body: "지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량 10개 핵심 모듈로 구성되며, 접근 시 6포즈 얼굴인식과 신분증 확인 절차를 제공합니다."
+            },
+            {
+              title: "3. 순이익 배분 및 풀 운용",
+              body: "순이익은 UBI 30%, 회사 경영비 30%, HK 사회재단 30% 구조로 배분되며, 유동성 풀과 예치 운용 비율은 7:3 원칙을 따릅니다."
+            },
+            {
+              title: "4. 가변 예치 이율 & 중도 해지",
+              body: "ASI 고객센터 삐니가 기간별 가변 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%)을 고시하며, 중도 해지 시 2%가 적용됩니다."
+            }
+          ],
+          faqSections: [
+            {
+              title: "Q. 추천인 코드와 공식 문의 채널은 무엇인가요?",
+              body: "추천인 코드는 소문자 ljw2358이며, 공식 도메인은 hkwb.world, 공식 문의 이메일은 support@hkwb.world입니다."
+            },
+            {
+              title: "Q. 기간별 예치 이율과 중도 해지 이율은 어떻게 되나요?",
+              body: "6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23% 범위 내에서 ASI 삐니가 고시하며 중도 해지 시 2%가 적용됩니다."
+            },
+            {
+              title: "Q. 은행과 안경폰 탭은 언제 이용할 수 있나요?",
+              body: "현재 은행(HK-BANK)과 안경폰(HK-NEXUS) 탭은 순차 오픈을 준비 중이며 COMING SOON 상태로 안내됩니다."
+            },
+            {
+              title: "Q. 10대 분산 연동망 인증은 어떻게 진행되나요?",
+              body: "정면·오른쪽·왼쪽·위·아래·웃음 각 3초씩 6포즈 얼굴인식 후 운전면허증 또는 주민등록증 정보를 등록합니다."
+            }
+          ],
+          kycDesc: "정면 3초, 오른쪽 3초, 왼쪽 3초, 위 3초, 아래 3초, 웃음 3초 순서로 진행 후 신분증을 등록합니다.",
+          kycReady: "준비 완료",
+          kycStartBtn: "6포즈 얼굴인식 시작",
+          kycDoneLabel: "6포즈 완료",
+          kycIdPrompt: "얼굴인식이 완료되었습니다. 운전면허증 또는 주민등록증 성함을 입력해 주세요.",
+          idNameLabel: "신분증(운전면허증 / 주민등록증) 성함 입력",
+          idNamePlaceholder: "예: 홍길동",
+          idCompleteBtn: "신분증 등록 완료",
+          poses: ["정면 (3초)", "오른쪽 (3초)", "왼쪽 (3초)", "위쪽 (3초)", "아래쪽 (3초)", "웃음 (3초)"],
+          toastDeposit: (amt) => `${amt} π 예치가 실행되었습니다.`,
+          toastEarly: (bonus) => `중도 해지(2% 적용): +${bonus} π 반영 안내`,
+          toastWelcome: (name) => `${name}님 어서오세요! 신분증 및 얼굴인식 등록이 완료되었습니다.`,
+          toastLang: (lang) => `언어 변환 완료: ${lang}`
+        },
+        en: {
+          htmlLang: "en",
+          heroHeadline: "Next-Gen Digital Finance Where Humanity & Technology Coexist",
+          heroMeta: "Referral ID (Default): ljw2358 · Official Domain: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "Personal Asset Dashboard",
+          profitSplit: "Net Profit Split: UBI 30% · Operations 30% · HK Social Foundation 30%",
+          totalAssetLabel: "Estimated Total Assets",
+          piAssetLabel: "Pi Network Linked Assets",
+          piAssetDesc: "Mainnet ledger linked balance",
+          liveInterestLabel: "Real-Time Accrued Interest",
+          liveInterestDesc: "Updated live every second",
+          secNodes: "10-Node Distributed Network",
+          reliefPill: "Relief Partners: MSF · Save the Children · UNHCR",
+          nodes: {
+            wallet: ["Wallet Link", "Link · Status"],
+            transfer: ["Transfer", "Address · Send"],
+            payment: ["Payment", "Method · Auth"],
+            deposit: ["Deposit", "Term APR · Early 2%"],
+            reward: ["Rewards", "Activity · Claim"],
+            ubi: ["Basic Income", "UBI · Claim"],
+            swap: ["Swap", "Asset · Exchange"],
+            dex: ["DEX Swap", "Pool · Settle"],
+            lp: ["LP Staking", "Liquidity · Lock"],
+            piQty: ["PI Balance", "Ledger · Verify"]
+          },
+          layer1: "🧅 Layer 1 · 4. Deposit — Amount & Term Rate",
+          depositPlaceholder: "Enter deposit amount (π)",
+          terms: {
+            "6m": ["6 Months · 4~7%", "6 Months (4~7%)"],
+            "1y": ["1 Year · 6~10%", "1 Year (6~10%)"],
+            "2y": ["2 Years · 8~14%", "2 Years (8~14%)"],
+            "3y": ["3 Years · 10~18%", "3 Years (10~18%)"],
+            "5y": ["5 Years · 15~23%", "5 Years (15~23%)"]
+          },
+          layer2: "🧅 Layer 2 · Maturity Interest & Early Exit (2%)",
+          calcPeriodLine: (label) => `Selected Term: ${label}`,
+          calcExpectedLine: (val) => `Est. Maturity Interest: +${val} π`,
+          calcEarlyLine: (bonus, total) => `Early Exit (2%): +${bonus} π (Total ${total} π)`,
+          layer3: "🧅 Layer 3 · Execute Deposit / Early Exit (2%)",
+          btnDepositExec: "Execute Deposit",
+          btnEarlyCancel: "Early Exit (2% Rate)",
+          activeDepositText: (amt, label) => `Active Principal: ${amt} π (${label})`,
+          asiTitle: "🤖 ASI Consulting · Bbeeni",
+          asiSub: "Use ASI Consulting for asset management guidance.",
+          asiGreeting: "Bbeeni: Welcome to ASI Consulting. How may I assist you?",
+          asiStatus: (bal, intr) => `Bbeeni: ASI Advisory · Balance ${bal} π · Interest +₩ ${intr} π`,
+          asiReply: (q) => `Bbeeni: Regarding '${q}', term rates are 6M 4~7%, 1Y 6~10%, 2Y 8~14%, 3Y 10~18%, 5Y 15~23% with 2% early exit.`,
+          chatPlaceholder: "Ask ASI Consulting · Bbeeni",
+          chatSend: "Send",
+          socialTitle: "📺 YouTube & TikTok",
+          socialSub: "ASI Consulting · Global Channels",
+          ytLabel: "▶ YouTube",
+          ttLabel: "♪ TikTok",
+          supportEmail: "Support: support@hkwb.world",
+          referralFooter: "Referral: ljw2358",
+          secRates: "Term Interest Rates",
+          ratesPill: "Hourly Rate Notice by ASI Bbeeni · 2% Early Exit",
+          rateNote: "Hourly Bbeeni Notice · Early 2%",
+          promoLabel: "Promotion",
+          promoMax: "Up to 31.4%",
+          secAsiRates: "ASI Consulting & Support Bbeeni",
+          bankTitle: "HKWB Internet Banking · HK-BANK",
+          bankDesc: "Internet banking linked to HKWB Web3 core is coming soon. (ljw2358.github.io/HK-BANK)",
+          glassesTitle: "HK-NEXUS Smart Glasses Phone",
+          glassesDesc: "Standalone smart glass phone platform is coming soon. (lzw2358.github.io/hk-nexus)",
+          navHome: "Home",
+          navRates: "Rates",
+          navBank: "Bank",
+          navGlasses: "Glasses",
+          drawerMenuTitle: "HKWB Menu",
+          closeBtn: "✕ Close",
+          drawerContactMeta: "Referral: ljw2358 · support@hkwb.world",
+          drawerHome: "🏠 Home · Asset Dashboard",
+          drawerRates: "📈 Term Rates & ASI Bbeeni",
+          drawerWhitepaper: "📘 Whitepaper",
+          drawerFaq: "❓ FAQ",
+          drawerBank: "🏛️ Bank (COMING SOON)",
+          drawerGlasses: "👓 Smart Glasses (COMING SOON)",
+          drawerKyc: "🪪 6-Pose Face & ID Registration",
+          viewBadge: "Open",
+          hundredTitle: "📋 100 Distributed & Hub Items (1~100)",
+          hundredSearchPlaceholder: "Search 1~100 items...",
+          whitepaperModalTitle: "📘 HKWB Whitepaper",
+          faqModalTitle: "❓ HKWB FAQ",
+          closeModalBtn: "Close",
+          whitepaperSections: [
+            {
+              title: "1. HKWB Platform Architecture",
+              body: "HKWB (hkwb.world) connects a Web3 digital finance core with HK-BANK internet banking and the standalone HK-NEXUS smart glasses phone."
+            },
+            {
+              title: "2. 10-Node Distributed Network",
+              body: "Includes Wallet Link, Transfer, Payment, Deposit, Rewards, UBI, Swap, DEX Swap, LP Staking, and PI Balance with 6-pose face and ID verification."
+            },
+            {
+              title: "3. Net Profit Allocation & Pool Ratio",
+              body: "Net profit allocates 30% to UBI, 30% to operations, and 30% to HK Social Foundation, with a 7:3 liquidity-to-deposit ratio."
+            },
+            {
+              title: "4. Variable Rates & Early Termination",
+              body: "ASI Bbeeni publishes variable rates (6M 4~7%, 1Y 6~10%, 2Y 8~14%, 3Y 10~18%, 5Y 15~23%) with a 2% early exit rate."
+            }
+          ],
+          faqSections: [
+            {
+              title: "Q. What are the referral code and official contact?",
+              body: "The referral code is lowercase ljw2358, domain is hkwb.world, and support email is support@hkwb.world."
+            },
+            {
+              title: "Q. What are the deposit and early exit rates?",
+              body: "Rates range 4~7% (6M), 6~10% (1Y), 8~14% (2Y), 10~18% (3Y), and 15~23% (5Y) with 2% on early termination."
+            },
+            {
+              title: "Q. When will Bank and Glasses tabs launch?",
+              body: "Bank (HK-BANK) and Smart Glasses (HK-NEXUS) are currently marked COMING SOON."
+            },
+            {
+              title: "Q. How does 6-pose face & ID verification work?",
+              body: "Complete 3s each for Front, Right, Left, Up, Down, and Smile poses, then register your driver's license or ID card."
+            }
+          ],
+          kycDesc: "Complete 3s each for Front, Right, Left, Up, Down, and Smile poses, then register your ID card.",
+          kycReady: "Ready",
+          kycStartBtn: "Start 6-Pose Face Scan",
+          kycDoneLabel: "6 Poses Done",
+          kycIdPrompt: "Face scan complete. Enter your name from your driver's license or national ID.",
+          idNameLabel: "ID Card Name (Driver's License / Resident ID)",
+          idNamePlaceholder: "e.g. Hong Gildong",
+          idCompleteBtn: "Complete ID Registration",
+          poses: ["Front (3s)", "Right (3s)", "Left (3s)", "Up (3s)", "Down (3s)", "Smile (3s)"],
+          toastDeposit: (amt) => `Deposit executed: ${amt} π`,
+          toastEarly: (bonus) => `Early exit (2%): +${bonus} π`,
+          toastWelcome: (name) => `Welcome, ${name}! Face & ID registration completed.`,
+          toastLang: (lang) => `Language switched: ${lang}`
+        },
+        zh: {
+          htmlLang: "zh-CN",
+          heroHeadline: "人机与技术共生的下一代数字金融",
+          heroMeta: "推荐码（默认）：ljw2358 · 官方域名：hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "个人资产仪表盘",
+          profitSplit: "净利润分配：UBI 30% · 运营费 30% · HK社会基金会 30%",
+          totalAssetLabel: "综合估算资产",
+          piAssetLabel: "Pi 网络联动资产",
+          piAssetDesc: "主网账本联动余额",
+          liveInterestLabel: "实时累计利息",
+          liveInterestDesc: "按秒实时累计更新",
+          secNodes: "十大分布式联动网络",
+          reliefPill: "救援伙伴：无国界医生 · 救助儿童会 · 联合国难民署",
+          nodes: {
+            wallet: ["钱包连接", "联动 · 状态"],
+            transfer: ["转账", "地址 · 发送"],
+            payment: ["支付", "方式 · 授权"],
+            deposit: ["定期存管", "期限利率 · 提前2%"],
+            reward: ["奖励", "活动 · 领取"],
+            ubi: ["基本收入", "UBI · 领取"],
+            swap: ["闪兑", "资产 · 兑换"],
+            dex: ["DEX 闪兑", "资金池 · 成交"],
+            lp: ["LP 质押", "流动性 · 锁仓"],
+            piQty: ["PI 数量", "账本 · 验证"]
+          },
+          layer1: "🧅 第一层 · 4. 存管 — 数量与期限利率选择",
+          depositPlaceholder: "输入存管数量 (π)",
+          terms: {
+            "6m": ["6个月 · 4~7%", "6个月 (4~7%)"],
+            "1y": ["1年 · 6~10%", "1年 (6~10%)"],
+            "2y": ["2年 · 8~14%", "2年 (8~14%)"],
+            "3y": ["3年 · 10~18%", "3年 (10~18%)"],
+            "5y": ["5年 · 15~23%", "5年 (15~23%)"]
+          },
+          layer2: "🧅 第二层 · 到期利息与提前解约(2%)计算",
+          calcPeriodLine: (label) => `所选期限：${label}`,
+          calcExpectedLine: (val) => `预计到期利息：+${val} π`,
+          calcEarlyLine: (bonus, total) => `提前解约(2%)：+${bonus} π（合计 ${total} π）`,
+          layer3: "🧅 第三层 · 执行存管 / 提前解约(2%)",
+          btnDepositExec: "执行存管",
+          btnEarlyCancel: "提前解约 (2% 利率)",
+          activeDepositText: (amt, label) => `当前存管本金：${amt} π (${label})`,
+          asiTitle: "🤖 ASI 咨询 · 삐니",
+          asiSub: "使用 ASI 咨询获取资产配置指导。",
+          asiGreeting: "삐니：欢迎使用 ASI 咨询，请问有什么可以帮您？",
+          asiStatus: (bal, intr) => `삐니：ASI 咨询 · 余额 ${bal} π · 累计利息 +₩ ${intr} π`,
+          asiReply: (q) => `삐니：已确认您的咨询“${q}”。存管利率为 6月 4~7%、1年 6~10%、2年 8~14%、3年 10~18%、5年 15~23%，提前解约适用 2%。`,
+          chatPlaceholder: "向 ASI 咨询 · 삐니 提问",
+          chatSend: "发送",
+          socialTitle: "📺 YouTube & TikTok",
+          socialSub: "ASI 咨询 · 全球频道",
+          ytLabel: "▶ YouTube",
+          ttLabel: "♪ TikTok",
+          supportEmail: "联系邮箱：support@hkwb.world",
+          referralFooter: "推荐码：ljw2358",
+          secRates: "期限利率表",
+          ratesPill: "ASI 삐니 每小时公布利率 · 提前解约 2%",
+          rateNote: "삐니 每小时公布 · 提前 2%",
+          promoLabel: "专属活动",
+          promoMax: "最高 31.4%",
+          secAsiRates: "ASI 咨询与客服 삐니",
+          bankTitle: "HKWB 互联网银行 · HK-BANK",
+          bankDesc: "连接 HKWB Web3 核心的互联网银行服务即将上线。(ljw2358.github.io/HK-BANK)",
+          glassesTitle: "HK-NEXUS 智能眼镜手机",
+          glassesDesc: "独立智能眼镜手机平台即将上线。(lzw2358.github.io/hk-nexus)",
+          navHome: "首页",
+          navRates: "利率",
+          navBank: "银行",
+          navGlasses: "眼镜手机",
+          drawerMenuTitle: "HKWB 菜单",
+          closeBtn: "✕ 关闭",
+          drawerContactMeta: "推荐码：ljw2358 · support@hkwb.world",
+          drawerHome: "🏠 首页 · 资产仪表盘",
+          drawerRates: "📈 期限利率 & ASI 삐니",
+          drawerWhitepaper: "📘 白皮书 (Whitepaper)",
+          drawerFaq: "❓ 常见问题 (FAQ)",
+          drawerBank: "🏛️ 银行 (COMING SOON)",
+          drawerGlasses: "👓 眼镜手机 (COMING SOON)",
+          drawerKyc: "🪪 六姿态人脸识别与证件登记",
+          viewBadge: "查看",
+          hundredTitle: "📋 百项分布式与枢纽目录 (1~100)",
+          hundredSearchPlaceholder: "搜索 1~100 项...",
+          whitepaperModalTitle: "📘 HKWB 白皮书",
+          faqModalTitle: "❓ HKWB 常见问题 (FAQ)",
+          closeModalBtn: "关闭",
+          whitepaperSections: [
+            {
+              title: "1. HKWB 平台架构",
+              body: "HKWB (hkwb.world) 以 Web3 数字金融核心连接互联网银行 HK-BANK 与独立智能眼镜手机 HK-NEXUS。"
+            },
+            {
+              title: "2. 十大分布式联动网络",
+              body: "涵盖钱包连接、转账、支付、存管、奖励、基本收入、闪兑、DEX闪兑、LP质押与PI数量，并配备六姿态人脸与证件核验。"
+            },
+            {
+              title: "3. 净利润分配与资金池比例",
+              body: "净利润按 UBI 30%、公司运营 30%、HK社会基金会 30% 分配，流动性池与存管按 7:3 配置。"
+            },
+            {
+              title: "4. 浮动利率与提前解约",
+              body: "由 ASI 삐니 公布期限利率（6月 4~7%、1年 6~10%、2年 8~14%、3年 10~18%、5年 15~23%），提前解约适用 2%。"
+            }
+          ],
+          faqSections: [
+            {
+              title: "Q. 推荐码与官方联系方式是什么？",
+              body: "推荐码为小写 ljw2358，官方域名为 hkwb.world，客服邮箱为 support@hkwb.world。"
+            },
+            {
+              title: "Q. 各期限存管利率与提前解约利率如何计算？",
+              body: "期限区间为 6月 4~7%、1年 6~10%、2年 8~14%、3年 10~18%、5年 15~23%，提前解约为 2%。"
+            },
+            {
+              title: "Q. 银行与眼镜手机标签何时开放？",
+              body: "银行（HK-BANK）与眼镜手机（HK-NEXUS）目前显示为 COMING SOON。"
+            },
+            {
+              title: "Q. 六姿态人脸识别与证件登记如何操作？",
+              body: "依次完成正脸3秒、右侧3秒、左侧3秒、抬头3秒、低头3秒、微笑3秒后录入驾照或身份证信息。"
+            }
+          ],
+          kycDesc: "依次完成正脸3秒、右侧3秒、左侧3秒、抬头3秒、低头3秒、微笑3秒后录入证件。",
+          kycReady: "已就绪",
+          kycStartBtn: "开始六姿态人脸识别",
+          kycDoneLabel: "六姿态完成",
+          kycIdPrompt: "人脸识别已完成，请输入驾驶证或身份证上的姓名。",
+          idNameLabel: "证件姓名（驾驶证 / 身份证）",
+          idNamePlaceholder: "例如：张三",
+          idCompleteBtn: "完成证件登记",
+          poses: ["正脸 (3秒)", "右侧 (3秒)", "左侧 (3秒)", "抬头 (3秒)", "低头 (3秒)", "微笑 (3秒)"],
+          toastDeposit: (amt) => `已执行存管：${amt} π`,
+          toastEarly: (bonus) => `提前解约(2%)：+${bonus} π`,
+          toastWelcome: (name) => `欢迎您，${name}！已完成人脸与证件登记。`,
+          toastLang: (lang) => `语言已切换：${lang}`
+        },
+        ja: {
+          htmlLang: "ja",
+          heroHeadline: "人類と技術が共生する次世代デジタル金融",
+          heroMeta: "紹介コード（初期値）: ljw2358 · 公式ドメイン: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "個人資産ダッシュボード",
+          profitSplit: "純利益配分: UBI 30% · 運営費 30% · HK社会財団 30%",
+          totalAssetLabel: "統合推定資産",
+          piAssetLabel: "Piネットワーク連動資産",
+          piAssetDesc: "メインネット台帳連動残高",
+          liveInterestLabel: "リアルタイム累計利息",
+          liveInterestDesc: "秒単位でリアルタイム反映",
+          secNodes: "10大分散連動ネットワーク",
+          reliefPill: "救援パートナー: 国境なき医師団 · セーブ・ザ・チルドレン · UNHCR",
+          nodes: {
+            wallet: ["ウォレット連携", "連携 · 状態"],
+            transfer: ["送金", "アドレス · 送信"],
+            payment: ["決済", "手段 · 承認"],
+            deposit: ["預金", "期間金利 · 中途2%"],
+            reward: ["報酬", "活動 · 受領"],
+            ubi: ["ベーシックインカム", "UBI · 受領"],
+            swap: ["スワップ", "資産 · 交換"],
+            dex: ["DEXスワップ", "プール · 約定"],
+            lp: ["LPステーキング", "流動性 · 預入"],
+            piQty: ["PI数量", "台帳 · 検証"]
+          },
+          layer1: "🧅 第1層 · 4. 預金 — 数量＆期間別金利選択",
+          depositPlaceholder: "預金数量を入力 (π)",
+          terms: {
+            "6m": ["6ヶ月 · 4~7%", "6ヶ月 (4~7%)"],
+            "1y": ["1年 · 6~10%", "1年 (6~10%)"],
+            "2y": ["2年 · 8~14%", "2年 (8~14%)"],
+            "3y": ["3年 · 10~18%", "3年 (10~18%)"],
+            "5y": ["5年 · 15~23%", "5年 (15~23%)"]
+          },
+          layer2: "🧅 第2層 · 満期利息＆中途解約(2%)計算",
+          calcPeriodLine: (label) => `選択期間: ${label}`,
+          calcExpectedLine: (val) => `満期予想利息: +${val} π`,
+          calcEarlyLine: (bonus, total) => `中途解約(2%): +${bonus} π (合計 ${total} π)`,
+          layer3: "🧅 第3層 · 預金実行 / 中途解約(2%)",
+          btnDepositExec: "預金実行",
+          btnEarlyCancel: "中途解約 (2% 適用)",
+          activeDepositText: (amt, label) => `現在預金元本: ${amt} π (${label})`,
+          asiTitle: "🤖 ASIコンサルティング · 삐니",
+          asiSub: "ASIコンサルティングで資産運用案内をご確認ください。",
+          asiGreeting: "삐니: ASIコンサルティングへようこそ。どのようなご用件でしょうか？",
+          asiStatus: (bal, intr) => `삐니: ASI案内 · 残高 ${bal} π · 累計利息 +₩ ${intr} π`,
+          asiReply: (q) => `삐니: 「${q}」を確認しました。期間金利は6ヶ月 4~7%、1年 6~10%、2年 8~14%、3年 10~18%、5年 15~23%で中途解約は2%です。`,
+          chatPlaceholder: "ASIコンサルティング · 삐니に質問",
+          chatSend: "送信",
+          socialTitle: "📺 YouTube & TikTok",
+          socialSub: "ASIコンサルティング · グローバルチャンネル",
+          ytLabel: "▶ YouTube",
+          ttLabel: "♪ TikTok",
+          supportEmail: "お問い合わせ: support@hkwb.world",
+          referralFooter: "紹介コード: ljw2358",
+          secRates: "期間別金利",
+          ratesPill: "ASI 삐니 毎時金利告知 · 中途解約 2% 適用",
+          rateNote: "삐니 毎時告知 · 中途 2%",
+          promoLabel: "プロモーション",
+          promoMax: "最大 31.4%",
+          secAsiRates: "ASIコンサルティング＆カスタマーセンター 삐니",
+          bankTitle: "HKWB インターネットバンキング · HK-BANK",
+          bankDesc: "HKWB Web3コアと連動するインターネットバンキング準備中です。(ljw2358.github.io/HK-BANK)",
+          glassesTitle: "HK-NEXUS スマートグラスフォン",
+          glassesDesc: "独立型スマートグラスフォン準備中です。(lzw2358.github.io/hk-nexus)",
+          navHome: "ホーム",
+          navRates: "金利",
+          navBank: "銀行",
+          navGlasses: "グラスフォン",
+          drawerMenuTitle: "HKWB メニュー",
+          closeBtn: "✕ 閉じる",
+          drawerContactMeta: "紹介コード: ljw2358 · support@hkwb.world",
+          drawerHome: "🏠 ホーム · 資産ダッシュボード",
+          drawerRates: "📈 期間別金利 & ASI 삐니",
+          drawerWhitepaper: "📘 ホワイトペーパー (Whitepaper)",
+          drawerFaq: "❓ FAQ（よくある質問）",
+          drawerBank: "🏛️ 銀行 (COMING SOON)",
+          drawerGlasses: "👓 グラスフォン (COMING SOON)",
+          drawerKyc: "🪪 6ポーズ顔認証＆本人確認登録",
+          viewBadge: "開く",
+          hundredTitle: "📋 100分散連動 · ハブ · グローバル項目 (1~100)",
+          hundredSearchPlaceholder: "1~100 項目検索...",
+          whitepaperModalTitle: "📘 HKWB ホワイトペーパー",
+          faqModalTitle: "❓ HKWB FAQ（よくある質問）",
+          closeModalBtn: "閉じる",
+          whitepaperSections: [
+            {
+              title: "1. HKWB プラットフォーム構成",
+              body: "HKWB (hkwb.world) はWeb3金融コアを中心にHK-BANKと独立型HK-NEXUSグラスフォンを連携します。"
+            },
+            {
+              title: "2. 10大分散連動ネットワーク",
+              body: "ウォレット連携、送金、決済、預金、報酬、UBI、スワップ、DEXスワップ、LPステーキング、PI数量と6ポーズ顔認証・本人確認を備えます。"
+            },
+            {
+              title: "3. 純利益配分とプール比率",
+              body: "純利益はUBI 30%、運営費 30%、HK社会財団 30%に配分し、流動性プールと預金は7:3で運用します。"
+            },
+            {
+              title: "4. 変動金利と中途解約",
+              body: "ASI 삐니が期間別金利（6ヶ月 4~7%、1年 6~10%、2年 8~14%、3年 10~18%、5年 15~23%）を告知し、中途解約は2%です。"
+            }
+          ],
+          faqSections: [
+            {
+              title: "Q. 紹介コードと公式連絡先は何ですか？",
+              body: "紹介コードは小文字の ljw2358、公式ドメインは hkwb.world、サポートメールは support@hkwb.world です。"
+            },
+            {
+              title: "Q. 期間別金利と中途解約金利はどうなっていますか？",
+              body: "6ヶ月 4~7%、1年 6~10%、2年 8~14%、3年 10~18%、5年 15~23%で、中途解約時は2%が適用されます。"
+            },
+            {
+              title: "Q. 銀行とグラスフォンタブはいつ利用できますか？",
+              body: "銀行（HK-BANK）とグラスフォン（HK-NEXUS）は現在 COMING SOON です。"
+            },
+            {
+              title: "Q. 6ポーズ顔認証と本人確認の手順は？",
+              body: "正面3秒、右3秒、左3秒、上3秒、下3秒、笑顔3秒の後、運転免許証または身分証明書を登録します。"
+            }
+          ],
+          kycDesc: "正面3秒、右3秒、左3秒、上3秒、下3秒、笑顔3秒の順に進み、本人確認書類を登録します。",
+          kycReady: "準備完了",
+          kycStartBtn: "6ポーズ顔認証を開始",
+          kycDoneLabel: "6ポーズ完了",
+          kycIdPrompt: "顔認証が完了しました。運転免許証または身分証明書の氏名を入力してください。",
+          idNameLabel: "身分証明書氏名（運転免許証 / 住民票・身分証）",
+          idNamePlaceholder: "例: 山田太郎",
+          idCompleteBtn: "本人確認登録を完了",
+          poses: ["正面 (3秒)", "右側 (3秒)", "左側 (3秒)", "上側 (3秒)", "下側 (3秒)", "笑顔 (3秒)"],
+          toastDeposit: (amt) => `預金を実行しました: ${amt} π`,
+          toastEarly: (bonus) => `中途解約(2%): +${bonus} π`,
+          toastWelcome: (name) => `${name}様、ようこそ！顔認証と本人確認登録が完了しました。`,
+          toastLang: (lang) => `言語変換完了: ${lang}`
+        }
+      };
 
-      [headerLangSelect, bottomLangSelect].forEach((sel) => {
-        LANG_BASE.forEach((label, idx) => {
-          const opt = document.createElement("option");
-          opt.value = label;
-          opt.textContent = label;
-          if (idx === 0) opt.selected = true;
-          sel.appendChild(opt);
-        });
-      });
+      function getLocalePack(idx, langLabel) {
+        if (idx === 0) return I18N.ko;
+        if (idx === 1) return I18N.en;
+        if (idx === 2 || idx === 10) return I18N.zh;
+        if (idx === 3) return I18N.ja;
 
-      function syncLanguage(val) {
-        headerLangSelect.value = val;
-        bottomLangSelect.value = val;
-        showToast("선택된 언어: " + val);
+        const tag = `[${langLabel}]`;
+        return {
+          htmlLang: "en",
+          heroHeadline: `${tag} Next-Gen Digital Finance · HKWB (${langLabel})`,
+          heroMeta: `Referral ID: ljw2358 · Domain: hkwb.world · Locale: ${langLabel}`,
+          secDashboard: `${tag} Asset Dashboard`,
+          profitSplit: `Profit Split: UBI 30% · Operations 30% · HK Social Foundation 30% (${langLabel})`,
+          totalAssetLabel: `Estimated Total Assets (${langLabel})`,
+          piAssetLabel: `Pi Linked Assets (${langLabel})`,
+          piAssetDesc: `Mainnet ledger balance · ${langLabel}`,
+          liveInterestLabel: `Real-Time Interest (${langLabel})`,
+          liveInterestDesc: `Live per-second accrual · ${langLabel}`,
+          secNodes: `${tag} 10-Node Distributed Network`,
+          reliefPill: `Relief: MSF · Save the Children · UNHCR (${langLabel})`,
+          nodes: {
+            wallet: [`Wallet (${langLabel})`, "Link · Status"],
+            transfer: [`Transfer (${langLabel})`, "Address · Send"],
+            payment: [`Payment (${langLabel})`, "Method · Auth"],
+            deposit: [`Deposit (${langLabel})`, "Term · Early 2%"],
+            reward: [`Rewards (${langLabel})`, "Activity · Claim"],
+            ubi: [`UBI (${langLabel})`, "Income · Claim"],
+            swap: [`Swap (${langLabel})`, "Asset · Exchange"],
+            dex: [`DEX Swap (${langLabel})`, "Pool · Settle"],
+            lp: [`LP Staking (${langLabel})`, "Pool · Lock"],
+            piQty: [`PI Qty (${langLabel})`, "Ledger · Verify"]
+          },
+          layer1: `${tag} Layer 1 · Deposit Amount & Term`,
+          depositPlaceholder: `Amount (π) · ${langLabel}`,
+          terms: {
+            "6m": [`6M · 4~7% (${langLabel})`, `6M (4~7%) · ${langLabel}`],
+            "1y": [`1Y · 6~10% (${langLabel})`, `1Y (6~10%) · ${langLabel}`],
+            "2y": [`2Y · 8~14% (${langLabel})`, `2Y (8~14%) · ${langLabel}`],
+            "3y": [`3Y · 10~18% (${langLabel})`, `3Y (10~18%) · ${langLabel}`],
+            "5y": [`5Y · 15~23% (${langLabel})`, `5Y (15~23%) · ${langLabel}`]
+          },
+          layer2: `${tag} Layer 2 · Maturity & Early Exit (2%)`,
+          calcPeriodLine: (label) => `Term: ${label}`,
+          calcExpectedLine: (val) => `Maturity Interest: +${val} π`,
+          calcEarlyLine: (bonus, total) => `Early Exit (2%): +${bonus} π (Total ${total} π)`,
+          layer3: `${tag} Layer 3 · Execute Deposit / Exit (2%)`,
+          btnDepositExec: `Deposit (${langLabel})`,
+          btnEarlyCancel: `Early Exit 2% (${langLabel})`,
+          activeDepositText: (amt, label) => `Principal: ${amt} π (${label})`,
+          asiTitle: `🤖 ASI Consulting · 삐니 (${langLabel})`,
+          asiSub: `Global ASI Advisory · ${langLabel}`,
+          asiGreeting: `삐니 (${langLabel}): ASI Consulting ready. How can I help?`,
+          asiStatus: (bal, intr) => `삐니 (${langLabel}): ${bal} π · Interest +₩ ${intr} π`,
+          asiReply: (q) => `삐니 (${langLabel}): Checked '${q}'. Rates: 6M 4~7%, 1Y 6~10%, 2Y 8~14%, 3Y 10~18%, 5Y 15~23%, Early 2%.`,
+          chatPlaceholder: `Ask 삐니 (${langLabel})...`,
+          chatSend: `Send`,
+          socialTitle: `📺 YouTube & TikTok (${langLabel})`,
+          socialSub: `Global Channels · ${langLabel}`,
+          ytLabel: "▶ YouTube",
+          ttLabel: "♪ TikTok",
+          supportEmail: "Support: support@hkwb.world",
+          referralFooter: "Referral: ljw2358",
+          secRates: `${tag} Term Interest Rates`,
+          ratesPill: `Hourly Notice by 삐니 · Early Exit 2% (${langLabel})`,
+          rateNote: `Hourly Notice · Early 2%`,
+          promoLabel: `Promotion (${langLabel})`,
+          promoMax: "Up to 31.4%",
+          secAsiRates: `ASI Consulting & 삐니 (${langLabel})`,
+          bankTitle: `HKWB Bank · HK-BANK (${langLabel})`,
+          bankDesc: `COMING SOON · ljw2358.github.io/HK-BANK (${langLabel})`,
+          glassesTitle: `HK-NEXUS Smart Glasses (${langLabel})`,
+          glassesDesc: `COMING SOON · lzw2358.github.io/hk-nexus (${langLabel})`,
+          navHome: `Home`,
+          navRates: `Rates`,
+          navBank: `Bank`,
+          navGlasses: `Glasses`,
+          drawerMenuTitle: `HKWB (${langLabel})`,
+          closeBtn: `✕ Close`,
+          drawerContactMeta: `Referral: ljw2358 · support@hkwb.world`,
+          drawerHome: `🏠 Home (${langLabel})`,
+          drawerRates: `📈 Rates & 삐니 (${langLabel})`,
+          drawerWhitepaper: `📘 Whitepaper (${langLabel})`,
+          drawerFaq: `❓ FAQ (${langLabel})`,
+          drawerBank: `🏛️ Bank (${langLabel})`,
+          drawerGlasses: `👓 Glasses (${langLabel})`,
+          drawerKyc: `🪪 6-Pose Face & ID (${langLabel})`,
+          viewBadge: `View`,
+          hundredTitle: `📋 100 Distributed & Hub Items (${langLabel})`,
+          hundredSearchPlaceholder: `Filter 1~100 (${langLabel})...`,
+          whitepaperModalTitle: `📘 HKWB Whitepaper · ${langLabel}`,
+          faqModalTitle: `❓ HKWB FAQ · ${langLabel}`,
+          closeModalBtn: `Close`,
+          whitepaperSections: [
+            {
+              title: `1. HKWB Architecture (${langLabel})`,
+              body: `HKWB (hkwb.world) unifies Web3 finance, HK-BANK, and HK-NEXUS smart glasses for ${langLabel}.`
+            },
+            {
+              title: `2. 10 Distributed Nodes (${langLabel})`,
+              body: `Wallet Link, Transfer, Payment, Deposit, Rewards, UBI, Swap, DEX Swap, LP Staking, and PI Qty with 6-pose face & ID verification (${langLabel}).`
+            },
+            {
+              title: `3. Profit Allocation & 7:3 Ratio (${langLabel})`,
+              body: `Net profit splits 30% UBI, 30% operations, and 30% HK Social Foundation with a 7:3 liquidity-to-deposit ratio (${langLabel}).`
+            },
+            {
+              title: `4. Variable Rates & 2% Early Exit (${langLabel})`,
+              body: `삐니 publishes 6M 4~7%, 1Y 6~10%, 2Y 8~14%, 3Y 10~18%, 5Y 15~23% with 2% early termination (${langLabel}).`
+            }
+          ],
+          faqSections: [
+            {
+              title: `Q. Referral & Contact (${langLabel})`,
+              body: `Referral code is ljw2358, domain is hkwb.world, support email is support@hkwb.world (${langLabel}).`
+            },
+            {
+              title: `Q. Deposit & Early Exit Rates (${langLabel})`,
+              body: `6M 4~7%, 1Y 6~10%, 2Y 8~14%, 3Y 10~18%, 5Y 15~23%; early exit is 2% (${langLabel}).`
+            },
+            {
+              title: `Q. Bank & Glasses Status (${langLabel})`,
+              body: `HK-BANK and HK-NEXUS are marked COMING SOON (${langLabel}).`
+            },
+            {
+              title: `Q. 6-Pose Face & ID Flow (${langLabel})`,
+              body: `3s each for Front, Right, Left, Up, Down, and Smile, followed by ID registration (${langLabel}).`
+            }
+          ],
+          kycDesc: `3s each for Front, Right, Left, Up, Down, and Smile, then ID registration (${langLabel}).`,
+          kycReady: "Ready",
+          kycStartBtn: `Start 6-Pose Scan (${langLabel})`,
+          kycDoneLabel: "6 Poses Done",
+          kycIdPrompt: `Enter ID card name (${langLabel}).`,
+          idNameLabel: `ID Name (${langLabel})`,
+          idNamePlaceholder: "Name",
+          idCompleteBtn: `Complete ID (${langLabel})`,
+          poses: ["Front (3s)", "Right (3s)", "Left (3s)", "Up (3s)", "Down (3s)", "Smile (3s)"],
+          toastDeposit: (amt) => `Deposit: ${amt} π (${langLabel})`,
+          toastEarly: (bonus) => `Early exit (2%): +${bonus} π (${langLabel})`,
+          toastWelcome: (name) => `Welcome, ${name}! (${langLabel})`,
+          toastLang: (lang) => `Language: ${lang}`
+        };
       }
 
-      headerLangSelect.addEventListener("change", () => syncLanguage(headerLangSelect.value));
-      bottomLangSelect.addEventListener("change", () => syncLanguage(bottomLangSelect.value));
+      const headerLangSelect = document.getElementById("headerLangSelect");
+      LANG_OPTIONS.forEach((label, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = label;
+        if (idx === 0) opt.selected = true;
+        headerLangSelect.appendChild(opt);
+      });
+
+      const depositTermSelect = document.getElementById("depositTermSelect");
+      const TERM_META = [
+        { code: "6m", min: 4, max: 7, mid: 5.5 },
+        { code: "1y", min: 6, max: 10, mid: 8 },
+        { code: "2y", min: 8, max: 14, mid: 11 },
+        { code: "3y", min: 10, max: 18, mid: 14 },
+        { code: "5y", min: 15, max: 23, mid: 19 }
+      ];
+
+      function populateTermSelect(pack) {
+        const prevCode = depositTermSelect.value || state.activeTermCode;
+        depositTermSelect.innerHTML = "";
+        TERM_META.forEach((tm) => {
+          const [optText, labelText] = pack.terms[tm.code];
+          const opt = document.createElement("option");
+          opt.value = tm.code;
+          opt.dataset.min = tm.min;
+          opt.dataset.max = tm.max;
+          opt.dataset.mid = tm.mid;
+          opt.dataset.label = labelText;
+          opt.textContent = optText;
+          if (tm.code === prevCode) opt.selected = true;
+          depositTermSelect.appendChild(opt);
+        });
+      }
+
+      function renderRatesGrid(pack) {
+        const ratesGrid = document.getElementById("ratesGrid");
+        ratesGrid.innerHTML = "";
+        TERM_META.forEach((tm) => {
+          const card = document.createElement("div");
+          card.className = "rate-tile";
+          card.innerHTML = `
+            <div class="rate-period">${pack.terms[tm.code][1].split(" (")[0]}</div>
+            <div class="rate-range">${tm.min}~${tm.max}%</div>
+            <div class="rate-note">${pack.rateNote}</div>
+          `;
+          ratesGrid.appendChild(card);
+        });
+        const promo = document.createElement("div");
+        promo.className = "rate-tile";
+        promo.innerHTML = `
+          <div class="rate-period">${pack.promoLabel}</div>
+          <div class="rate-range">${pack.promoMax}</div>
+          <div class="rate-note">${pack.rateNote}</div>
+        `;
+        ratesGrid.appendChild(promo);
+      }
+
+      function renderChatHistories(pack) {
+        const statusStr = pack.asiStatus(
+          state.piBalance.toFixed(4),
+          state.liveInterestKrw.toFixed(4)
+        );
+        ["chatHistoryHome", "chatHistoryRates"].forEach((id) => {
+          const box = document.getElementById(id);
+          if (!box) return;
+          box.innerHTML = "";
+
+          state.chatMessages.forEach((m) => {
+            if (m.type === "greeting") {
+              const d = document.createElement("div");
+              d.className = "chat-bubble-ai";
+              d.textContent = pack.asiGreeting;
+              box.appendChild(d);
+            } else if (m.type === "user") {
+              const d = document.createElement("div");
+              d.className = "chat-bubble-user";
+              d.textContent = m.text;
+              box.appendChild(d);
+            } else if (m.type === "reply") {
+              const d = document.createElement("div");
+              d.className = "chat-bubble-ai";
+              d.textContent = pack.asiReply(m.text);
+              box.appendChild(d);
+            }
+          });
+
+          const statusBubble = document.createElement("div");
+          statusBubble.className = "chat-bubble-ai";
+          statusBubble.classList.add("js-live-status-bubble");
+          statusBubble.textContent = statusStr;
+          box.appendChild(statusBubble);
+          box.scrollTop = box.scrollHeight;
+        });
+      }
+
+      function updateCalcSummary() {
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
+        const amt = Math.max(0, parseFloat(document.getElementById("depositAmountInput").value) || 0);
+        const opt = depositTermSelect.options[depositTermSelect.selectedIndex] || depositTermSelect.options[0];
+        const label = opt ? opt.dataset.label : "";
+        const midRate = opt ? parseFloat(opt.dataset.mid) / 100 : 0.11;
+        const expectedInterest = amt * midRate;
+        const earlyCancelBonus = amt * 0.02;
+        const earlyCancelTotal = amt + earlyCancelBonus;
+
+        document.getElementById("calcSummaryBox").innerHTML = `
+          <div>${pack.calcPeriodLine(label)}</div>
+          <div>${pack.calcExpectedLine(expectedInterest.toFixed(4))}</div>
+          <div>${pack.calcEarlyLine(earlyCancelBonus.toFixed(4), earlyCancelTotal.toFixed(4))}</div>
+        `;
+
+        const activeOptLabel = pack.terms[state.activeTermCode]
+          ? pack.terms[state.activeTermCode][1]
+          : label;
+        document.getElementById("activeDepositBanner").textContent = pack.activeDepositText(
+          state.activePrincipalPi.toFixed(4),
+          activeOptLabel
+        );
+      }
+
+      // 백서 & FAQ 모달 렌더링
+      const docModal = document.getElementById("docModal");
+      const docModalTitle = document.getElementById("docModalTitle");
+      const docModalContent = document.getElementById("docModalContent");
+
+      function renderDocModalContent() {
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
+        docModalContent.innerHTML = "";
+        const isFaq = state.activeDocType === "faq";
+        const sections = isFaq ? pack.faqSections : pack.whitepaperSections;
+        docModalTitle.textContent = isFaq ? pack.faqModalTitle : pack.whitepaperModalTitle;
+        document.getElementById("closeDocModalBtn").textContent = pack.closeModalBtn;
+
+        sections.forEach((sec) => {
+          const box = document.createElement("div");
+          box.className = "doc-section-box";
+          box.innerHTML = `<div class="doc-item-title">${sec.title}</div><div class="doc-item-body">${sec.body}</div>`;
+          docModalContent.appendChild(box);
+        });
+      }
+
+      function openDocModal(type) {
+        state.activeDocType = type;
+        renderDocModalContent();
+        docModal.classList.add("open");
+      }
+
+      // 전체 언어 뼈속 변환 함수
+      function applyLanguage(idx, notify) {
+        state.langIndex = idx;
+        const langLabel = LANG_OPTIONS[idx];
+        const pack = getLocalePack(idx, langLabel);
+        document.documentElement.lang = pack.htmlLang;
+
+        document.getElementById("heroHeadline").textContent = pack.heroHeadline;
+        document.getElementById("heroMetaLine").textContent = pack.heroMeta;
+        document.getElementById("secDashboardTitle").textContent = pack.secDashboard;
+        document.getElementById("profitSplitPill").textContent = pack.profitSplit;
+        document.getElementById("totalAssetLabel").textContent = pack.totalAssetLabel;
+        document.getElementById("piAssetLabel").textContent = pack.piAssetLabel;
+        document.getElementById("piAssetDesc").textContent = pack.piAssetDesc;
+        document.getElementById("liveInterestLabel").textContent = pack.liveInterestLabel;
+        document.getElementById("liveInterestDesc").textContent = pack.liveInterestDesc;
+        document.getElementById("secNodesTitle").textContent = pack.secNodes;
+        document.getElementById("reliefPill").textContent = pack.reliefPill;
+
+        const nodeMap = {
+          wallet: ["nodeTitleWallet", "nodeSubWallet"],
+          transfer: ["nodeTitleTransfer", "nodeSubTransfer"],
+          payment: ["nodeTitlePayment", "nodeSubPayment"],
+          deposit: ["nodeTitleDeposit", "nodeSubDeposit"],
+          reward: ["nodeTitleReward", "nodeSubReward"],
+          ubi: ["nodeTitleUbi", "nodeSubUbi"],
+          swap: ["nodeTitleSwap", "nodeSubSwap"],
+          dex: ["nodeTitleDex", "nodeSubDex"],
+          lp: ["nodeTitleLp", "nodeSubLp"],
+          piQty: ["nodeTitlePiQty", "nodeSubPiQty"]
+        };
+        Object.keys(nodeMap).forEach((k) => {
+          const [tId, sId] = nodeMap[k];
+          document.getElementById(tId).textContent = pack.nodes[k][0];
+          document.getElementById(sId).textContent = pack.nodes[k][1];
+        });
+
+        document.getElementById("layer1Title").textContent = pack.layer1;
+        document.getElementById("depositAmountInput").placeholder = pack.depositPlaceholder;
+        document.getElementById("layer2Title").textContent = pack.layer2;
+        document.getElementById("layer3Title").textContent = pack.layer3;
+        document.getElementById("btnDepositExec").textContent = pack.btnDepositExec;
+        document.getElementById("btnEarlyCancel").textContent = pack.btnEarlyCancel;
+
+        populateTermSelect(pack);
+        updateCalcSummary();
+        renderRatesGrid(pack);
+
+        ["Home", "Rates"].forEach((suffix) => {
+          document.getElementById("asiTitle" + suffix).textContent = pack.asiTitle;
+          document.getElementById("asiSub" + suffix).textContent = pack.asiSub;
+          document.getElementById("chatInput" + suffix).placeholder = pack.chatPlaceholder;
+          document.getElementById("chatSendBtn" + suffix).textContent = pack.chatSend;
+          document.getElementById("socialTitle" + suffix).textContent = pack.socialTitle;
+          document.getElementById("socialSub" + suffix).textContent = pack.socialSub;
+          document.getElementById("ytLabel" + suffix).textContent = pack.ytLabel;
+          document.getElementById("ttLabel" + suffix).textContent = pack.ttLabel;
+          document.getElementById("supportEmail" + suffix).textContent = pack.supportEmail;
+          document.getElementById("referralFooter" + suffix).textContent = pack.referralFooter;
+        });
+
+        document.getElementById("secRatesTitle").textContent = pack.secRates;
+        document.getElementById("ratesPill").textContent = pack.ratesPill;
+        document.getElementById("secAsiRatesTitle").textContent = pack.secAsiRates;
+        document.getElementById("bankTabTitle").textContent = pack.bankTitle;
+        document.getElementById("bankTabDesc").textContent = pack.bankDesc;
+        document.getElementById("glassesTabTitle").textContent = pack.glassesTitle;
+        document.getElementById("glassesTabDesc").textContent = pack.glassesDesc;
+
+        document.getElementById("navTabHome").textContent = pack.navHome;
+        document.getElementById("navTabRates").textContent = pack.navRates;
+        document.getElementById("navTabBank").textContent = pack.navBank;
+        document.getElementById("navTabGlasses").textContent = pack.navGlasses;
+
+        document.getElementById("drawerMenuTitle").textContent = pack.drawerMenuTitle;
+        document.getElementById("closeDrawerBtn").textContent = pack.closeBtn;
+        document.getElementById("drawerContactMeta").textContent = pack.drawerContactMeta;
+        document.getElementById("drawerItemHome").textContent = pack.drawerHome;
+        document.getElementById("drawerItemRates").textContent = pack.drawerRates;
+        document.getElementById("drawerItemWhitepaper").textContent = pack.drawerWhitepaper;
+        document.getElementById("drawerItemFaq").textContent = pack.drawerFaq;
+        document.getElementById("drawerItemBank").textContent = pack.drawerBank;
+        document.getElementById("drawerItemGlasses").textContent = pack.drawerGlasses;
+        document.getElementById("drawerItemKyc").textContent = pack.drawerKyc;
+        document.getElementById("drawerViewBadge1").textContent = pack.viewBadge;
+        document.getElementById("drawerViewBadge2").textContent = pack.viewBadge;
+        document.getElementById("drawerHundredTitle").textContent = pack.hundredTitle;
+        document.getElementById("hundredFilterInput").placeholder = pack.hundredSearchPlaceholder;
+
+        document.getElementById("kycModalDesc").textContent = pack.kycDesc;
+        document.getElementById("start6PoseBtn").textContent = pack.kycStartBtn;
+        document.getElementById("idNameLabel").textContent = pack.idNameLabel;
+        document.getElementById("idHolderNameInput").placeholder = pack.idNamePlaceholder;
+        document.getElementById("completeIdRegBtn").textContent = pack.idCompleteBtn;
+        document.getElementById("closeKycModalBtn").textContent = pack.closeModalBtn;
+
+        renderChatHistories(pack);
+        renderDocModalContent();
+        renderHundredItems(document.getElementById("hundredFilterInput").value);
+
+        if (notify) {
+          showToast(pack.toastLang(langLabel));
+        }
+      }
+
+      headerLangSelect.addEventListener("change", () => {
+        applyLanguage(parseInt(headerLangSelect.value, 10) || 0, true);
+      });
 
       // 초단위 실시간 누적 이자 반영
       const liveInterestEl = document.getElementById("liveInterestValue");
-      const chatStatusHomeEl = document.getElementById("chatStatusBubbleHome");
-      const chatStatusRatesEl = document.getElementById("chatStatusBubbleRates");
-
       setInterval(() => {
         state.liveInterestKrw += 0.0125;
         liveInterestEl.textContent = "₩ " + state.liveInterestKrw.toLocaleString("en-US", {
           minimumFractionDigits: 4,
           maximumFractionDigits: 4
         });
-        const statusText =
-          "삐니: ASI 컨설팅 안내 · 잔고 " +
-          state.piBalance.toFixed(4) +
-          " π · 누적 이자 +₩ " +
-          state.liveInterestKrw.toFixed(4) +
-          " π";
-        if (chatStatusHomeEl) chatStatusHomeEl.textContent = statusText;
-        if (chatStatusRatesEl) chatStatusRatesEl.textContent = statusText;
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
+        const statusStr = pack.asiStatus(
+          state.piBalance.toFixed(4),
+          state.liveInterestKrw.toFixed(4)
+        );
+        document.querySelectorAll(".js-live-status-bubble").forEach((el) => {
+          el.textContent = statusStr;
+        });
       }, 1000);
 
-      // 탭 전환
+      // 확실한 네비게이트 (탭 전환 + 스크롤 초기화)
       const navBtns = document.querySelectorAll(".nav-tab-btn");
       const tabPanels = document.querySelectorAll(".tab-panel");
-      function switchTab(tabId) {
+      function navigateToTab(tabId, toastMsg) {
+        state.currentTabId = tabId;
         tabPanels.forEach((p) => p.classList.toggle("active", p.id === tabId));
         navBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
         window.scrollTo({ top: 0, behavior: "smooth" });
+        if (toastMsg) showToast(toastMsg);
       }
+
       navBtns.forEach((btn) => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-      });
-
-      // 백서 & FAQ 모달 데이터
-      const docModal = document.getElementById("docModal");
-      const docModalTitle = document.getElementById("docModalTitle");
-      const docModalContent = document.getElementById("docModalContent");
-
-      const WHITEPAPER_SECTIONS = [
-        {
-          title: "1. HKWB 플랫폼 아키텍처",
-          body: "HKWB(hkwb.world)는 Web3 디지털 금융 코어를 중심으로 인터넷 뱅킹(HK-BANK)과 독립형 스마트 안경폰(HK-NEXUS)을 연계하는 차세대 금융 네트워크입니다."
-        },
-        {
-          title: "2. 10대 분산 연동망",
-          body: "지갑연결, 송금, 결제, 예치, 보상, 기본소득, 스왑, DEX 스왑, LP 스테이킹, PI 수량 10개 핵심 모듈로 구성되며, 접근 시 6포즈 얼굴인식과 신분증 확인 절차를 제공합니다."
-        },
-        {
-          title: "3. 순이익 배분 및 풀 운용",
-          body: "순이익은 UBI 30%, 회사 경영비 30%, HK 사회재단 30% 구조로 배분되며, 유동성 풀과 예치 운용 비율은 7:3 원칙을 따릅니다."
-        },
-        {
-          title: "4. 가변 예치 이율 & 중도 해지",
-          body: "ASI 고객센터 삐니가 기간별 가변 이율(6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%)을 고시하며, 중도 해지 시 2%가 적용됩니다."
-        }
-      ];
-
-      const FAQ_SECTIONS = [
-        {
-          title: "Q. 추천인 코드와 공식 문의 채널은 무엇인가요?",
-          body: "추천인 코드는 소문자 ljw2358이며, 공식 도메인은 hkwb.world, 공식 문의 이메일은 support@hkwb.world입니다."
-        },
-        {
-          title: "Q. 기간별 예치 이율과 중도 해지 이율은 어떻게 되나요?",
-          body: "6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23% 범위 내에서 ASI 삐니가 고시하며 중도 해지 시 2%가 적용됩니다."
-        },
-        {
-          title: "Q. 은행과 안경폰 탭은 언제 이용할 수 있나요?",
-          body: "현재 은행(HK-BANK)과 안경폰(HK-NEXUS) 탭은 순차 오픈을 준비 중이며 COMING SOON 상태로 안내됩니다."
-        },
-        {
-          title: "Q. 10대 분산 연동망 인증은 어떻게 진행되나요?",
-          body: "정면·오른쪽·왼쪽·위·아래·웃음 각 3초씩 6포즈 얼굴인식 후 운전면허증 또는 주민등록증 정보를 등록합니다."
-        }
-      ];
-
-      function openDocModal(type) {
-        docModalContent.innerHTML = "";
-        const items = type === "faq" ? FAQ_SECTIONS : WHITEPAPER_SECTIONS;
-        docModalTitle.textContent = type === "faq" ? "❓ HKWB FAQ (자주 묻는 질문)" : "📘 HKWB 백서 (Whitepaper)";
-        items.forEach((sec) => {
-          const box = document.createElement("div");
-          box.className = "doc-section-box";
-          box.innerHTML = `<div class="doc-item-title">${sec.title}</div><div class="doc-item-body">${sec.body}</div>`;
-          docModalContent.appendChild(box);
+        btn.addEventListener("click", () => {
+          navigateToTab(btn.dataset.tab);
         });
-        docModal.classList.add("open");
-      }
+      });
 
       document.getElementById("closeDocModalBtn").addEventListener("click", () => {
         docModal.classList.remove("open");
@@ -1450,7 +2242,7 @@
         if (e.target === docModal) docModal.classList.remove("open");
       });
 
-      // 햄버거 드로어 & 100개 항목 생성
+      // 햄버거 드로어 & 100개 항목 네비게이션
       const drawerBackdrop = document.getElementById("drawerBackdrop");
       const hundredItemList = document.getElementById("hundredItemList");
       const hundredFilterInput = document.getElementById("hundredFilterInput");
@@ -1470,9 +2262,11 @@
 
       const hundredItems = [];
       for (let i = 1; i <= 100; i++) {
-        const name = CORE_TOPICS[(i - 1) % CORE_TOPICS.length];
-        const tag = i <= 10 ? "10대망" : i <= 50 ? "핵심허브" : "글로벌 #" + i;
-        hundredItems.push({ num: i, name: name, tag: tag });
+        hundredItems.push({
+          num: i,
+          name: CORE_TOPICS[(i - 1) % CORE_TOPICS.length],
+          tag: i <= 10 ? "10대망" : i <= 50 ? "핵심허브" : "글로벌 #" + i
+        });
       }
 
       function renderHundredItems(filterText) {
@@ -1488,23 +2282,20 @@
             btn.addEventListener("click", () => {
               drawerBackdrop.classList.remove("open");
               if (item.name.includes("이율") || item.name.includes("삐니")) {
-                switchTab("tab-rates");
+                navigateToTab("tab-rates", `[${item.num}] ${item.name}`);
               } else if (item.name.includes("HK-BANK")) {
-                switchTab("tab-bank");
+                navigateToTab("tab-bank", `[${item.num}] ${item.name}`);
               } else if (item.name.includes("안경폰") || item.name.includes("HK-NEXUS")) {
-                switchTab("tab-glasses");
+                navigateToTab("tab-glasses", `[${item.num}] ${item.name}`);
               } else if (item.name.includes("얼굴인식") || item.name.includes("신분증")) {
-                openKycModal(item.name);
+                openKycModal("deposit", item.name);
               } else {
-                switchTab("tab-home");
+                navigateToTab("tab-home", `[${item.num}] ${item.name}`);
               }
-              showToast(`[${item.num}] ${item.name} 선택됨`);
             });
             hundredItemList.appendChild(btn);
           });
       }
-
-      renderHundredItems("");
 
       hundredFilterInput.addEventListener("input", (e) => {
         renderHundredItems(e.target.value);
@@ -1519,9 +2310,10 @@
       drawerBackdrop.addEventListener("click", (e) => {
         if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("open");
       });
+
       document.querySelectorAll("[data-drawer-tab]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          switchTab(btn.dataset.drawerTab);
+          navigateToTab(btn.dataset.drawerTab);
           drawerBackdrop.classList.remove("open");
         });
       });
@@ -1536,49 +2328,30 @@
         openDocModal("faq");
       });
 
-      // 예치 계산기 (1겹 / 2겹 / 3겹)
-      const depositAmountInput = document.getElementById("depositAmountInput");
-      const depositTermSelect = document.getElementById("depositTermSelect");
-      const calcSummaryBox = document.getElementById("calcSummaryBox");
-      const activeDepositBanner = document.getElementById("activeDepositBanner");
-
-      function updateCalcSummary() {
-        const amt = Math.max(0, parseFloat(depositAmountInput.value) || 0);
-        const opt = depositTermSelect.options[depositTermSelect.selectedIndex];
-        const label = opt.dataset.label;
-        const midRate = parseFloat(opt.dataset.mid) / 100;
-        const expectedInterest = amt * midRate;
-        const earlyCancelBonus = amt * 0.02;
-        const earlyCancelTotal = amt + earlyCancelBonus;
-
-        calcSummaryBox.innerHTML = `
-          <div>선택 기간: ${label}</div>
-          <div>만기 예상 이자(기준): +${expectedInterest.toFixed(4)} π</div>
-          <div>중도 해지 시(2% 적용): +${earlyCancelBonus.toFixed(4)} π (총 수령 ${earlyCancelTotal.toFixed(4)} π)</div>
-        `;
-      }
-
-      depositAmountInput.addEventListener("input", updateCalcSummary);
-      depositTermSelect.addEventListener("change", updateCalcSummary);
-      updateCalcSummary();
+      // 예치 계산기 이벤트
+      document.getElementById("depositAmountInput").addEventListener("input", updateCalcSummary);
+      depositTermSelect.addEventListener("change", () => {
+        state.activeTermCode = depositTermSelect.value;
+        updateCalcSummary();
+      });
 
       document.getElementById("btnDepositExec").addEventListener("click", () => {
-        const amt = Math.max(0, parseFloat(depositAmountInput.value) || 0);
-        const opt = depositTermSelect.options[depositTermSelect.selectedIndex];
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
+        const amt = Math.max(0, parseFloat(document.getElementById("depositAmountInput").value) || 0);
         if (amt <= 0) {
-          showToast("예치 수량을 입력해 주세요.");
+          showToast(pack.depositPlaceholder);
           return;
         }
         state.activePrincipalPi = amt;
-        state.activeTermLabel = opt.dataset.label;
-        activeDepositBanner.textContent =
-          "현재 예치 원금: " + amt.toFixed(4) + " π (" + opt.dataset.label + ")";
-        showToast(amt.toFixed(2) + " π 예치가 실행되었습니다.");
+        state.activeTermCode = depositTermSelect.value;
+        updateCalcSummary();
+        showToast(pack.toastDeposit(amt.toFixed(2)));
       });
 
       document.getElementById("btnEarlyCancel").addEventListener("click", () => {
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
         const bonus = state.activePrincipalPi * 0.02;
-        showToast("중도 해지(2% 적용): +" + bonus.toFixed(4) + " π 반영 안내");
+        showToast(pack.toastEarly(bonus.toFixed(4)));
       });
 
       // 6포즈 얼굴인식 & 신분증 등록 모달
@@ -1592,36 +2365,30 @@
       const closeKycModalBtn = document.getElementById("closeKycModalBtn");
       let poseInterval = null;
 
-      const POSES = [
-        "정면 (3초)",
-        "오른쪽 (3초)",
-        "왼쪽 (3초)",
-        "위쪽 (3초)",
-        "아래쪽 (3초)",
-        "웃음 (3초)"
-      ];
-
-      function openKycModal(nodeName) {
+      function openKycModal(nodeKey, customTitle) {
+        state.activeKycNodeKey = nodeKey;
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
         clearInterval(poseInterval);
         idUploadBox.style.display = "none";
         start6PoseBtn.style.display = "block";
         start6PoseBtn.disabled = false;
-        kycModalTitle.textContent = nodeName + " · 6포즈 얼굴인식";
-        kycModalDesc.textContent = "정면 3초, 오른쪽 3초, 왼쪽 3초, 위 3초, 아래 3초, 웃음 3초 순서로 진행 후 신분증을 등록합니다.";
-        facePoseLabel.textContent = "준비 완료";
+        const nodeLabel = customTitle || (pack.nodes[nodeKey] ? pack.nodes[nodeKey][0] : nodeKey);
+        kycModalTitle.textContent = `${nodeLabel} · 6-Pose`;
+        kycModalDesc.textContent = pack.kycDesc;
+        facePoseLabel.textContent = pack.kycReady;
         faceTimerLabel.textContent = "3.0s";
         kycModal.classList.add("open");
       }
 
       document.querySelectorAll("#networkNodesGrid .node-tile").forEach((tile) => {
         tile.addEventListener("click", () => {
-          openKycModal(tile.dataset.node);
+          openKycModal(tile.dataset.nodeKey);
         });
       });
 
       document.getElementById("drawerKycBtn").addEventListener("click", () => {
         drawerBackdrop.classList.remove("open");
-        openKycModal("10대 분산 연동망");
+        openKycModal("deposit");
       });
 
       closeKycModalBtn.addEventListener("click", () => {
@@ -1630,96 +2397,83 @@
       });
 
       start6PoseBtn.addEventListener("click", () => {
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
         start6PoseBtn.disabled = true;
         let poseIdx = 0;
         let secLeft = 3.0;
 
-        facePoseLabel.textContent = POSES[poseIdx];
+        facePoseLabel.textContent = pack.poses[poseIdx];
         faceTimerLabel.textContent = secLeft.toFixed(1) + "s";
 
         poseInterval = setInterval(() => {
           secLeft -= 0.1;
           if (secLeft <= 0) {
             poseIdx += 1;
-            if (poseIdx >= POSES.length) {
+            if (poseIdx >= pack.poses.length) {
               clearInterval(poseInterval);
-              facePoseLabel.textContent = "6포즈 완료";
+              facePoseLabel.textContent = pack.kycDoneLabel;
               faceTimerLabel.textContent = "OK";
               start6PoseBtn.style.display = "none";
               idUploadBox.style.display = "flex";
-              kycModalDesc.textContent = "얼굴인식이 완료되었습니다. 운전면허증 또는 주민등록증 성함을 입력해 주세요.";
+              kycModalDesc.textContent = pack.kycIdPrompt;
               return;
             }
             secLeft = 3.0;
-            facePoseLabel.textContent = POSES[poseIdx];
+            facePoseLabel.textContent = pack.poses[poseIdx];
           }
           faceTimerLabel.textContent = Math.max(0, secLeft).toFixed(1) + "s";
         }, 100);
       });
 
       document.getElementById("completeIdRegBtn").addEventListener("click", () => {
-        const nameVal = document.getElementById("idHolderNameInput").value.trim() || "회원";
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
+        const nameVal = document.getElementById("idHolderNameInput").value.trim() || "Member";
         state.verifiedMemberName = nameVal;
         kycModal.classList.remove("open");
-        showToast(nameVal + "님 어서오세요! 신분증 및 얼굴인식 등록이 완료되었습니다.");
+        showToast(pack.toastWelcome(nameVal));
       });
 
-      // ASI 컨설팅 · 삐니 채팅 (홈/이율 동기화)
-      const chatHistoryHome = document.getElementById("chatHistoryHome");
-      const chatHistoryRates = document.getElementById("chatHistoryRates");
-      const chatInputHome = document.getElementById("chatInputHome");
-      const chatInputRates = document.getElementById("chatInputRates");
-
+      // ASI 컨설팅 · 삐니 채팅
       function appendChatMessage(text) {
         const clean = (text || "").trim();
         if (!clean) return;
+        state.chatMessages.push({ type: "user", text: clean });
+        state.chatMessages.push({ type: "reply", text: clean });
 
-        const replyText =
-          "삐니: 문의하신 '" +
-          clean +
-          "' 내용을 확인했습니다. 현재 기간별 이율은 6개월 4~7%, 1년 6~10%, 2년 8~14%, 3년 10~18%, 5년 15~23%이며 중도 해지는 2%가 적용됩니다.";
+        const pack = getLocalePack(state.langIndex, LANG_OPTIONS[state.langIndex]);
+        renderChatHistories(pack);
 
-        [chatHistoryHome, chatHistoryRates].forEach((container) => {
-          if (!container) return;
-          const u = document.createElement("div");
-          u.className = "chat-bubble-user";
-          u.textContent = clean;
-          container.appendChild(u);
-
-          const a = document.createElement("div");
-          a.className = "chat-bubble-ai";
-          a.textContent = replyText;
-          container.appendChild(a);
-
-          container.scrollTop = container.scrollHeight;
-        });
-
-        chatInputHome.value = "";
-        chatInputRates.value = "";
+        document.getElementById("chatInputHome").value = "";
+        document.getElementById("chatInputRates").value = "";
       }
 
-      document.getElementById("chatSendBtnHome").addEventListener("click", () => appendChatMessage(chatInputHome.value));
-      document.getElementById("chatSendBtnRates").addEventListener("click", () => appendChatMessage(chatInputRates.value));
-      chatInputHome.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") appendChatMessage(chatInputHome.value);
+      document.getElementById("chatSendBtnHome").addEventListener("click", () => {
+        appendChatMessage(document.getElementById("chatInputHome").value);
       });
-      chatInputRates.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") appendChatMessage(chatInputRates.value);
+      document.getElementById("chatSendBtnRates").addEventListener("click", () => {
+        appendChatMessage(document.getElementById("chatInputRates").value);
+      });
+      document.getElementById("chatInputHome").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") appendChatMessage(e.target.value);
+      });
+      document.getElementById("chatInputRates").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") appendChatMessage(e.target.value);
       });
 
-      // 유튜브 & 틱톡 안내
-      ["ytChannelBtnHome", "ytChannelBtnRates"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.addEventListener("click", () => showToast("YouTube @Hyekong2026 채널 안내"));
-        }
+      // 유튜브 & 틱톡 버튼 이벤트 위임 및 연결
+      document.querySelectorAll("[data-social='youtube']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showToast("YouTube @Hyekong2026");
+        });
       });
-      ["ttChannelBtnHome", "ttChannelBtnRates"].forEach((id) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.addEventListener("click", () => showToast("TikTok @Hyekong2026 채널 안내"));
-        }
+      document.querySelectorAll("[data-social='tiktok']").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showToast("TikTok @Hyekong2026");
+        });
       });
+
+      // 초기 렌더링
+      applyLanguage(0, false);
     })();
   </script>
 </body>
