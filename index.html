@@ -79,21 +79,24 @@
     }
 
     .fixed-lang-dock {
-      display: flex;
+      position: relative;
+      z-index: 65;
+      display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 9px;
+      padding: 4px 8px;
       border-radius: 12px;
-      background: rgba(8, 14, 36, 0.96);
+      background: rgba(8, 14, 36, 0.98);
       border: 1px solid rgba(255, 212, 59, 0.65);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
       flex-shrink: 0;
     }
 
     .lang-select {
-      min-width: 112px;
+      position: relative;
+      z-index: 66;
+      min-width: 116px;
       max-width: 190px;
-      padding: 6px 9px;
+      padding: 6px 10px;
       border-radius: 9px;
       border: 1px solid rgba(255, 212, 59, 0.5);
       background: linear-gradient(135deg, #1b153d, #0f1b3d);
