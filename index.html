@@ -56,6 +56,96 @@
       background: none;
     }
 
+    /* 초기 진입 패턴 잠금 오버레이 */
+    .entry-lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(247, 201, 39, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #13082e 0%, #070517 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .entry-lock-screen.unlocked {
+      display: none;
+    }
+
+    .entry-lock-card {
+      width: 100%;
+      max-width: 420px;
+      background: rgba(16, 25, 58, 0.94);
+      border: 1.5px solid rgba(247, 201, 39, 0.55);
+      border-radius: var(--radius-xl);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .pattern-grid-3x3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 12px;
+      background: rgba(7, 11, 28, 0.9);
+      border: 1px solid rgba(138, 162, 255, 0.25);
+      border-radius: var(--radius-lg);
+    }
+
+    .pattern-dot-btn {
+      height: 64px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1.5px solid rgba(138, 162, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #cbd5e1;
+      transition: all 0.14s ease;
+    }
+
+    .pattern-dot-btn .dot-circle {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+    }
+
+    .pattern-dot-btn.selected {
+      background: rgba(247, 201, 39, 0.18);
+      border-color: var(--accent-yellow);
+      color: var(--accent-yellow);
+    }
+
+    .pattern-dot-btn.selected .dot-circle {
+      background: var(--accent-yellow);
+      box-shadow: 0 0 12px rgba(247, 201, 39, 0.85);
+    }
+
+    .pattern-sequence-bar {
+      background: rgba(7, 11, 28, 0.92);
+      border: 1px solid rgba(138, 162, 255, 0.24);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--accent-yellow);
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .app-shell {
       width: 100%;
       max-width: 1240px;
@@ -121,7 +211,7 @@
       font-weight: 800;
       color: #f1f5ff;
       outline: none;
-      max-width: 190px;
+      max-width: 210px;
     }
 
     /* 메인 콘텐츠 */
@@ -563,7 +653,6 @@
       font-weight: 900;
     }
 
-    /* 유튜브 & 틱톡 채널 카드 */
     .social-card-visible {
       display: flex !important;
       visibility: visible !important;
@@ -633,7 +722,6 @@
       border-top: 1px solid rgba(138, 162, 255, 0.14);
     }
 
-    /* PC & 손폰 겸용 QR코드 박스 */
     .qr-card-box {
       background: linear-gradient(145deg, rgba(22, 34, 78, 0.94) 0%, rgba(14, 22, 54, 0.96) 100%);
       border: 1.5px solid rgba(56, 189, 248, 0.45);
@@ -666,7 +754,6 @@
       color: var(--accent-blue);
     }
 
-    /* 은행 / 안경폰 탭 */
     .coming-card {
       background: var(--card-bg);
       backdrop-filter: blur(12px);
@@ -689,7 +776,6 @@
       font-weight: 900;
     }
 
-    /* 하단 고정 4탭 네비게이션 */
     .bottom-dock {
       position: fixed;
       left: 0;
@@ -822,7 +908,7 @@
       }
     }
 
-    /* 사이드 드로어 */
+    /* 삼선 메뉴 사이드 드로어 */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -888,6 +974,26 @@
       color: #eef2ff;
     }
 
+    /* 삼선 메뉴 내부 백서 100선 박스 */
+    .drawer-wp-box {
+      background: #080f28;
+      border: 1.5px solid rgba(247, 201, 39, 0.42);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .drawer-wp-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
     .drawer-100-box {
       background: #080e24;
       border: 1px solid rgba(247, 201, 39, 0.32);
@@ -935,7 +1041,6 @@
       white-space: nowrap;
     }
 
-    /* 모달 */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1043,6 +1148,26 @@
       color: var(--accent-yellow);
     }
 
+    .id-photo-preview {
+      width: 100%;
+      min-height: 118px;
+      border-radius: 14px;
+      border: 1px dashed rgba(247, 201, 39, 0.65);
+      background: rgba(7, 12, 30, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .id-photo-preview img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
     .modal-btn-primary {
       width: 100%;
       padding: 13px;
@@ -1087,7 +1212,34 @@
   </style>
 </head>
 <body>
-  <div class="app-shell">
+  <!-- 초기 진입 패턴 잠금 화면 -->
+  <div class="entry-lock-screen" id="entryLockScreen">
+    <div class="entry-lock-card">
+      <div class="modal-title" id="entryLockTitle">🔐 HKWB 진입 패턴 잠금</div>
+      <p class="stat-desc" id="entryLockDesc">처음 진입 시 패턴(기본 1 → 2 → 5 → 8 → 9)을 순서대로 터치해 잠금을 해제하세요.</p>
+
+      <div class="pattern-sequence-bar">
+        <span id="entryPatternDisplay">입력 패턴: 없음</span>
+        <button type="button" class="drawer-close-pill" id="resetEntryPatternBtn" style="padding:5px 10px; font-size:11px;">초기화</button>
+      </div>
+
+      <div class="pattern-grid-3x3" id="entryPatternGrid">
+        <button type="button" class="pattern-dot-btn" data-dot="1"><span class="dot-circle"></span><span>1</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="2"><span class="dot-circle"></span><span>2</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="3"><span class="dot-circle"></span><span>3</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="4"><span class="dot-circle"></span><span>4</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="5"><span class="dot-circle"></span><span>5</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="6"><span class="dot-circle"></span><span>6</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="7"><span class="dot-circle"></span><span>7</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="8"><span class="dot-circle"></span><span>8</span></button>
+        <button type="button" class="pattern-dot-btn" data-dot="9"><span class="dot-circle"></span><span>9</span></button>
+      </div>
+
+      <button type="button" class="modal-btn-primary" id="unlockEntryPatternBtn">패턴 해제 및 입장</button>
+    </div>
+  </div>
+
+  <div class="app-shell" id="mainAppShell">
     <!-- 상단 헤더 -->
     <header class="top-header">
       <div class="header-left">
@@ -1276,25 +1428,21 @@
 
           <div class="qr-card-box" id="qrCardHome">
             <div>
-              <div class="chat-top-title">📱 HKWB QR코드 (PC &amp; 손폰)</div>
-              <div class="qr-caption">hkwb.world · 추천인 ljw2358</div>
+              <div class="chat-top-title" id="qrTitleHome">📱 HKWB QR코드 (PC &amp; 손폰)</div>
+              <div class="qr-caption" id="qrCaptionHome">hkwb.world · 추천인 ljw2358</div>
             </div>
             <div class="qr-frame" aria-label="HKWB QR Code">
               <svg id="hkwbQrSvg" viewBox="0 0 120 120" width="124" height="124" role="img" aria-label="HKWB QR">
                 <rect width="120" height="120" fill="#ffffff" />
-                <!-- 좌상단 파인더 -->
                 <rect x="8" y="8" width="28" height="28" fill="#090d1e" />
                 <rect x="12" y="12" width="20" height="20" fill="#ffffff" />
                 <rect x="16" y="16" width="12" height="12" fill="#090d1e" />
-                <!-- 우상단 파인더 -->
                 <rect x="84" y="8" width="28" height="28" fill="#090d1e" />
                 <rect x="88" y="12" width="20" height="20" fill="#ffffff" />
                 <rect x="92" y="16" width="12" height="12" fill="#090d1e" />
-                <!-- 좌하단 파인더 -->
                 <rect x="8" y="84" width="28" height="28" fill="#090d1e" />
                 <rect x="12" y="88" width="20" height="20" fill="#ffffff" />
                 <rect x="16" y="92" width="12" height="12" fill="#090d1e" />
-                <!-- 데이터 모듈 -->
                 <rect x="44" y="12" width="8" height="8" fill="#090d1e" />
                 <rect x="56" y="12" width="8" height="8" fill="#090d1e" />
                 <rect x="68" y="20" width="8" height="8" fill="#090d1e" />
@@ -1321,7 +1469,7 @@
                 <rect x="84" y="104" width="16" height="8" fill="#090d1e" />
               </svg>
             </div>
-            <div class="stat-desc">PC 모니터 · 손폰 화면 동시 지원</div>
+            <div class="stat-desc" id="qrDescHome">PC 모니터 · 손폰 화면 동시 지원</div>
           </div>
         </div>
       </section>
@@ -1421,7 +1569,7 @@
     </div>
   </div>
 
-  <!-- 사이드 드로어 -->
+  <!-- 삼선(≡) 메뉴 사이드 드로어: 백서 100선 및 FAQ 20선 수납 -->
   <div class="drawer-backdrop" id="drawerBackdrop">
     <aside class="drawer-panel">
       <div class="drawer-top-bar">
@@ -1442,24 +1590,32 @@
         <span id="drawerItemWhitepaper">📘 백서 100선 (6대 소주제별)</span>
         <span id="drawerViewBadge1">보기</span>
       </button>
+
+      <!-- 삼선 메뉴 내부 백서 100선 바로 열람 박스 -->
+      <div class="drawer-wp-box" id="drawerWhitepaperBox">
+        <div class="drawer-100-title">📘 삼선 내 백서 100선 (1~100조)</div>
+        <input type="text" class="field-input" id="drawerWpFilterInput" placeholder="백서 1~100 검색..." style="padding:8px 10px; font-size:12px;" />
+        <div class="drawer-wp-list" id="drawerWpList"></div>
+      </div>
+
       <button type="button" class="drawer-item-btn accent-gold" id="drawerFaqBtn">
         <span id="drawerItemFaq">❓ FAQ 20선 (자주 묻는 질문)</span>
         <span id="drawerViewBadge2">보기</span>
       </button>
       <button type="button" class="drawer-item-btn" id="drawerTermsBtn">
-        <span>📜 이용약관</span>
-        <span>보기</span>
+        <span id="drawerItemTerms">📜 이용약관</span>
+        <span class="drawer-view-label">보기</span>
       </button>
       <button type="button" class="drawer-item-btn" id="drawerPrivacyBtn">
-        <span>🔒 개인정보 처리 방침</span>
-        <span>보기</span>
+        <span id="drawerItemPrivacy">🔒 개인정보 처리 방침</span>
+        <span class="drawer-view-label">보기</span>
       </button>
       <button type="button" class="drawer-item-btn" id="drawerAmlBtn">
-        <span>🛡️ AML/KYC 관련 설명 페이지</span>
-        <span>보기</span>
+        <span id="drawerItemAml">🛡️ AML/KYC 관련 설명 페이지</span>
+        <span class="drawer-view-label">보기</span>
       </button>
       <button type="button" class="drawer-item-btn" id="drawerPatternBtn">
-        <span id="drawerItemPattern">🔐 단일 패턴 검증 (임의번호 차단)</span>
+        <span id="drawerItemPattern">🔐 진입 패턴 재설정 / 잠금</span>
         <span>›</span>
       </button>
       <button type="button" class="drawer-item-btn" data-drawer-tab="tab-bank">
@@ -1471,7 +1627,7 @@
         <span>›</span>
       </button>
       <button type="button" class="drawer-item-btn" id="drawerKycBtn">
-        <span id="drawerItemKyc">🪪 6포즈 얼굴인식 &amp; 신분증 등록</span>
+        <span id="drawerItemKyc">🪪 6포즈 얼굴인식 &amp; 신분증 사진·성함 등록</span>
         <span>›</span>
       </button>
 
@@ -1493,25 +1649,23 @@
     </div>
   </div>
 
-  <!-- 단일 패턴 검증 모달 -->
+  <!-- 패턴 설정/잠금 모달 -->
   <div class="modal-backdrop" id="patternModal">
     <div class="modal-card">
-      <div class="modal-title">🔐 단일 패턴 검증 (임의 번호 차단)</div>
-      <p class="stat-desc">지문 및 숫자 잠금은 사용하지 않습니다. 설정된 패턴(기본: 1-2-5-8-9)과 정확히 일치해야 통과됩니다.</p>
+      <div class="modal-title">🔐 진입 패턴 설정 및 즉시 잠금</div>
+      <p class="stat-desc">패턴(기본 1-2-5-8-9)을 설정하거나 즉시 초기 진입 패턴 화면을 띄울 수 있습니다.</p>
       <label class="stat-label" for="patternSetInput">등록 패턴 설정 (예: 1-2-5-8-9)</label>
       <input type="text" class="field-input" id="patternSetInput" value="1-2-5-8-9" />
-      <label class="stat-label" for="patternVerifyInput">패턴 입력</label>
-      <input type="text" class="field-input" id="patternVerifyInput" placeholder="등록한 패턴을 입력하세요" />
-      <button type="button" class="modal-btn-primary" id="verifyPatternBtn">패턴 일치 확인</button>
+      <button type="button" class="modal-btn-primary" id="saveAndLockPatternBtn">패턴 저장 및 잠금 화면 띄우기</button>
       <button type="button" class="modal-btn-secondary" id="closePatternModalBtn">닫기</button>
     </div>
   </div>
 
-  <!-- 6포즈 얼굴인식 + 신분증 등록 모달 -->
+  <!-- 6포즈 얼굴인식 + 신분증 사진·성함 등록 모달 -->
   <div class="modal-backdrop" id="kycModal">
     <div class="modal-card">
-      <div class="modal-title" id="kycModalTitle">10대 분산 연동망 · 6포즈 얼굴인식</div>
-      <p class="stat-desc" id="kycModalDesc">정면 3초, 오른쪽 3초, 왼쪽 3초, 위 3초, 아래 3초, 웃음 3초 순서로 진행 후 신분증을 등록합니다.</p>
+      <div class="modal-title" id="kycModalTitle">10대 분산 연동망 · 6포즈 얼굴인식 &amp; 신분증 확인</div>
+      <p class="stat-desc" id="kycModalDesc">정면 3초, 오른쪽 3초, 왼쪽 3초, 위 3초, 아래 3초, 웃음 3초 순서로 얼굴인식 후 신분증 사진과 성함을 등록합니다.</p>
 
       <div class="face-ring" id="faceRing">
         <div class="face-pose-text" id="facePoseLabel">대기 중</div>
@@ -1519,12 +1673,18 @@
       </div>
 
       <div id="idUploadBox" style="display:none; flex-direction:column; gap:10px;">
-        <label class="stat-label" for="idHolderNameInput" id="idNameLabel">신분증(운전면허증 / 주민등록증) 성함 입력</label>
+        <label class="stat-label" for="idPhotoFileInput" id="idPhotoLabel">운전면허증 또는 주민등록증 사진 선택</label>
+        <input type="file" class="field-input" id="idPhotoFileInput" accept="image/*" capture="environment" style="padding:10px;" />
+        <div class="id-photo-preview" id="idPhotoPreviewBox">
+          <span class="stat-desc" id="idPhotoPlaceholder">신분증 사진을 선택하거나 촬영하면 여기에 표시됩니다.</span>
+        </div>
+
+        <label class="stat-label" for="idHolderNameInput" id="idNameLabel">신분증 성함 입력</label>
         <input type="text" class="field-input" id="idHolderNameInput" />
-        <button type="button" class="modal-btn-primary" id="completeIdRegBtn">신분증 등록 완료</button>
+        <button type="button" class="modal-btn-primary" id="completeIdRegBtn">신분증 사진·성함 등록 완료</button>
       </div>
 
-      <button type="button" class="modal-btn-primary" id="start6PoseBtn">6포즈 얼굴인식 시작</button>
+      <button type="button" class="modal-btn-primary" id="start6PoseBtn">6포즈 얼굴인식 시작 (각 3초)</button>
       <button type="button" class="modal-btn-secondary" id="closeKycModalBtn">닫기</button>
     </div>
   </div>
@@ -1539,7 +1699,10 @@
         activePrincipalPi: 100.0,
         activeTermCode: "promo1y",
         verifiedMemberName: "",
+        verifiedIdPhotoName: "",
         registeredPattern: "1-2-5-8-9",
+        enteredPatternDots: [],
+        isEntryLocked: true,
         chatMessages: [{ sender: "ai", type: "greeting" }],
         activeDocType: "whitepaper",
         activeTopicIdx: 0,
@@ -1552,9 +1715,10 @@
         toastEl.textContent = msg;
         toastEl.classList.add("show");
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2600);
+        showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2800);
       }
 
+      /* 60개국어 목록 + UI 텍스트 변환 사전 */
       const LANG_OPTIONS = [
         "1. 한국어", "2. English", "3. 中文 (简体)", "4. 日本語", "5. Español",
         "6. Français", "7. Deutsch", "8. العربية", "9. Русский", "10. Português",
@@ -1570,13 +1734,361 @@
         "56. Galego", "57. Kiswahili", "58. Zulu", "59. Tagalog", "60. Malay"
       ];
 
+      const I18N_MAP = {
+        ko: {
+          heroHeadline: "인류와 기술이 공존하는 차세대 디지털 금융",
+          heroMeta: "추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "개인 자산 대시보드",
+          profitSplit: "순이익 배분: UBI 30% · 경영비 30% · HK 사회재단 30% · 배당 즉시 재투자 · 부실 재배치",
+          totalAssetLabel: "통합 추정 자산",
+          totalAssetDesc: "단일 고정 전략 · 부실 항목 자동 재배치",
+          piAssetLabel: "파이코인 연동 자산",
+          piAssetDesc: "메인넷 원장 연동 잔고",
+          liveInterestLabel: "실시간 누적 이자",
+          liveInterestDesc: "초단위 실시간 누적 · 배당 즉시 재투자",
+          secNodes: "10대 분산 연동망",
+          reliefPill: "구호 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
+          navHome: "홈", navRates: "이율", navBank: "은행", navGlasses: "안경폰",
+          layer1: "🧅 1겹 · 4. 예치 — 수량 & 기간별 이율 선택",
+          layer2: "🧅 2겹 · 만기 이자 & 중도 해지(2% 적용) 계산",
+          layer3: "🧅 3겹 · 예치 실행 / 중도 해지(2% 적용) 실행",
+          btnDepositExec: "예치 실행", btnEarlyCancel: "중도 해지 (2% 적용)",
+          secRates: "기간별 이율 & 프로모션 31.4% (1년간)",
+          ratesPill: "프로모션 31.4% (1년간) · 배당 즉시 재투자 · 중도 해지 2%",
+          secAsiRates: "ASI 컨설팅 & 고객센터 삐니",
+          asiTitle: "🤖 ASI 컨설팅 · 삐니",
+          asiSub: "프로모션 31.4%(1년간) · 배당 즉시 재투자 · 부실 재배치 안내",
+          socialTitle: "📺 유튜브 & 틱톡",
+          socialSub: "ASI 컨설팅 안내 · @Hyekong2026",
+          qrTitle: "📱 HKWB QR코드 (PC & 손폰)",
+          qrCaption: "hkwb.world · 추천인 ljw2358",
+          qrDesc: "PC 모니터 · 손폰 화면 동시 지원",
+          send: "전송",
+          chatPlaceholder: "ASI 컨설팅 · 삐니에게 문의",
+          drawerMenu: "HKWB 메뉴",
+          close: "✕ 닫기",
+          view: "보기",
+          nodes: {
+            wallet: ["지갑연결", "연동 · 상태"],
+            transfer: ["송금", "주소 · 전송"],
+            payment: ["결제", "수단 · 승인"],
+            deposit: ["예치", "기간이율 · 중도2%"],
+            reward: ["보상", "활동 · 수령"],
+            ubi: ["기본소득", "UBI · 수령"],
+            swap: ["스왑", "자산 · 교환"],
+            dex: ["DEX 스왑", "풀 · 체결"],
+            lp: ["LP 스테이킹", "유동성 · 예치"],
+            piQty: ["PI 수량", "원장 · 검증"]
+          }
+        },
+        en: {
+          heroHeadline: "Next-Generation Digital Finance Where Humanity & Technology Coexist",
+          heroMeta: "Referral ID: ljw2358 · Official Domain: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "Personal Asset Dashboard",
+          profitSplit: "Net Profit: UBI 30% · Operations 30% · HK Foundation 30% · Instant Reinvest · Reallocate Underperformers",
+          totalAssetLabel: "Estimated Total Assets",
+          totalAssetDesc: "Single Fixed Strategy · Auto-Reallocation",
+          piAssetLabel: "Pi Network Linked Assets",
+          piAssetDesc: "Mainnet Ledger Connected Balance",
+          liveInterestLabel: "Real-Time Accrued Interest",
+          liveInterestDesc: "Per-Second Accrual · Instant Dividend Reinvest",
+          secNodes: "10 Distributed Mesh Networks",
+          reliefPill: "Relief Partners: MSF · Save the Children · UNHCR",
+          navHome: "Home", navRates: "Rates", navBank: "Bank", navGlasses: "Glasses",
+          layer1: "🧅 Layer 1 · Deposit Amount & Term Rate",
+          layer2: "🧅 Layer 2 · Maturity Yield & 2% Early Exit",
+          layer3: "🧅 Layer 3 · Execute Deposit / Early Exit (2%)",
+          btnDepositExec: "Deposit", btnEarlyCancel: "Early Exit (2%)",
+          secRates: "Term Rates & 31.4% Promotion (1 Year)",
+          ratesPill: "31.4% Promo (1 Yr) · Instant Reinvest · 2% Early Exit",
+          secAsiRates: "ASI Consulting & Customer Center Bbini",
+          asiTitle: "🤖 ASI Consulting · Bbini",
+          asiSub: "31.4% Promo (1 Yr) · Instant Reinvest · Reallocation Guide",
+          socialTitle: "📺 YouTube & TikTok",
+          socialSub: "ASI Consulting · @Hyekong2026",
+          qrTitle: "📱 HKWB QR Code (PC & Mobile)",
+          qrCaption: "hkwb.world · Ref ljw2358",
+          qrDesc: "Supports PC Monitor & Mobile Screen",
+          send: "Send",
+          chatPlaceholder: "Ask ASI Consulting · Bbini",
+          drawerMenu: "HKWB Menu",
+          close: "✕ Close",
+          view: "View",
+          nodes: {
+            wallet: ["Wallet Link", "Connect · Status"],
+            transfer: ["Transfer", "Address · Send"],
+            payment: ["Payment", "Method · Approve"],
+            deposit: ["Deposit", "Term Rate · 2% Exit"],
+            reward: ["Reward", "Activity · Claim"],
+            ubi: ["Basic Income", "UBI · Claim"],
+            swap: ["Swap", "Asset · Exchange"],
+            dex: ["DEX Swap", "Pool · Settle"],
+            lp: ["LP Staking", "Liquidity · Stake"],
+            piQty: ["PI Quantity", "Ledger · Verify"]
+          }
+        },
+        zh: {
+          heroHeadline: "人类与科技共生的下一代数字金融",
+          heroMeta: "推荐码: ljw2358 · 官网: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "个人资产仪表盘",
+          profitSplit: "净利润分配: UBI 30% · 运营费 30% · HK基金会 30% · 红利即时再投资 · 不良项重配置",
+          totalAssetLabel: "综合估算资产",
+          totalAssetDesc: "单一固定策略 · 自动重配置",
+          piAssetLabel: "Pi 网络联动资产",
+          piAssetDesc: "主网账本联动余额",
+          liveInterestLabel: "实时累计利息",
+          liveInterestDesc: "秒级实时累计 · 红利即时再投资",
+          secNodes: "十大分布式联动网络",
+          reliefPill: "救援伙伴: 无国界医生 · 救助儿童会 · 联合国难民署",
+          navHome: "首页", navRates: "利率", navBank: "银行", navGlasses: "眼镜手机",
+          layer1: "🧅 第1层 · 存入数量与期限利率",
+          layer2: "🧅 第2层 · 到期利息与提前退出(2%)计算",
+          layer3: "🧅 第3层 · 执行存入 / 提前退出(2%)",
+          btnDepositExec: "立即存入", btnEarlyCancel: "提前退出 (2%)",
+          secRates: "期限利率与 31.4% 促销 (1年期)",
+          ratesPill: "1年期 31.4% 促销 · 红利即时再投资 · 提前退出 2%",
+          secAsiRates: "ASI 咨询与客服中心 삐니",
+          asiTitle: "🤖 ASI 咨询 · 삐니",
+          asiSub: "1年期 31.4% 促销 · 红利即时再投资 · 重配置说明",
+          socialTitle: "📺 YouTube 与 TikTok",
+          socialSub: "ASI 咨询频道 · @Hyekong2026",
+          qrTitle: "📱 HKWB 二维码 (电脑与手机)",
+          qrCaption: "hkwb.world · 推荐人 ljw2358",
+          qrDesc: "同时适配电脑显示器与手机屏幕",
+          send: "发送",
+          chatPlaceholder: "向 ASI 咨询 · 삐니 提问",
+          drawerMenu: "HKWB 菜单",
+          close: "✕ 关闭",
+          view: "查看",
+          nodes: {
+            wallet: ["钱包连接", "联动 · 状态"],
+            transfer: ["转账", "地址 · 发送"],
+            payment: ["支付", "方式 · 确认"],
+            deposit: ["存入", "期限利率 · 2%"],
+            reward: ["奖励", "活动 · 领取"],
+            ubi: ["基本收入", "UBI · 领取"],
+            swap: ["兑换", "资产 · 互换"],
+            dex: ["DEX 兑换", "资金池 · 成交"],
+            lp: ["LP 质押", "流动性 · 质押"],
+            piQty: ["PI 数量", "账本 · 验证"]
+          }
+        },
+        ja: {
+          heroHeadline: "人類と技術が共存する次世代デジタル金融",
+          heroMeta: "紹介コード: ljw2358 · 公式サイト: hkwb.world (ljw2358.github.io/HKWB)",
+          secDashboard: "個人資産ダッシュボード",
+          profitSplit: "純利益配分: UBI 30% · 運営費 30% · HK財団 30% · 配当即時再投資 · 不振項目再配置",
+          totalAssetLabel: "統合推定資産",
+          totalAssetDesc: "単一固定戦略 · 自動再配置",
+          piAssetLabel: "Piネットワーク連動資産",
+          piAssetDesc: "メインネット台帳連動残高",
+          liveInterestLabel: "リアルタイム累計利息",
+          liveInterestDesc: "秒単位リアルタイム累計 · 配当即時再投資",
+          secNodes: "10大分散連動ネットワーク",
+          reliefPill: "支援パートナー: 国境なき医師団 · セーブ・ザ・チルドレン · UNHCR",
+          navHome: "ホーム", navRates: "金利", navBank: "銀行", navGlasses: "メガネ型",
+          layer1: "🧅 第1層 · 数量と期間別金利選択",
+          layer2: "🧅 第2層 · 満期利息と中途解約(2%)計算",
+          layer3: "🧅 第3層 · 預入実行 / 中途解約(2%)",
+          btnDepositExec: "預入実行", btnEarlyCancel: "中途解約 (2%)",
+          secRates: "期間別金利 & 31.4% プロモーション (1年間)",
+          ratesPill: "1年間 31.4% プロモ · 配当即時再投資 · 中途解約 2%",
+          secAsiRates: "ASIコンサルティング & カスタマーセンター 삐니",
+          asiTitle: "🤖 ASIコンサルティング · 삐니",
+          asiSub: "1年間 31.4% プロモ · 配当即時再投資 · 再配置案内",
+          socialTitle: "📺 YouTube & TikTok",
+          socialSub: "ASIコンサルティング案内 · @Hyekong2026",
+          qrTitle: "📱 HKWB QRコード (PC & スマホ)",
+          qrCaption: "hkwb.world · 紹介者 ljw2358",
+          qrDesc: "PCモニター・スマホ画面に同時対応",
+          send: "送信",
+          chatPlaceholder: "ASIコンサルティング · 삐니 に質問",
+          drawerMenu: "HKWB メニュー",
+          close: "✕ 閉じる",
+          view: "見る",
+          nodes: {
+            wallet: ["ウォレット連携", "接続 · 状態"],
+            transfer: ["送金", "アドレス · 送信"],
+            payment: ["決済", "手段 · 承認"],
+            deposit: ["預入", "期間金利 · 2%"],
+            reward: ["報酬", "活動 · 受取"],
+            ubi: ["ベーシックインカム", "UBI · 受取"],
+            swap: ["スワップ", "資産 · 交換"],
+            dex: ["DEXスワップ", "プール · 約定"],
+            lp: ["LPステーキング", "流動性 · 預入"],
+            piQty: ["PI数量", "台帳 · 検証"]
+          }
+        }
+      };
+
+      function getLocalePack(idx, rawLabel) {
+        if (idx === 0) return { pack: I18N_MAP.ko, langCode: "ko", name: rawLabel };
+        if (idx === 1) return { pack: I18N_MAP.en, langCode: "en", name: rawLabel };
+        if (idx === 2 || idx === 10) return { pack: I18N_MAP.zh, langCode: "zh-CN", name: rawLabel };
+        if (idx === 3) return { pack: I18N_MAP.ja, langCode: "ja", name: rawLabel };
+
+        const base = I18N_MAP.en;
+        return {
+          langCode: "en",
+          name: rawLabel,
+          pack: {
+            ...base,
+            heroHeadline: `[${rawLabel}] ${base.heroHeadline}`,
+            secDashboard: `[${rawLabel}] ${base.secDashboard}`,
+            secNodes: `[${rawLabel}] ${base.secNodes}`,
+            secRates: `[${rawLabel}] ${base.secRates}`,
+            asiTitle: `🤖 ASI · Bbini (${rawLabel})`
+          }
+        };
+      }
+
+      function applyLanguage(idx) {
+        state.langIndex = idx;
+        const rawLabel = LANG_OPTIONS[idx] || LANG_OPTIONS[0];
+        const { pack, langCode } = getLocalePack(idx, rawLabel);
+        document.documentElement.lang = langCode;
+
+        const setText = (id, txt) => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = txt;
+        };
+
+        setText("heroHeadline", pack.heroHeadline);
+        setText("heroMetaLine", pack.heroMeta);
+        setText("secDashboardTitle", pack.secDashboard);
+        setText("profitSplitPill", pack.profitSplit);
+        setText("totalAssetLabel", pack.totalAssetLabel);
+        setText("totalAssetDesc", pack.totalAssetDesc);
+        setText("piAssetLabel", pack.piAssetLabel);
+        setText("piAssetDesc", pack.piAssetDesc);
+        setText("liveInterestLabel", pack.liveInterestLabel);
+        setText("liveInterestDesc", pack.liveInterestDesc);
+        setText("secNodesTitle", pack.secNodes);
+        setText("reliefPill", pack.reliefPill);
+
+        setText("navTabHome", pack.navHome);
+        setText("navTabRates", pack.navRates);
+        setText("navTabBank", pack.navBank);
+        setText("navTabGlasses", pack.navGlasses);
+
+        setText("layer1Title", pack.layer1);
+        setText("layer2Title", pack.layer2);
+        setText("layer3Title", pack.layer3);
+        setText("btnDepositExec", pack.btnDepositExec);
+        setText("btnEarlyCancel", pack.btnEarlyCancel);
+
+        setText("secRatesTitle", pack.secRates);
+        setText("ratesPill", pack.ratesPill);
+        setText("secAsiRatesTitle", pack.secAsiRates);
+
+        setText("asiTitleHome", pack.asiTitle);
+        setText("asiSubHome", pack.asiSub);
+        setText("asiTitleRates", pack.asiTitle);
+        setText("asiSubRates", pack.asiSub);
+
+        setText("socialTitleHome", pack.socialTitle);
+        setText("socialSubHome", pack.socialSub);
+        setText("socialTitleRates", pack.socialTitle);
+        setText("socialSubRates", pack.socialSub);
+
+        setText("qrTitleHome", pack.qrTitle);
+        setText("qrCaptionHome", pack.qrCaption);
+        setText("qrDescHome", pack.qrDesc);
+
+        setText("chatSendBtnHome", pack.send);
+        setText("chatSendBtnRates", pack.send);
+        document.getElementById("chatInputHome").placeholder = pack.chatPlaceholder;
+        document.getElementById("chatInputRates").placeholder = pack.chatPlaceholder;
+
+        setText("drawerMenuTitle", pack.drawerMenu);
+        setText("closeDrawerBtn", pack.close);
+        setText("drawerViewBadge1", pack.view);
+        setText("drawerViewBadge2", pack.view);
+        document.querySelectorAll(".drawer-view-label").forEach((el) => {
+          el.textContent = pack.view;
+        });
+
+        const nodeMapIds = {
+          wallet: ["nodeTitleWallet", "nodeSubWallet"],
+          transfer: ["nodeTitleTransfer", "nodeSubTransfer"],
+          payment: ["nodeTitlePayment", "nodeSubPayment"],
+          deposit: ["nodeTitleDeposit", "nodeSubDeposit"],
+          reward: ["nodeTitleReward", "nodeSubReward"],
+          ubi: ["nodeTitleUbi", "nodeSubUbi"],
+          swap: ["nodeTitleSwap", "nodeSubSwap"],
+          dex: ["nodeTitleDex", "nodeSubDex"],
+          lp: ["nodeTitleLp", "nodeSubLp"],
+          piQty: ["nodeTitlePiQty", "nodeSubPiQty"]
+        };
+
+        Object.keys(nodeMapIds).forEach((k) => {
+          const [tId, sId] = nodeMapIds[k];
+          const pair = pack.nodes[k];
+          if (pair) {
+            setText(tId, pair[0]);
+            setText(sId, pair[1]);
+          }
+        });
+      }
+
+      /* 초기 진입 패턴 잠금 로직 */
+      const entryLockScreen = document.getElementById("entryLockScreen");
+      const entryPatternDisplay = document.getElementById("entryPatternDisplay");
+      const patternDotBtns = document.querySelectorAll("#entryPatternGrid .pattern-dot-btn");
+
+      function renderEntryPatternDots() {
+        patternDotBtns.forEach((btn) => {
+          const d = btn.dataset.dot;
+          btn.classList.toggle("selected", state.enteredPatternDots.includes(d));
+        });
+        entryPatternDisplay.textContent = state.enteredPatternDots.length
+          ? "입력 패턴: " + state.enteredPatternDots.join(" → ")
+          : "입력 패턴: 없음";
+      }
+
+      patternDotBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const dot = btn.dataset.dot;
+          if (!state.enteredPatternDots.includes(dot)) {
+            state.enteredPatternDots.push(dot);
+          }
+          renderEntryPatternDots();
+        });
+      });
+
+      document.getElementById("resetEntryPatternBtn").addEventListener("click", () => {
+        state.enteredPatternDots = [];
+        renderEntryPatternDots();
+      });
+
+      document.getElementById("unlockEntryPatternBtn").addEventListener("click", () => {
+        const expectedDots = state.registeredPattern.split("-").map((s) => s.trim()).filter(Boolean);
+        const actualDots = state.enteredPatternDots;
+        const matched =
+          expectedDots.length === actualDots.length &&
+          expectedDots.every((val, i) => val === actualDots[i]);
+
+        if (matched) {
+          state.isEntryLocked = false;
+          state.enteredPatternDots = [];
+          renderEntryPatternDots();
+          entryLockScreen.classList.add("unlocked");
+          showToast("진입 패턴이 확인되었습니다. HKWB에 오신 것을 환영합니다.");
+        } else {
+          state.enteredPatternDots = [];
+          renderEntryPatternDots();
+          showToast(`패턴이 다릅니다. 등록 패턴(${state.registeredPattern.replace(/-/g, " → ")})을 순서대로 눌러주세요.`);
+        }
+      });
+
+      /* 백서 100선 & FAQ 20선 & 약관/개인정보/AML-KYC */
       const WHITEPAPER_6_TOPICS = [
         { topic: "1. 디지털 금융 & 10대 연동망", summary: "HKWB(hkwb.world) 핵심 금융 구조와 10대 분산 연동망 원리" },
         { topic: "2. 프로모션 31.4%(1년) & 이율 체계", summary: "1년 31.4% 프로모션, 기간별 이율, 중도 해지 2% 적용 기준" },
         { topic: "3. 배당 즉시 재투자 & 부실 재배치", summary: "단일 전략 고정, 배당 발생 즉시 재투자, 부실 항목 자동 재배치" },
         { topic: "4. 순이익 배분 & 사회재단·인도지원", summary: "UBI 30%, 경영비 30%, HK 사회재단 30% 및 구호 파트너 연계" },
         { topic: "5. HK-BANK & HK-NEXUS 안경폰", summary: "인터넷 뱅킹과 30g급 독립형 스마트 안경폰 비전" },
-        { topic: "6. 보안(단일 패턴·6포즈·신분증) & 확장", summary: "임의 번호 차단 패턴, 6포즈 얼굴인식, 신분증 등록 및 글로벌 확장" }
+        { topic: "6. 보안(진입패턴·6포즈·신분증) & 글로벌", summary: "초기 진입 패턴 잠금, 6포즈 얼굴인식, 신분증 사진·성함 확인 및 60개국어" }
       ];
 
       const WHITEPAPER_100 = [];
@@ -1596,8 +2108,8 @@
         { q: "Q2. 배당금은 어떻게 처리되나요?", a: "배당이 발생하면 별도 방치 없이 즉시 재투자되어 복리 구조를 이어가도록 설계했습니다." },
         { q: "Q3. 한 가지 전략만 고정하고 부실하면 어떻게 하나요?", a: "단일 고정 전략을 유지하되, 성과가 부실한 항목은 즉시 제외하고 유망 항목으로 재배치합니다." },
         { q: "Q4. 중도 해지 시 이율은 얼마인가요?", a: "중도 해지 시 2%가 적용됩니다." },
-        { q: "Q5. 패턴 잠금에서 아무 번호나 입력해도 통과되던 문제는 해결됐나요?", a: "네, 단일 패턴 검증에서 설정된 패턴과 정확히 일치할 때만 통과되도록 처리했습니다. 지문과 숫자 잠금은 사용하지 않습니다." },
-        { q: "Q6. 10대 분산 연동망 인증은 어떻게 진행되나요?", a: "정면·오른쪽·왼쪽·위·아래·웃음 각 3초씩 6포즈 얼굴인식 후 운전면허증 또는 주민등록증 성함을 등록합니다." },
+        { q: "Q5. 처음 진입할 때 패턴 잠금이 동작하나요?", a: "네, 처음 진입 시 등록된 패턴(기본 1→2→5→8→9)을 순서대로 입력해야 메인 화면으로 진입합니다." },
+        { q: "Q6. 10대 분산 연동망을 누르면 어떤 인증이 진행되나요?", a: "정면·오른쪽·왼쪽·위·아래·웃음 각 3초씩 6포즈 얼굴인식 후 운전면허증 또는 주민등록증 사진과 성함을 등록하면 성함으로 환영 인사합니다." },
         { q: "Q7. 추천인 코드와 공식 문의 이메일은 무엇인가요?", a: "추천인 코드는 소문자 ljw2358이며, 공식 문의 이메일은 support@hkwb.world입니다." },
         { q: "Q8. 순이익 배분 비율은 어떻게 되나요?", a: "순이익은 UBI 30%, 회사 경영비 30%, HK 사회재단 30% 기준으로 배분됩니다." },
         { q: "Q9. 유동성 풀과 예치 비율은 어떻게 운용되나요?", a: "유동성 풀과 예치 운용은 7:3 비율 원칙을 기준으로 합니다." },
@@ -1606,11 +2118,11 @@
         { q: "Q12. HK-NEXUS 안경폰의 핵심 사양 목표는 무엇인가요?", a: "30g 이하 경량, 36시간 배터리, 태양광 충전, 다초점·변색 렌즈, 테라급 메모리, 피로도 체크, 독립 문자·카카오톡, SK·LG·KT 전국 AS망 활용입니다." },
         { q: "Q13. ASI 고객센터 삐니는 어떤 역할을 하나요?", a: "가변 이율 안내, 프로모션 31.4%(1년간) 설명, 배당 재투자 및 부실 재배치 상담을 지원합니다." },
         { q: "Q14. 유튜브와 틱톡 채널 계정은 무엇인가요?", a: "유튜브와 틱톡 모두 @Hyekong2026 채널로 연결됩니다." },
-        { q: "Q15. 백서 100선은 어떻게 구성되어 있나요?", a: "1번부터 100번까지 6대 소주제로 나누어 주제별 조회와 검색이 가능합니다." },
-        { q: "Q16. FAQ 20선은 어디서 볼 수 있나요?", a: "좌측 햄버거 메뉴의 'FAQ 20선 (자주 묻는 질문)'에서 20개 항목 전체를 바로 확인할 수 있습니다." },
+        { q: "Q15. 백서 100선은 어떻게 구성되어 있나요?", a: "삼선(≡) 메뉴 안 백서 100선에서 1번부터 100번까지 6대 소주제별 조회와 검색이 가능합니다." },
+        { q: "Q16. FAQ 20선은 어디서 볼 수 있나요?", a: "삼선(≡) 메뉴의 'FAQ 20선 (자주 묻는 질문)'에서 20개 항목 전체를 바로 확인할 수 있습니다." },
         { q: "Q17. PC 화면과 모바일(손폰) 화면 모두 지원하나요?", a: "네, PC와 손폰 모두에 맞춰 레이아웃과 QR코드가 표시됩니다." },
-        { q: "Q18. 다국어 전환은 어떻게 작동하나요?", a: "상단 언어 선택 셀렉트박스에서 언어를 바꾸면 선택 상태와 안내가 반영됩니다." },
-        { q: "Q19. 100대 분산 연동 항목은 어디에 있나요?", a: "햄버거 메뉴 내부 '100대 분산 연동 · 허브 · 글로벌 항목 (1~100)' 리스트에서 검색 및 이동할 수 있습니다." },
+        { q: "Q18. 60개국어 선택 시 화면도 변환되나요?", a: "상단 언어 선택 셀렉트박스에서 언어를 선택하면 주요 화면 라벨과 안내 문구가 해당 언어로 전환됩니다." },
+        { q: "Q19. 100대 분산 연동 항목은 어디에 있나요?", a: "삼선(≡) 메뉴 내부 '100대 분산 연동 · 허브 · 글로벌 항목 (1~100)' 리스트에서 검색 및 이동할 수 있습니다." },
         { q: "Q20. 공식 도메인과 GitHub 주소는 무엇인가요?", a: "공식 도메인은 hkwb.world이며, HKWB 저장소 주소는 ljw2358.github.io/HKWB입니다." }
       ];
 
@@ -1622,16 +2134,45 @@
       ];
 
       const PRIVACY_SECTIONS = [
-        { title: "제1조 (수집하는 항목)", body: "10대 분산 연동망 이용 시 6포즈 얼굴인식(정면·오른쪽·왼쪽·위·아래·웃음 각 3초) 절차 및 운전면허증·주민등록증 확인에 필요한 성함 등 최소 정보를 다룹니다." },
+        { title: "제1조 (수집하는 항목)", body: "10대 분산 연동망 이용 시 6포즈 얼굴인식(정면·오른쪽·왼쪽·위·아래·웃음 각 3초) 절차 및 운전면허증·주민등록증 사진 및 성함 등 최소 정보를 다룹니다." },
         { title: "제2조 (이용 목적)", body: "회원 식별, 등록된 성함 기반 환영 인사 제공, 비인가 접근 방지 및 고객 문의(support@hkwb.world) 응대 목적으로만 활용합니다." },
-        { title: "제3조 (보안 및 보관)", body: "단일 패턴 검증(등록 패턴 일치 시 통과)과 본인 확인 절차를 통해 접근 보안을 강화하며, 관련 법령 및 내부 보안 기준에 따라 안전하게 관리합니다." }
+        { title: "제3조 (보안 및 보관)", body: "초기 진입 패턴 잠금과 6포즈·신분증 확인 절차를 통해 접근 보안을 강화하며, 관련 법령 및 내부 보안 기준에 따라 안전하게 관리합니다." }
       ];
 
       const AML_KYC_SECTIONS = [
-        { title: "1. KYC (고객 확인 제도)", body: "10대 분산 연동망 접속 시 정면·오른쪽·왼쪽·위·아래·웃음 각 3초씩 6포즈 얼굴인식을 거친 뒤 운전면허증 또는 주민등록증 정보를 등록하여 실명 확인을 진행합니다." },
+        { title: "1. KYC (고객 확인 제도)", body: "10대 분산 연동망 접속 시 정면·오른쪽·왼쪽·위·아래·웃음 각 3초씩 6포즈 얼굴인식을 거친 뒤 운전면허증 또는 주민등록증 사진과 성함을 등록하여 실명 확인을 진행합니다." },
         { title: "2. AML (자금세탁 방지 원칙)", body: "불법 자금 유입 및 비정상 거래를 예방하기 위해 계정 확인, 거래 내역 점검, 비정상 패턴 모니터링 기준을 적용합니다." },
-        { title: "3. 보안 검증(단일 패턴)", body: "임의 번호나 무작위 입력이 통과되지 않도록 설정된 패턴과 일치하는 경우에만 인증이 완료되도록 운영합니다." }
+        { title: "3. 보안 검증(진입 패턴)", body: "초기 진입 시 등록된 패턴이 일치해야 메인 화면에 진입하도록 운영합니다." }
       ];
+
+      /* 삼선(≡) 메뉴 내부 백서 100선 렌더링 */
+      const drawerWpList = document.getElementById("drawerWpList");
+      const drawerWpFilterInput = document.getElementById("drawerWpFilterInput");
+
+      function renderDrawerWhitepaper(filterText) {
+        const q = (filterText || "").trim().toLowerCase();
+        drawerWpList.innerHTML = "";
+        WHITEPAPER_100
+          .filter((w) => !q || String(w.num).includes(q) || w.title.toLowerCase().includes(q) || w.body.toLowerCase().includes(q))
+          .forEach((w) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "hundred-item-btn";
+            btn.innerHTML = `<span>${w.num}. ${w.title}</span><span class="hundred-tag">백서</span>`;
+            btn.addEventListener("click", () => {
+              drawerBackdrop.classList.remove("open");
+              state.activeDocType = "whitepaper";
+              state.activeTopicIdx = w.topicIdx;
+              renderDocModal();
+              docModal.classList.add("open");
+            });
+            drawerWpList.appendChild(btn);
+          });
+      }
+
+      drawerWpFilterInput.addEventListener("input", (e) => {
+        renderDrawerWhitepaper(e.target.value);
+      });
 
       const headerLangSelect = document.getElementById("headerLangSelect");
       LANG_OPTIONS.forEach((label, idx) => {
@@ -1863,7 +2404,6 @@
       document.getElementById("drawerPatternBtn").addEventListener("click", () => {
         drawerBackdrop.classList.remove("open");
         document.getElementById("patternSetInput").value = state.registeredPattern;
-        document.getElementById("patternVerifyInput").value = "";
         patternModal.classList.add("open");
       });
       document.getElementById("closePatternModalBtn").addEventListener("click", () => {
@@ -1872,24 +2412,19 @@
       patternModal.addEventListener("click", (e) => {
         if (e.target === patternModal) patternModal.classList.remove("open");
       });
-      document.getElementById("verifyPatternBtn").addEventListener("click", () => {
+      document.getElementById("saveAndLockPatternBtn").addEventListener("click", () => {
         const setVal = document.getElementById("patternSetInput").value.trim();
-        const tryVal = document.getElementById("patternVerifyInput").value.trim();
         if (!setVal) {
           showToast("등록할 패턴을 먼저 입력하세요.");
           return;
         }
         state.registeredPattern = setVal;
-        if (!tryVal) {
-          showToast("패턴을 입력해야 합니다. (임의 통과 불가)");
-          return;
-        }
-        if (tryVal === state.registeredPattern) {
-          patternModal.classList.remove("open");
-          showToast("등록된 패턴과 일치하여 인증되었습니다.");
-        } else {
-          showToast("패턴이 일치하지 않습니다. 등록된 패턴만 통과됩니다.");
-        }
+        state.isEntryLocked = true;
+        state.enteredPatternDots = [];
+        renderEntryPatternDots();
+        patternModal.classList.remove("open");
+        entryLockScreen.classList.remove("unlocked");
+        showToast(`패턴(${setVal})이 저장되고 진입 잠금 화면이 활성화되었습니다.`);
       });
 
       const liveInterestEl = document.getElementById("liveInterestValue");
@@ -1931,8 +2466,8 @@
         "기본소득(UBI) 노드", "스왑 노드", "DEX 스왑 노드", "LP 스테이킹 노드", "PI 수량 검증 노드",
         "프로모션 31.4% (1년간)", "배당 즉시 재투자", "부실 항목 자동 재배치", "6개월 가변이율(4~7%)", "1년 가변이율(6~10%)",
         "2년 가변이율(8~14%)", "3년 가변이율(10~18%)", "5년 가변이율(15~23%)", "순이익 UBI 30%", "순이익 경영비 30%",
-        "HK 사회재단 30%", "유동성풀:예치 (7:3)", "ASI 고객센터 삐니", "단일 패턴 검증", "6포즈 얼굴인식",
-        "운전면허증·주민등록증 등록", "국경없는의사회 파트너", "세이브더칠드런 파트너", "유엔난민기구 파트너", "HK-BANK 인터넷뱅킹",
+        "HK 사회재단 30%", "유동성풀:예치 (7:3)", "ASI 고객센터 삐니", "초기 진입 패턴 잠금", "6포즈 얼굴인식",
+        "운전면허증·주민등록증 사진·성함", "국경없는의사회 파트너", "세이브더칠드런 파트너", "유엔난민기구 파트너", "HK-BANK 인터넷뱅킹",
         "HK-NEXUS 안경폰(30g)", "HK-NEXUS 36시간 배터리", "HK-NEXUS 태양광 충전", "HK-NEXUS 다초점·변색", "HK-NEXUS 테라급 메모리",
         "HK-NEXUS 피로도 체크", "HK-NEXUS 독립 카톡·문자", "SK·LG·KT 전국 AS망", "백서 100선(6대 소주제)", "FAQ 20선"
       ];
@@ -2045,25 +2580,47 @@
         showToast(`중도 해지(2% 적용): +${bonus.toFixed(4)} π 반영 안내`);
       });
 
+      /* 10대 분산 연동망 터치 시 6포즈 얼굴인식 + 신분증 사진·성함 확인 후 인사 */
       const kycModal = document.getElementById("kycModal");
       const kycModalTitle = document.getElementById("kycModalTitle");
       const kycModalDesc = document.getElementById("kycModalDesc");
       const facePoseLabel = document.getElementById("facePoseLabel");
       const faceTimerLabel = document.getElementById("faceTimerLabel");
       const idUploadBox = document.getElementById("idUploadBox");
+      const idPhotoFileInput = document.getElementById("idPhotoFileInput");
+      const idPhotoPreviewBox = document.getElementById("idPhotoPreviewBox");
       const start6PoseBtn = document.getElementById("start6PoseBtn");
       const closeKycModalBtn = document.getElementById("closeKycModalBtn");
       let poseInterval = null;
       const POSES = ["정면 (3초)", "오른쪽 (3초)", "왼쪽 (3초)", "위쪽 (3초)", "아래쪽 (3초)", "웃음 (3초)"];
 
+      function resetIdPhotoPreview() {
+        state.verifiedIdPhotoName = "";
+        idPhotoFileInput.value = "";
+        idPhotoPreviewBox.innerHTML = `<span class="stat-desc" id="idPhotoPlaceholder">운전면허증 또는 주민등록증 사진을 선택하거나 촬영하세요.</span>`;
+      }
+
+      idPhotoFileInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        state.verifiedIdPhotoName = file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          idPhotoPreviewBox.innerHTML = `<img src="${ev.target.result}" alt="신분증 사진 미리보기" />`;
+        };
+        reader.readAsDataURL(file);
+        showToast(`신분증 사진(${file.name})이 첨부되었습니다.`);
+      });
+
       function openKycModal(nodeKey, customTitle) {
         state.activeKycNodeKey = nodeKey;
         clearInterval(poseInterval);
         idUploadBox.style.display = "none";
+        resetIdPhotoPreview();
         start6PoseBtn.style.display = "block";
         start6PoseBtn.disabled = false;
-        kycModalTitle.textContent = `${customTitle || nodeKey} · 6-Pose`;
-        kycModalDesc.textContent = "정면 3초, 오른쪽 3초, 왼쪽 3초, 위 3초, 아래 3초, 웃음 3초 순서로 진행 후 신분증을 등록합니다.";
+        kycModalTitle.textContent = `${customTitle || nodeKey} · 6포즈 얼굴인식 & 신분증 확인`;
+        kycModalDesc.textContent = "정면 3초, 오른쪽 3초, 왼쪽 3초, 위 3초, 아래 3초, 웃음 3초 순서로 얼굴인식 후 신분증 사진과 성함을 등록합니다.";
         facePoseLabel.textContent = "준비 완료";
         faceTimerLabel.textContent = "3.0s";
         kycModal.classList.add("open");
@@ -2104,7 +2661,7 @@
               faceTimerLabel.textContent = "OK";
               start6PoseBtn.style.display = "none";
               idUploadBox.style.display = "flex";
-              kycModalDesc.textContent = "얼굴인식이 완료되었습니다. 운전면허증 또는 주민등록증 성함을 입력해 주세요.";
+              kycModalDesc.textContent = "6포즈 얼굴인식이 완료되었습니다. 운전면허증 또는 주민등록증 사진과 성함을 입력해 주세요.";
               return;
             }
             secLeft = 3.0;
@@ -2114,12 +2671,13 @@
         }, 100);
       });
 
-      document.getElementById("idHolderNameInput").placeholder = "예: 홍길동";
+      document.getElementById("idHolderNameInput").placeholder = "예: 이재완";
       document.getElementById("completeIdRegBtn").addEventListener("click", () => {
         const nameVal = document.getElementById("idHolderNameInput").value.trim() || "회원";
         state.verifiedMemberName = nameVal;
         kycModal.classList.remove("open");
-        showToast(`${nameVal}님 어서오세요! 신분증 및 얼굴인식 등록이 완료되었습니다.`);
+        const photoNote = state.verifiedIdPhotoName ? " (신분증 사진 확인됨)" : "";
+        showToast(`${nameVal}님 어서오세요!${photoNote}`);
       });
 
       function appendChatMessage(text) {
@@ -2165,14 +2723,18 @@
 
       headerLangSelect.addEventListener("change", () => {
         const idx = parseInt(headerLangSelect.value, 10) || 0;
-        showToast(`언어 선택: ${LANG_OPTIONS[idx]}`);
+        applyLanguage(idx);
+        showToast(`언어 전환: ${LANG_OPTIONS[idx]}`);
       });
 
+      renderEntryPatternDots();
       populateTermSelect();
       updateCalcSummary();
       renderRatesGrid();
       renderChatHistories();
+      renderDrawerWhitepaper("");
       renderHundredItems("");
+      applyLanguage(0);
     })();
   </script>
 </body>
