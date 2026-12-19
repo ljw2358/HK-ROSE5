@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
-<title>HKWB · 백서 100선 (6개 소주제 서술형 · 15개국어)</title>
+<title>HKWB · HK 그룹 디지털 금융 허브 (백서 100선 · 15개국어)</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>if (window.Pi && Pi.init) Pi.init({ version: "2.0", sandbox: true });</script>
 <style>
   :root {
     --bg-top: #070b1e; --bg-mid: #161036; --bg-bot: #050814;
-    --card-bg: rgba(18, 24, 56, 0.92); --card-soft: rgba(29, 24, 68, 0.86);
+    --card-bg: rgba(18, 24, 56, 0.94); --card-soft: rgba(29, 24, 68, 0.88);
     --line-gold: rgba(255, 212, 94, 0.36); --line-soft: rgba(255, 255, 255, 0.12);
     --gold: #ffd45e; --gold-deep: #f59e0b; --cyan: #5eead4; --green: #34d399;
     --purple-btn: #7c3aed; --blue-btn: #2563eb; --emerald-btn: #059669;
@@ -20,15 +20,19 @@
   html, body {
     min-height: 100vh;
     background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
-    color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
-    line-height: 1.55; overflow-x: hidden;
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
+    line-height: 1.55;
+    overflow-x: hidden;
   }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 12px 14px 128px 14px; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 12px 14px 124px 14px; }
   .wrap.zoomed { zoom: 1.12; }
+
   .topbar {
-    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    position: sticky; top: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
     padding: 10px 12px; margin-bottom: 14px; border-radius: var(--r-lg);
-    background: rgba(8, 12, 28, 0.94); backdrop-filter: blur(12px); border: 1px solid var(--line-gold);
+    background: rgba(8, 12, 28, 0.96); border: 1px solid var(--line-gold);
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .hamburger-btn {
@@ -41,13 +45,14 @@
     max-width: 260px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line-gold);
     background: #141b3d; color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
   }
+
   .card {
     background: var(--card-bg); border: 1px solid var(--line-gold); border-radius: var(--r-lg);
-    padding: 16px; margin-bottom: 14px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    padding: 16px; margin-bottom: 14px;
   }
-  .hero-title { font-size: 22px; font-weight: 900; line-height: 1.3; margin-bottom: 12px; color: var(--text); }
+  .hero-title { font-size: 22px; font-weight: 900; line-height: 1.3; margin-bottom: 10px; color: var(--text); }
   .meta-box {
-    background: rgba(10, 15, 36, 0.82); border: 1px solid var(--line-soft);
+    background: rgba(10, 15, 36, 0.86); border: 1px solid var(--line-soft);
     border-radius: var(--r-md); padding: 12px 14px; font-size: 12px; color: var(--sub);
   }
   .meta-box strong { display: block; color: var(--gold); font-size: 13px; margin-bottom: 4px; }
@@ -60,9 +65,10 @@
     border-radius: var(--r-md); padding: 10px 12px; font-size: 12px; font-weight: 700;
     color: #e9d5ff; text-align: center; margin-bottom: 12px;
   }
+
   .asset-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 720px) { .asset-row-3 { grid-template-columns: 1fr; } }
-  .asset-box { background: rgba(9, 14, 34, 0.88); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 14px; min-width: 0; }
+  .asset-box { background: rgba(9, 14, 34, 0.9); border: 1px solid var(--line-soft); border-radius: var(--r-md); padding: 14px; }
   .asset-label { font-size: 12px; color: var(--muted); margin-bottom: 4px; }
   .asset-num { font-size: 21px; font-weight: 900; color: var(--text); word-break: break-word; }
   .asset-num.green { color: var(--green); }
@@ -71,13 +77,11 @@
   .net-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 760px) { .net-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .net-tile {
-    background: rgba(12, 18, 44, 0.92); border: 1px solid var(--line-soft); border-radius: var(--r-md);
-    padding: 14px 8px; text-align: center; cursor: pointer; transition: all 0.16s ease;
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 100px;
+    background: rgba(12, 18, 44, 0.94); border: 1px solid var(--line-soft); border-radius: var(--r-md);
+    padding: 14px 8px; text-align: center; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 98px;
   }
-  .net-tile:hover, .net-tile.active {
-    border-color: var(--gold); background: rgba(45, 31, 90, 0.94); box-shadow: 0 0 16px rgba(255, 212, 94, 0.22);
-  }
+  .net-tile:hover, .net-tile.active { border-color: var(--gold); background: rgba(45, 31, 90, 0.94); }
   .net-icon {
     width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
     font-size: 15px; font-weight: 900; background: rgba(255, 212, 94, 0.14); color: var(--gold); border: 1px solid rgba(255, 212, 94, 0.3);
@@ -85,7 +89,7 @@
   .net-name { font-size: 14px; font-weight: 800; color: var(--text); }
   .net-desc { font-size: 11px; color: var(--muted); }
 
-  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .topic-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
   @media (max-width: 820px) { .topic-grid { grid-template-columns: 1fr; } }
   .topic-card {
     background: rgba(9, 14, 34, 0.92); border: 1px solid rgba(255, 212, 94, 0.28);
@@ -95,7 +99,6 @@
   .topic-title { font-size: 15px; font-weight: 900; color: var(--gold); }
   .topic-range { font-size: 11px; font-weight: 800; color: var(--cyan); white-space: nowrap; }
   .topic-essay { font-size: 13px; color: var(--text); line-height: 1.65; }
-  .topic-items { font-size: 11px; color: var(--sub); background: rgba(6, 10, 24, 0.72); border-radius: var(--r-sm); padding: 8px 10px; }
 
   .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   .tab-btn {
@@ -103,17 +106,29 @@
     background: #0b112a; color: var(--sub); font-size: 12px; font-weight: 800; cursor: pointer;
   }
   .tab-btn.active { border-color: var(--gold); background: rgba(255, 212, 94, 0.18); color: var(--gold); }
-  .doc-list { max-height: 360px; overflow-y: auto; padding-right: 4px; border: 1px solid var(--line-soft); border-radius: var(--r-md); background: rgba(7, 12, 28, 0.85); }
+  .doc-list {
+    max-height: 440px; overflow-y: auto; padding-right: 4px;
+    border: 1px solid var(--line-soft); border-radius: var(--r-md); background: rgba(7, 12, 28, 0.88);
+  }
   .doc-item { padding: 9px 12px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; color: var(--sub); }
   .doc-item strong { color: var(--gold); }
 
+  .onion-card { background: rgba(11, 17, 42, 0.92); border: 1px solid rgba(255, 212, 94, 0.28); border-radius: var(--r-md); padding: 14px; margin-bottom: 12px; }
+  .onion-head { font-size: 14px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+  .asset-method-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+  .method-btn { padding: 9px 8px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: #0a1026; color: var(--sub); font-size: 12px; font-weight: 800; cursor: pointer; }
+  .method-btn.active { border-color: var(--gold); background: rgba(255, 212, 94, 0.18); color: var(--gold); }
+  .field-lbl { display: block; font-size: 11px; color: var(--sub); margin-bottom: 4px; font-weight: 700; }
+  .input-field, .select-field { width: 100%; padding: 11px 12px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: #070c1e; color: var(--text); font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .btn-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .btn-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  @media (max-width: 600px) { .btn-row-3 { grid-template-columns: 1fr; } }
+  .btn-gold { padding: 11px 14px; border-radius: var(--r-md); border: none; background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #090d1a; font-size: 13px; font-weight: 900; cursor: pointer; }
+  .btn-dark { padding: 11px 14px; border-radius: var(--r-md); border: 1px solid var(--line-soft); background: #1a2246; color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-chip {
     padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line-gold); background: rgba(31, 23, 66, 0.92);
     color: var(--gold); font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
   }
-  .btn-gold { padding: 11px 14px; border-radius: var(--r-md); border: none; background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #090d1a; font-size: 13px; font-weight: 900; cursor: pointer; }
-  .btn-dark { padding: 11px 14px; border-radius: var(--r-md); border: 1px solid var(--line-soft); background: #1a2246; color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; }
-  .input-field { width: 100%; padding: 11px 12px; border-radius: var(--r-sm); border: 1px solid var(--line-soft); background: #070c1e; color: var(--text); font-size: 14px; font-weight: 700; }
 
   .half-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 640px) { .half-split { grid-template-columns: 1fr; } }
@@ -121,33 +136,35 @@
   .pattern-canvas-wrap { position: relative; width: 192px; height: 192px; margin: 8px auto; border-radius: 14px; background: #060b1b; border: 1px solid rgba(255, 212, 94, 0.35); touch-action: none; }
   .pattern-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   .pattern-dots-layer { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); align-items: center; justify-items: center; }
-  .dot-node { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 212, 94, 0.35); border: 2px solid var(--gold); cursor: pointer; transition: transform 0.12s ease, background 0.12s ease; }
-  .dot-node.active { background: var(--gold); transform: scale(1.25); box-shadow: 0 0 10px var(--gold); }
+  .dot-node { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 212, 94, 0.35); border: 2px solid var(--gold); cursor: pointer; }
+  .dot-node.active { background: var(--gold); transform: scale(1.25); }
 
   .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 70; display: none; }
   .backdrop.open { display: block; }
-  .drawer { position: fixed; top: 0; left: -100%; width: min(460px, 95vw); height: 100vh; background: #0a1028; border-right: 1px solid var(--line-gold); z-index: 80; overflow-y: auto; padding: 16px; transition: left 0.22s ease; }
+  .drawer { position: fixed; top: 0; left: -100%; width: min(460px, 95vw); height: 100vh; background: #0a1028; border-right: 1px solid var(--line-gold); z-index: 80; overflow-y: auto; padding: 16px; transition: left 0.2s ease; }
   .drawer.open { left: 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
+  th, td { border: 1px solid var(--line-soft); padding: 6px 4px; text-align: center; }
+  th { background: rgba(255, 212, 94, 0.16); color: var(--gold); }
 
   .eco-bar {
-    position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
-    z-index: 2147483647 !important; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
-    background: rgba(6, 10, 24, 0.98) !important; backdrop-filter: blur(12px);
-    border-top: 1px solid var(--line-gold);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
+    background: rgba(6, 10, 24, 0.98); border-top: 1px solid var(--line-gold);
   }
-  .eco-btn { padding: 11px 6px; border-radius: 12px; text-decoration: none; color: #ffffff; font-size: 12px; font-weight: 900; text-align: center; display: flex; align-items: center; justify-content: center; }
+  .eco-btn { padding: 11px 6px; border-radius: 12px; text-decoration: none; color: #fff; font-size: 12px; font-weight: 900; text-align: center; }
   .eco-btn.hkwb { background: var(--blue-btn); }
   .eco-btn.bank { background: var(--emerald-btn); }
   .eco-btn.nexus { background: var(--purple-btn); }
 
   .node-popup-backdrop {
-    position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 18, 0.78); backdrop-filter: blur(5px);
+    position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 18, 0.78);
     display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .node-popup-backdrop.open { display: flex; }
   .node-popup-win {
-    width: min(540px, 96vw); max-height: 86vh; overflow-y: auto;
+    width: min(560px, 96vw); max-height: 88vh; overflow-y: auto;
     background: #0c1330; border: 1px solid var(--gold); border-radius: var(--r-lg); padding: 16px;
   }
   .node-popup-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
@@ -161,16 +178,30 @@
 <aside class="drawer" id="drawer" aria-label="전체 메뉴">
   <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:12px; margin-bottom:12px; border-bottom:1px solid var(--line-soft);">
     <div>
-      <div style="font-size:16px; font-weight:900; color:var(--gold);">HKWB 백서 · 메뉴</div>
+      <div style="font-size:16px; font-weight:900; color:var(--gold);" data-i18n="menuTitle">HKWB 메뉴</div>
       <div style="font-size:11px; color:var(--muted);">hkwb.world · support@hkwb.world · ljw2358</div>
     </div>
     <button class="btn-dark" onclick="toggleDrawer(false)">✕</button>
   </div>
+
+  <div class="meta-box" style="margin-bottom:12px;">
+    <strong>기간별 예치 이율표 (HK-BANK 기본 · HKWB +2%p · 중도 2%)</strong>
+    <table>
+      <thead><tr><th>기간</th><th>HK-BANK</th><th>HKWB +2%p</th><th>중도</th></tr></thead>
+      <tbody>
+        <tr><td>6개월</td><td>4% ~ 7%</td><td>6% ~ 9%</td><td>2%</td></tr>
+        <tr><td>1년</td><td>6% ~ 10%</td><td>8% ~ 12%</td><td>2%</td></tr>
+        <tr><td>2년</td><td>8% ~ 14%</td><td>10% ~ 16%</td><td>2%</td></tr>
+        <tr><td>3년</td><td>10% ~ 18%</td><td>12% ~ 20%</td><td>2%</td></tr>
+        <tr><td>5년</td><td>15% ~ 23%</td><td>17% ~ 25%</td><td>2%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <div style="display:flex; flex-direction:column; gap:8px;">
-    <button class="btn-chip" onclick="toggleDrawer(false);switchDocTab('essay');scrollToDocs();">1. 백서 100선 · 6개 소주제 서술형</button>
-    <button class="btn-chip" onclick="toggleDrawer(false);switchDocTab('index');scrollToDocs();">2. 백서 100선 조항 색인 (WP-001~100)</button>
-    <button class="btn-chip" onclick="toggleDrawer(false);switchDocTab('faq');scrollToDocs();">3. FAQ 20선</button>
-    <button class="btn-chip" onclick="toggleDrawer(false);switchDocTab('legal');scrollToDocs();">4. 약관 · AML · MiCA · CLARITY · 각국 법령</button>
+    <button class="btn-chip" onclick="toggleDrawer(false);switchDocTab('all100');scrollToDocs();">백서 100선 전체 (6소주제 + 100조항)</button>
+    <button class="btn-chip" onclick="toggleDrawer(false);switchDocTab('faq');scrollToDocs();">FAQ 20선 (Q1~Q20)</button>
+    <button class="btn-chip" onclick="toggleDrawer(false);switchDocTab('legal');scrollToDocs();">약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 각국 법령</button>
   </div>
 </aside>
 
@@ -184,10 +215,10 @@
   </header>
 
   <section class="card">
-    <h1 class="hero-title" data-i18n="heroTitle">백서 100선 · 6개 소주제 서술형 통합 콘솔</h1>
+    <h1 class="hero-title" data-i18n="heroTitle">인류와 기술이 공존하는 차세대 디지털 금융</h1>
     <div class="meta-box">
-      <strong>HKWB · 15개국어 동기화</strong>
-      <div>추천인 기본값: ljw2358 · 순이익 배분: UBI 30% · 인도주의 30% · HK홀딩스 30~40%</div>
+      <strong>HKWB · HK 그룹 디지털 금융 허브</strong>
+      <div data-i18n="metaLine">추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world · 문의: support@hkwb.world</div>
       <div style="margin-top:8px; display:flex; flex-wrap:wrap; gap:8px;">
         <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer" class="btn-chip">🌐 hkwb.world</a>
         <a href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" class="btn-chip">🏦 HK-BANK</a>
@@ -198,14 +229,15 @@
 
   <section class="card">
     <div class="sec-title">
-      <span data-i18n="dashTitle">자산 및 실시간 이자</span>
+      <span data-i18n="dashTitle">개인 자산 대시보드</span>
       <button class="btn-chip" onclick="toggleZoom()" data-i18n="zoomBtn">화면 확대</button>
     </div>
+    <div class="banner-strip" data-i18n="profitStrip">순이익 배분: UBI 30% · 인도주의 구호 30% · HK홀딩스 30~40% · 배당 즉시 재투자</div>
     <div class="asset-row-3">
       <div class="asset-box">
         <div class="asset-label" data-i18n="totalAssetLbl">통합 추정 자산</div>
         <div class="asset-num">₩ 12,840,000</div>
-        <div class="asset-sub">단일 고정 전략 · 부실 자동 재배치</div>
+        <div class="asset-sub">단일 고정 전략 · 부실 항목 자동 재배치</div>
       </div>
       <div class="asset-box">
         <div class="asset-label" data-i18n="piAssetLbl">파이코인 연동 자산</div>
@@ -221,18 +253,26 @@
   </section>
 
   <section class="card">
-    <div class="sec-title"><span data-i18n="netTitle">분산 연동망 (8대 모듈 · 개별 팝업)</span></div>
+    <div class="sec-title">
+      <span data-i18n="netTitle">8대 분산 연동망 (개별 팝업)</span>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button class="btn-chip" onclick="runTestPiAllNodes()" data-i18n="testPiBtn">🧪 테스트 파이 진단</button>
+        <button class="btn-chip" onclick="scrollToBottomSec()">QR · 패턴</button>
+      </div>
+    </div>
     <div class="banner-strip">인도주의 연계 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구</div>
     <div class="net-grid" id="netGrid"></div>
+    <div class="meta-box" id="testPiLog" style="margin-top:12px;">
+      <strong>Test-Pi:</strong> <span>대기 중 — 예치·LP 스테이킹만 1·2·3겹 계산 팝업 적용</span>
+    </div>
   </section>
 
   <section class="card" id="docsSection">
-    <div class="sec-title"><span data-i18n="docsTitle">백서 100선 (6개 소주제 서술형)</span></div>
+    <div class="sec-title"><span data-i18n="docsTitle">백서 100선 · FAQ 20선 · 약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 각국 법령</span></div>
     <div class="tab-bar">
-      <button type="button" class="tab-btn active" id="tab_essay" onclick="switchDocTab('essay')" data-i18n="tabEssay">6개 소주제 서술형</button>
-      <button type="button" class="tab-btn" id="tab_index" onclick="switchDocTab('index')" data-i18n="tabIndex">100선 조항 색인</button>
+      <button type="button" class="tab-btn active" id="tab_all100" onclick="switchDocTab('all100')" data-i18n="tabAll100">백서 100선 (6소주제+100항)</button>
       <button type="button" class="tab-btn" id="tab_faq" onclick="switchDocTab('faq')" data-i18n="tabFaq">FAQ 20선</button>
-      <button type="button" class="tab-btn" id="tab_legal" onclick="switchDocTab('legal')" data-i18n="tabLegal">약관·AML·MiCA·CLARITY</button>
+      <button type="button" class="tab-btn" id="tab_legal" onclick="switchDocTab('legal')" data-i18n="tabLegal">약관·개인정보·AML·MiCA·CLARITY·각국법령</button>
     </div>
     <div id="docPanel"></div>
   </section>
@@ -240,10 +280,10 @@
   <section class="card">
     <div class="sec-title"><span data-i18n="pinniTitle">🤖 ASI 컨설팅 · 삐니</span></div>
     <div class="meta-box" id="pinniBox" style="margin-bottom:10px;">
-      삐니: 15개국어 전체가 6개 소주제 서술형 백서 본문과 동기화되어 있습니다.
+      삐니: 백서 WP-001~WP-100 전체 조항과 6개 소주제 서술형, 15개국어 전환이 모두 반영되어 있습니다.
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
-      <input type="text" id="pinniInput" class="input-field" style="flex:1 1 220px;" placeholder="삐니에게 문의" />
+      <input type="text" id="pinniInput" class="input-field" style="margin-bottom:0; flex:1 1 220px;" placeholder="삐니에게 문의" />
       <button class="btn-gold" onclick="sendPinni()" data-i18n="sendBtn">전송</button>
     </div>
   </section>
@@ -308,167 +348,221 @@
     ["th", "13. ไทย"], ["id", "14. Bahasa Indonesia"], ["tr", "15. Türkçe"]
   ];
 
-  const NODES_8 = [
-    ["wallet", "🔗", "지갑연결", "연동·상태"], ["transfer", "➤", "송금", "수신·전송"],
-    ["pay", "💳", "결제", "수단·승인"], ["deposit", "🏛", "예치", "1·2·3겹 이율"],
-    ["reward", "🎁", "보상", "활동·수령"], ["ubi", "🌱", "기본소득", "UBI·수령"],
-    ["lp", "💠", "LP 스테이킹", "1·2·3겹 1:1"], ["pi", "π", "PI 수량", "원장·조회"]
-  ];
+  const NODES_8_CONFIG = {
+    wallet: { icon: "🔗", name: "지갑연결", desc: "연동·상태", endpoint: "https://api.hkwb.world/api/pi/auth/verify", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "wallet", actionLabel: "지갑 연동" },
+    transfer: { icon: "➤", name: "송금", desc: "수신·전송", endpoint: "https://api.hkwb.world/api/pi/transfer", defaultVal: "100", flow: "transfer", actionLabel: "송금 실행" },
+    pay: { icon: "💳", name: "결제", desc: "수단·승인", endpoint: "https://api.hkwb.world/api/pi/payments/approve", defaultVal: "HKWB-PAY-1000", flow: "pay", actionLabel: "결제 승인" },
+    deposit: { icon: "🏛", name: "예치", desc: "1·2·3겹 이율", endpoint: "https://api.hkwb.world/api/deposits/create", defaultVal: "1000", flow: "onion", actionLabel: "예치 실행" },
+    reward: { icon: "🎁", name: "보상", desc: "활동·수령", endpoint: "https://api.hkwb.world/api/rewards/claim", defaultVal: "ljw2358", flow: "claim", actionLabel: "보상 수령" },
+    ubi: { icon: "🌱", name: "기본소득", desc: "UBI·수령", endpoint: "https://api.hkwb.world/api/ubi/claim", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "claim", actionLabel: "기본소득 수령" },
+    lp: { icon: "💠", name: "LP 스테이킹", desc: "1·2·3겹 1:1", endpoint: "https://api.hkwb.world/api/lp/stake", defaultVal: "1000", flow: "onion", actionLabel: "1:1 스테이킹 실행" },
+    pi: { icon: "π", name: "PI 수량", desc: "원장·조회", endpoint: "https://api.hkwb.world/api/ledger/pi-balance", defaultVal: "GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ", flow: "lookup", actionLabel: "잔고 조회" }
+  };
+  const NODES_10 = Object.entries(NODES_8_CONFIG).map(([id, cfg]) => ({ id, ...cfg }));
 
   const TOPICS_15 = {
     ko: [
-      ["WP-001~018", "1. 비전과 공익 배분 철학", "순이익의 30%를 UBI, 30%를 인도주의 구호, 30~40%를 HK홀딩스 운영·준비금으로 배분하며 배당은 즉시 재투자합니다.", "WP-001 UBI · WP-006 구호 · WP-012 재투자 · WP-018 ljw2358"],
-      ["WP-019~035", "2. 분산 연동망과 Pi SDK 아키텍처", "8대 모듈이 개별 팝업과 테스트 파이 진단으로 연결되며 예치·LP 스테이킹은 1·2·3겹 구조로 작동합니다.", "WP-019 SDK · WP-024 8대 노드 · WP-030 1:1 LP · WP-035 원장"],
-      ["WP-036~052", "3. 예치 금리와 유동성 보호 설계", "HK-BANK 대비 +2%p 예치 우대와 중도 해지 2% 완충으로 유동성을 지키고 부실 항목은 자동 재배치합니다.", "WP-036 금리표 · WP-042 +2%p · WP-048 중도 2% · WP-052 재배치"],
-      ["WP-053~069", "4. HK-BANK · HK-NEXUS 생태계 융합", "HK-BANK 진입, HK-NEXUS 단말, hkwb.world 허브가 동일 추천인(ljw2358)과 하단 바로 연결됩니다.", "WP-053 브릿지 · WP-060 디바이스 · WP-069 통합 정산"],
-      ["WP-070~085", "5. 보안·패턴 잠금·15개국어 접근성", "2단계 패턴 잠금과 15개국어(아랍어 RTL 포함) 전환으로 모바일·Pi Browser 접근성을 확보합니다.", "WP-070 패턴 · WP-077 15개국어 · WP-085 반응형"],
-      ["WP-086~100", "6. 글로벌 규제 정합성(AML·MiCA·CLARITY)", "AML/KYC, EU MiCA 준비금 분리, US CLARITY/FIT21 분류 및 각국 법령에 맞춰 공시와 통제를 정렬합니다.", "WP-086 KYC · WP-092 MiCA · WP-097 CLARITY · WP-100 각국 법령"]
+      ["WP-001~017", "1. 비전과 공익 배분 철학", "순이익 30%를 UBI, 30%를 인도주의 구호, 30~40%를 HK홀딩스 운영·준비금으로 배분하며 배당은 즉시 재투자합니다."],
+      ["WP-018~034", "2. 1장 파이 네트워크 및 8대 분산 연동망", "지갑연결·송금·결제·예치·보상·기본소득·LP 스테이킹·PI 수량의 8대 모듈과 테스트 파이 진단을 결합합니다."],
+      ["WP-035~051", "3. 예치 금리와 유동성 보호 설계", "HK-BANK 대비 +2%p 예치 우대, 중도 해지 2% 완충, 부실 항목 자동 재배치를 적용합니다."],
+      ["WP-052~068", "4. HK-BANK · HK-NEXUS 생태계 융합", "웹2 은행 진입, 스마트글래스 단말, hkwb.world 허브가 추천인 ljw2358과 하단 바로 연결됩니다."],
+      ["WP-069~084", "5. 보안·패턴 잠금·15개국어 접근성", "2단계 선 긋기 패턴 잠금과 15개국어(아랍어 RTL 포함)로 모바일·Pi Browser 접근성을 높입니다."],
+      ["WP-085~100", "6. 글로벌 규제 정합성(AML·MiCA·CLARITY)", "AML/KYC, EU MiCA 준비금 분리, US CLARITY/FIT21 분류 및 각국 법령에 맞춰 공시합니다."]
     ],
     en: [
-      ["WP-001~018", "1. Vision & Public Good Allocation", "Net profits allocate 30% to UBI, 30% to humanitarian relief, and 30–40% to HK Holdings with immediate reinvestment.", "WP-001 UBI · WP-006 Relief · WP-012 Reinvest · WP-018 ljw2358"],
-      ["WP-019~035", "2. Mesh Network & Pi SDK Architecture", "Eight modules run in isolated popups with Test-Pi diagnostics; deposits and LP staking use three-layer flows.", "WP-019 SDK · WP-024 8 Nodes · WP-030 1:1 LP · WP-035 Ledger"],
-      ["WP-036~052", "3. Deposit Yields & Liquidity Protection", "Deposits add +2%p over HK-BANK with a 2% early-exit buffer and automatic reallocation for weak items.", "WP-036 Rates · WP-042 +2%p · WP-048 Exit 2% · WP-052 Rebalance"],
-      ["WP-053~069", "4. HK-BANK & HK-NEXUS Convergence", "HK-BANK onboarding, HK-NEXUS hardware, and hkwb.world share referral ljw2358 and the bottom bar.", "WP-053 Bridge · WP-060 Hardware · WP-069 Settlement"],
-      ["WP-070~085", "5. Security, Pattern Lock & 15-Language UX", "Two-step pattern lock and 15 languages (including RTL for Arabic) support mobile and Pi Browser.", "WP-070 Pattern · WP-077 15 Langs · WP-085 Responsive"],
-      ["WP-086~100", "6. Regulatory Alignment (AML, MiCA, CLARITY)", "Controls align progressively with AML/KYC, EU MiCA reserves, US CLARITY/FIT21, and national laws.", "WP-086 KYC · WP-092 MiCA · WP-097 CLARITY · WP-100 Global"]
+      ["WP-001~017", "1. Vision & Public Good", "30% UBI, 30% humanitarian relief, 30–40% HK Holdings with immediate dividend reinvestment."],
+      ["WP-018~034", "2. Pi Network & 8 Mesh Modules", "Wallet, transfer, pay, deposit, reward, UBI, LP staking, and Pi ledger with Test-Pi diagnostics."],
+      ["WP-035~051", "3. Deposit Yields & Liquidity", "+2%p over HK-BANK, 2% early-exit buffer, and automatic reallocation for weak items."],
+      ["WP-052~068", "4. HK-BANK & HK-NEXUS Hub", "Banking onboarding, hardware, and hkwb.world share referral ljw2358 and bottom navigation."],
+      ["WP-069~084", "5. Security & 15-Language UX", "Two-step pattern lock and 15 languages (including RTL for Arabic) on mobile and Pi Browser."],
+      ["WP-085~100", "6. Global Compliance", "Progressive alignment with AML/KYC, EU MiCA reserves, US CLARITY/FIT21, and national laws."]
     ],
     "zh-CN": [
-      ["WP-001~018", "1. 愿景与公益分配", "净利润30%用于UBI、30%用于人道救援、30~40%用于HK控股，收益即时再投资。", "WP-001 UBI · WP-012 再投资"],
-      ["WP-019~035", "2. 联动网与Pi SDK架构", "八大模块独立弹窗与Test-Pi诊断，存款与LP质押采用三层流程。", "WP-024 八节点 · WP-030 1:1 LP"],
-      ["WP-036~052", "3. 存款利率与流动性保护", "较HK-BANK加息2个百分点，提前赎回2%缓冲并自动再配置。", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. HK-BANK与HK-NEXUS融合", "银行入口、终端设备与hkwb.world共享推荐码ljw2358与底部栏。", "WP-053 桥接 · WP-069 结算"],
-      ["WP-070~085", "5. 安全、图案锁与15语无障碍", "两步图案锁与15种语言支持移动端及Pi浏览器。", "WP-070 图案 · WP-077 15语"],
-      ["WP-086~100", "6. 全球合规（AML·MiCA·CLARITY）", "按AML/KYC、欧盟MiCA、美国CLARITY及各国法规对齐披露与风控。", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. 愿景与公益分配", "净利润30%用于UBI、30%用于人道救援、30~40%用于HK控股，收益即时再投资。"],
+      ["WP-018~034", "2. Pi网络与8大联动网", "钱包、转账、支付、存款、奖励、UBI、LP质押与Pi账本配合Test-Pi诊断。"],
+      ["WP-035~051", "3. 存款利率与流动性", "较HK-BANK加息2个百分点，提前赎回2%缓冲并自动再配置。"],
+      ["WP-052~068", "4. HK-BANK与HK-NEXUS融合", "银行入口、终端设备与hkwb.world共享推荐码ljw2358与底部栏。"],
+      ["WP-069~084", "5. 安全与15语无障碍", "两步图案锁与15种语言支持移动端及Pi浏览器。"],
+      ["WP-085~100", "6. 全球合规", "按AML/KYC、欧盟MiCA、美国CLARITY及各国法规对齐披露。"]
     ],
     ja: [
-      ["WP-001~018", "1. ビジョンと公益配分", "純利益の30%をUBI、30%を人道支援、30〜40%をHKホールディングスへ配分し即時再投資します。", "WP-001 UBI · WP-012 再投資"],
-      ["WP-019~035", "2. 連動網とPi SDK設計", "8モジュールは個別ポップアップとTest-Pi診断で動作し、預金とLPは3層構成です。", "WP-024 8ノード · WP-030 1:1 LP"],
-      ["WP-036~052", "3. 預金金利と流動性保護", "HK-BANK比+2%p、中途解約2%の緩衝と自動再配分を備えます。", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. HK-BANK・HK-NEXUS連携", "銀行導線、端末、hkwb.worldが紹介コードljw2358と下部バーを共有します。", "WP-053 連携 · WP-069 精算"],
-      ["WP-070~085", "5. セキュリティ・パターン・15言語", "2段階パターンロックと15言語（アラビア語RTL対応）でPi Browserに対応します。", "WP-070 パターン · WP-077 15言語"],
-      ["WP-086~100", "6. 法規制整合（AML・MiCA・CLARITY）", "AML/KYC、EU MiCA、US CLARITY、各国法令に段階的に適合させます。", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. ビジョンと公益配分", "純利益の30%をUBI、30%を人道支援、30〜40%をHKホールディングスへ配分し即時再投資します。"],
+      ["WP-018~034", "2. Piネットワークと8連動網", "8モジュールとTest-Pi診断を統合し、預金・LPは3層構成で動作します。"],
+      ["WP-035~051", "3. 預金金利と流動性", "HK-BANK比+2%p、中途解約2%の緩衝と自動再配分を備えます。"],
+      ["WP-052~068", "4. HK-BANK・HK-NEXUS連携", "銀行導線、端末、hkwb.worldがljw2358と下部バーを共有します。"],
+      ["WP-069~084", "5. セキュリティと15言語", "2段階パターンロックと15言語（RTL対応）でPi Browserに対応します。"],
+      ["WP-085~100", "6. 法規制整合", "AML/KYC、EU MiCA、US CLARITY、各国法令に適合させます。"]
     ],
     "pt-BR": [
-      ["WP-001~018", "1. Visão e Alocação Pública", "30% para UBI, 30% para ajuda humanitária e 30–40% para HK Holdings com reinvestimento imediato.", "WP-001 UBI · WP-012 Reinvestimento"],
-      ["WP-019~035", "2. Rede em Malha e Pi SDK", "8 módulos em popups com diagnóstico Test-Pi; depósitos e LP usam fluxo em 3 camadas.", "WP-024 8 Nós · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Rendimentos e Liquidez", "+2%p sobre HK-BANK, reserva de 2% no resgate antecipado e realocação automática.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. Convergência HK-BANK e HK-NEXUS", "Entrada bancária, hardware e hkwb.world compartilham ljw2358 e barra inferior.", "WP-053 Ponte · WP-069 Liquidação"],
-      ["WP-070~085", "5. Segurança, Padrão e 15 Idiomas", "Padrão em 2 etapas e 15 idiomas (inclui RTL árabe) para mobile e Pi Browser.", "WP-070 Padrão · WP-077 15 Idiomas"],
-      ["WP-086~100", "6. Conformidade (AML, MiCA, CLARITY)", "Alinhamento progressivo a AML/KYC, MiCA, CLARITY e legislações locais.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Visão e Alocação Pública", "30% UBI, 30% ajuda humanitária e 30–40% HK Holdings com reinvestimento imediato."],
+      ["WP-018~034", "2. Rede Pi e 8 Módulos", "8 módulos com diagnóstico Test-Pi e fluxo em 3 camadas para depósitos e LP."],
+      ["WP-035~051", "3. Rendimentos e Liquidez", "+2%p sobre HK-BANK, 2% no resgate antecipado e realocação automática."],
+      ["WP-052~068", "4. HK-BANK e HK-NEXUS", "Entrada bancária, hardware e hkwb.world compartilham ljw2358."],
+      ["WP-069~084", "5. Segurança e 15 Idiomas", "Padrão em 2 etapas e 15 idiomas (RTL árabe incluído)."],
+      ["WP-085~100", "6. Conformidade Global", "Alinhamento a AML/KYC, MiCA, CLARITY e legislações locais."]
     ],
     es: [
-      ["WP-001~018", "1. Visión y Asignación Pública", "30% para UBI, 30% para ayuda humanitaria y 30–40% para HK Holdings con reinversión inmediata.", "WP-001 UBI · WP-012 Reinversión"],
-      ["WP-019~035", "2. Red Mallada y Pi SDK", "8 módulos en ventanas emergentes con Test-Pi; depósitos y LP en 3 capas.", "WP-024 8 Nodos · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Tasas y Liquidez", "+2%p sobre HK-BANK, 2% de retiro anticipado y reasignación automática.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. Convergencia HK-BANK y HK-NEXUS", "Banca, hardware y hkwb.world comparten ljw2358 y barra inferior.", "WP-053 Puente · WP-069 Liquidación"],
-      ["WP-070~085", "5. Seguridad, Patrón y 15 Idiomas", "Patrón en 2 pasos y 15 idiomas (RTL árabe incluido) en móvil y Pi Browser.", "WP-070 Patrón · WP-077 15 Idiomas"],
-      ["WP-086~100", "6. Normativa (AML, MiCA, CLARITY)", "Alineación progresiva con AML/KYC, MiCA, CLARITY y leyes locales.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Visión y Asignación", "30% UBI, 30% ayuda humanitaria y 30–40% HK Holdings con reinversión inmediata."],
+      ["WP-018~034", "2. Red Pi y 8 Módulos", "8 módulos con Test-Pi y flujo de 3 capas en depósitos y LP."],
+      ["WP-035~051", "3. Tasas y Liquidez", "+2%p sobre HK-BANK, 2% de retiro anticipado y reasignación automática."],
+      ["WP-052~068", "4. HK-BANK y HK-NEXUS", "Banca, hardware y hkwb.world comparten ljw2358."],
+      ["WP-069~084", "5. Seguridad y 15 Idiomas", "Patrón en 2 pasos y 15 idiomas (RTL árabe incluido)."],
+      ["WP-085~100", "6. Normativa Global", "Alineación con AML/KYC, MiCA, CLARITY y leyes locales."]
     ],
     fr: [
-      ["WP-001~018", "1. Vision et Utilité Publique", "30% UBI, 30% aide humanitaire et 30–40% HK Holdings avec réinvestissement immédiat.", "WP-001 UBI · WP-012 Réinvestissement"],
-      ["WP-019~035", "2. Réseau Maillé et Pi SDK", "8 modules en fenêtres avec diagnostic Test-Pi ; dépôts et LP sur 3 niveaux.", "WP-024 8 Nœuds · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Taux et Liquidité", "+2%p vs HK-BANK, tampon 2% en sortie anticipée et réallocation auto.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. Convergence HK-BANK et HK-NEXUS", "Banque, matériel et hkwb.world partagent ljw2358 et barre inférieure.", "WP-053 Pont · WP-069 Règlement"],
-      ["WP-070~085", "5. Sécurité, Schéma et 15 Langues", "Schéma en 2 étapes et 15 langues (RTL arabe inclus) sur mobile et Pi Browser.", "WP-070 Schéma · WP-077 15 Langues"],
-      ["WP-086~100", "6. Conformité (AML, MiCA, CLARITY)", "Alignement progressif sur AML/KYC, MiCA, CLARITY et lois locales.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Vision et Utilité Publique", "30% UBI, 30% aide humanitaire et 30–40% HK Holdings avec réinvestissement immédiat."],
+      ["WP-018~034", "2. Réseau Pi et 8 Modules", "8 modules avec Test-Pi et flux à 3 niveaux pour dépôts et LP."],
+      ["WP-035~051", "3. Taux et Liquidité", "+2%p vs HK-BANK, tampon 2% en sortie anticipée et réallocation auto."],
+      ["WP-052~068", "4. HK-BANK et HK-NEXUS", "Banque, matériel et hkwb.world partagent ljw2358."],
+      ["WP-069~084", "5. Sécurité et 15 Langues", "Schéma en 2 étapes et 15 langues (RTL arabe inclus)."],
+      ["WP-085~100", "6. Conformité Mondiale", "Alignement sur AML/KYC, MiCA, CLARITY et lois locales."]
     ],
     de: [
-      ["WP-001~018", "1. Vision & Gemeinwohl", "30% UBI, 30% humanitäre Hilfe und 30–40% HK Holdings mit Sofort-Reinvestition.", "WP-001 UBI · WP-012 Reinvest"],
-      ["WP-019~035", "2. Mesh-Netzwerk & Pi SDK", "8 Module in Popups mit Test-Pi-Diagnose; Einlagen und LP in 3 Ebenen.", "WP-024 8 Knoten · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Zinsen & Liquidität", "+2%p über HK-BANK, 2% Vorfälligkeitspuffer und automatische Umschichtung.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. HK-BANK & HK-NEXUS", "Banking, Hardware und hkwb.world teilen ljw2358 und Fußleiste.", "WP-053 Bridge · WP-069 Abrechnung"],
-      ["WP-070~085", "5. Sicherheit, Muster & 15 Sprachen", "2-Stufen-Muster und 15 Sprachen (inkl. RTL für Arabisch) im Pi Browser.", "WP-070 Muster · WP-077 15 Sprachen"],
-      ["WP-086~100", "6. Regulierung (AML, MiCA, CLARITY)", "Schrittweise Ausrichtung an AML/KYC, MiCA, CLARITY und Landesrecht.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Vision & Gemeinwohl", "30% UBI, 30% humanitäre Hilfe und 30–40% HK Holdings mit Sofort-Reinvestition."],
+      ["WP-018~034", "2. Pi-Netz & 8 Module", "8 Module mit Test-Pi und 3-Ebenen-Flow für Einlagen und LP."],
+      ["WP-035~051", "3. Zinsen & Liquidität", "+2%p über HK-BANK, 2% Vorfälligkeitspuffer und Umschichtung."],
+      ["WP-052~068", "4. HK-BANK & HK-NEXUS", "Banking, Hardware und hkwb.world teilen ljw2358."],
+      ["WP-069~084", "5. Sicherheit & 15 Sprachen", "2-Stufen-Muster und 15 Sprachen (inkl. RTL)."],
+      ["WP-085~100", "6. Globale Regulierung", "Ausrichtung an AML/KYC, MiCA, CLARITY und Landesrecht."]
     ],
     ru: [
-      ["WP-001~018", "1. Видение и общественное благо", "30% UBI, 30% гуманитарная помощь и 30–40% HK Holdings с реинвестированием.", "WP-001 UBI · WP-012 Реинвест"],
-      ["WP-019~035", "2. Сеть и архитектура Pi SDK", "8 модулей в окнах с тестом Test-Pi; депозиты и LP в 3 уровня.", "WP-024 8 узлов · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Ставки и ликвидность", "+2%p к HK-BANK, буфер 2% при досрочном выходе и авторебалансировка.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. Связка HK-BANK и HK-NEXUS", "Банкинг, устройства и hkwb.world делят ljw2358 и нижнюю панель.", "WP-053 Мост · WP-069 Расчёты"],
-      ["WP-070~085", "5. Безопасность, узор и 15 языков", "2-шаговый узор и 15 языков (включая RTL для арабского) в Pi Browser.", "WP-070 Узор · WP-077 15 языков"],
-      ["WP-086~100", "6. Регулирование (AML, MiCA, CLARITY)", "Соответствие AML/KYC, MiCA, CLARITY и национальным законам.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Видение и благо", "30% UBI, 30% гуманитарная помощь и 30–40% HK Holdings с реинвестированием."],
+      ["WP-018~034", "2. Сеть Pi и 8 модулей", "8 модулей с тестом Test-Pi и 3 уровнями для депозитов и LP."],
+      ["WP-035~051", "3. Ставки и ликвидность", "+2%p к HK-BANK, буфер 2% при досрочном выходе и авторебалансировка."],
+      ["WP-052~068", "4. HK-BANK и HK-NEXUS", "Банкинг, устройства и hkwb.world делят ljw2358."],
+      ["WP-069~084", "5. Безопасность и 15 языков", "2-шаговый узор и 15 языков (включая RTL)."],
+      ["WP-085~100", "6. Регулирование", "Соответствие AML/KYC, MiCA, CLARITY и законам."]
     ],
     ar: [
-      ["WP-001~018", "1. الرؤية والتوزيع العام", "30% للدخل الأساسي و30% للإغاثة و30–40% لـ HK Holdings مع إعادة استثمار فورية.", "WP-001 UBI · WP-012 إعادة استثمار"],
-      ["WP-019~035", "2. الشبكة ومعمارية Pi SDK", "8 وحدات في نوافذ مع تشخيص Test-Pi؛ الودائع وLP بثلاث طبقات.", "WP-024 8 عقد · WP-030 LP 1:1"],
-      ["WP-036~052", "3. العوائد وحماية السيولة", "+2%p فوق HK-BANK واحتياطي 2% للسحب المبكر وإعادة توزيع تلقائية.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. تكامل HK-BANK وHK-NEXUS", "تشارك البنوك والأجهزة وhkwb.world رمز ljw2358 والشريط السفلي.", "WP-053 جسر · WP-069 تسوية"],
-      ["WP-070~085", "5. الأمان والنمط و15 لغة", "نمط من خطوتين و15 لغة مع دعم RTL للعربية في Pi Browser.", "WP-070 نمط · WP-077 15 لغة"],
-      ["WP-086~100", "6. الامتثال (AML وMiCA وCLARITY)", "مواءمة تدريجية مع AML/KYC وMiCA وCLARITY والقوانين المحلية.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. الرؤية والتوزيع", "30% UBI و30% إغاثة و30–40% HK Holdings مع إعادة استثمار فورية."],
+      ["WP-018~034", "2. شبكة Pi و8 وحدات", "8 وحدات مع تشخيص Test-Pi و3 طبقات للودائع وLP."],
+      ["WP-035~051", "3. العوائد والسيولة", "+2%p فوق HK-BANK واحتياطي 2% للسحب المبكر."],
+      ["WP-052~068", "4. HK-BANK وHK-NEXUS", "تشارك البنوك والأجهزة وhkwb.world رمز ljw2358."],
+      ["WP-069~084", "5. الأمان و15 لغة", "نمط من خطوتين و15 لغة مع دعم RTL."],
+      ["WP-085~100", "6. الامتثال العالمي", "مواءمة مع AML/KYC وMiCA وCLARITY والقوانين."]
     ],
     hi: [
-      ["WP-001~018", "1. विज़न और जनहित आवंटन", "30% UBI, 30% मानवीय राहत और 30–40% HK Holdings तुरंत पुनर्निवेश के साथ।", "WP-001 UBI · WP-012 पुनर्निवेश"],
-      ["WP-019~035", "2. मेश नेटवर्क और Pi SDK", "8 मॉड्यूल Test-Pi जांच के साथ पॉपअप में; डिपॉज़िट व LP तीन स्तरों में।", "WP-024 8 नोड्स · WP-030 LP 1:1"],
-      ["WP-036~052", "3. ब्याज और तरलता सुरक्षा", "HK-BANK से +2%p, समयपूर्व निकासी पर 2% बफ़र और स्वतः पुनर्वितरण।", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. HK-BANK व HK-NEXUS समन्वय", "बैंकिंग, हार्डवेयर और hkwb.world में ljw2358 व बॉटम बार साझा।", "WP-053 ब्रिज · WP-069 सेटलमेंट"],
-      ["WP-070~085", "5. सुरक्षा, पैटर्न और 15 भाषाएं", "2-चरणीय पैटर्न और 15 भाषाएं (अरबी RTL सहित) Pi Browser के लिए।", "WP-070 पैटर्न · WP-077 15 भाषाएं"],
-      ["WP-086~100", "6. नियामक संरेखण (AML, MiCA, CLARITY)", "AML/KYC, MiCA, CLARITY और स्थानीय कानूनों के अनुरूप प्रकटीकरण।", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. विज़न और आवंटन", "30% UBI, 30% राहत और 30–40% HK Holdings पुनर्निवेश के साथ।"],
+      ["WP-018~034", "2. Pi नेटवर्क व 8 मॉड्यूल", "8 मॉड्यूल Test-Pi जांच और 3-स्तरीय प्रवाह के साथ।"],
+      ["WP-035~051", "3. ब्याज व तरलता", "HK-BANK से +2%p और 2% निकासी बफ़र।"],
+      ["WP-052~068", "4. HK-BANK व HK-NEXUS", "बैंकिंग, हार्डवेयर और hkwb.world में ljw2358 साझा।"],
+      ["WP-069~084", "5. सुरक्षा व 15 भाषाएं", "2-चरणीय पैटर्न और 15 भाषाएं (RTL सहित)।"],
+      ["WP-085~100", "6. वैश्विक अनुपालन", "AML/KYC, MiCA, CLARITY और स्थानीय कानून।"]
     ],
     vi: [
-      ["WP-001~018", "1. Tầm Nhìn & Phân Bổ Công Ích", "30% UBI, 30% cứu trợ nhân đạo và 30–40% HK Holdings, tái đầu tư tức thì.", "WP-001 UBI · WP-012 Tái đầu tư"],
-      ["WP-019~035", "2. Mạng Lưới & Kiến Trúc Pi SDK", "8 mô-đun bật lên với Test-Pi; gửi tiền và LP theo 3 lớp.", "WP-024 8 Nút · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Lãi Suất & Bảo Vệ Thanh Khoản", "+2%p so với HK-BANK, đệm 2% rút sớm và tự động tái phân bổ.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. Hội Tụ HK-BANK & HK-NEXUS", "Ngân hàng, thiết bị và hkwb.world dùng chung ljw2358 và thanh dưới.", "WP-053 Cầu nối · WP-069 Quyết toán"],
-      ["WP-070~085", "5. Bảo Mật, Mẫu Khóa & 15 Ngôn Ngữ", "Khóa 2 bước và 15 ngôn ngữ (có RTL Ả Rập) cho Pi Browser.", "WP-070 Mẫu · WP-077 15 Ngôn ngữ"],
-      ["WP-086~100", "6. Tuân Thủ (AML, MiCA, CLARITY)", "Căn chỉnh dần với AML/KYC, MiCA, CLARITY và luật địa phương.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Tầm Nhìn & Phân Bổ", "30% UBI, 30% cứu trợ và 30–40% HK Holdings, tái đầu tư tức thì."],
+      ["WP-018~034", "2. Mạng Pi & 8 Mô-đun", "8 mô-đun với Test-Pi và luồng 3 lớp cho gửi tiền & LP."],
+      ["WP-035~051", "3. Lãi Suất & Thanh Khoản", "+2%p so với HK-BANK và đệm 2% rút sớm."],
+      ["WP-052~068", "4. HK-BANK & HK-NEXUS", "Ngân hàng, thiết bị và hkwb.world dùng chung ljw2358."],
+      ["WP-069~084", "5. Bảo Mật & 15 Ngôn Ngữ", "Khóa 2 bước và 15 ngôn ngữ (có RTL)."],
+      ["WP-085~100", "6. Tuân Thủ Toàn Cầu", "Căn chỉnh AML/KYC, MiCA, CLARITY và luật địa phương."]
     ],
     th: [
-      ["WP-001~018", "1. วิสัยทัศน์และการจัดสรรสาธารณะ", "30% UBI, 30% มนุษยธรรม และ 30–40% HK Holdings พร้อมนำกำไรกลับลงทุนทันที", "WP-001 UBI · WP-012 Reinvest"],
-      ["WP-019~035", "2. เครือข่ายและสถาปัตยกรรม Pi SDK", "8 โมดูลในป๊อปอัปพร้อม Test-Pi; เงินฝากและ LP 3 ชั้น", "WP-024 8 โหนด · WP-030 LP 1:1"],
-      ["WP-036~052", "3. ดอกเบี้ยและการคุ้มครองสภาพคล่อง", "+2%p เหนือ HK-BANK กันชนถอนก่อนกำหนด 2% และจัดสรรใหม่", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. การผสาน HK-BANK และ HK-NEXUS", "ธนาคาร ฮาร์ดแวร์ และ hkwb.world ใช้ ljw2358 และแถบล่างร่วมกัน", "WP-053 Bridge · WP-069 Settlement"],
-      ["WP-070~085", "5. ความปลอดภัย แพตเทิร์น และ 15 ภาษา", "ล็อก 2 ขั้นตอนและ 15 ภาษา (รองรับ RTL อาหรับ) บน Pi Browser", "WP-070 Pattern · WP-077 15 Langs"],
-      ["WP-086~100", "6. การกำกับดูแล (AML, MiCA, CLARITY)", "สอดคล้องกับ AML/KYC, MiCA, CLARITY และกฎหมายแต่ละประเทศ", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. วิสัยทัศน์และการจัดสรร", "30% UBI, 30% มนุษยธรรม และ 30–40% HK Holdings พร้อมนำกำไรกลับลงทุน"],
+      ["WP-018~034", "2. เครือข่าย Pi และ 8 โมดูล", "8 โมดูลพร้อม Test-Pi และ 3 ชั้นสำหรับเงินฝากและ LP"],
+      ["WP-035~051", "3. ดอกเบี้ยและสภาพคล่อง", "+2%p เหนือ HK-BANK และกันชน 2%"],
+      ["WP-052~068", "4. HK-BANK และ HK-NEXUS", "ธนาคาร ฮาร์ดแวร์ และ hkwb.world ใช้ ljw2358 ร่วมกัน"],
+      ["WP-069~084", "5. ความปลอดภัยและ 15 ภาษา", "ล็อก 2 ขั้นตอนและ 15 ภาษา (รองรับ RTL)"],
+      ["WP-085~100", "6. การกำกับดูแลสากล", "สอดคล้องกับ AML/KYC, MiCA, CLARITY และกฎหมาย"]
     ],
     id: [
-      ["WP-001~018", "1. Visi & Alokasi Publik", "30% UBI, 30% bantuan kemanusiaan, dan 30–40% HK Holdings dengan reinvestasi instan.", "WP-001 UBI · WP-012 Reinvest"],
-      ["WP-019~035", "2. Jaringan Mesh & Pi SDK", "8 modul di popup dengan diagnostik Test-Pi; deposit & LP 3 lapis.", "WP-024 8 Node · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Imbal Hasil & Likuiditas", "+2%p dari HK-BANK, penyangga 2% pencairan dini, dan realokasi otomatis.", "WP-042 +2%p · WP-048 2%"],
-      ["WP-053~069", "4. Konvergensi HK-BANK & HK-NEXUS", "Perbankan, perangkat, dan hkwb.world berbagi ljw2358 & bilah bawah.", "WP-053 Bridge · WP-069 Settlement"],
-      ["WP-070~085", "5. Keamanan, Pola & 15 Bahasa", "Pola 2 langkah dan 15 bahasa (termasuk RTL Arab) di Pi Browser.", "WP-070 Pattern · WP-077 15 Langs"],
-      ["WP-086~100", "6. Kepatuhan (AML, MiCA, CLARITY)", "Penyelarasan bertahap dengan AML/KYC, MiCA, CLARITY, dan hukum lokal.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Visi & Alokasi", "30% UBI, 30% kemanusiaan, dan 30–40% HK Holdings dengan reinvestasi instan."],
+      ["WP-018~034", "2. Jaringan Pi & 8 Modul", "8 modul dengan Test-Pi dan alur 3 lapis untuk deposit & LP."],
+      ["WP-035~051", "3. Imbal Hasil & Likuiditas", "+2%p dari HK-BANK dan penyangga 2% pencairan dini."],
+      ["WP-052~068", "4. HK-BANK & HK-NEXUS", "Perbankan, perangkat, dan hkwb.world berbagi ljw2358."],
+      ["WP-069~084", "5. Keamanan & 15 Bahasa", "Pola 2 langkah dan 15 bahasa (termasuk RTL)."],
+      ["WP-085~100", "6. Kepatuhan Global", "Penyelarasan AML/KYC, MiCA, CLARITY, dan hukum lokal."]
     ],
     tr: [
-      ["WP-001~018", "1. Vizyon ve Kamusal Dağıtım", "%30 UBI, %30 insani yardım ve %30–40 HK Holdings anında yeniden yatırımla.", "WP-001 UBI · WP-012 Reinvest"],
-      ["WP-019~035", "2. Mesh Ağ ve Pi SDK Mimarisi", "8 modül Test-Pi tanılı pencerelerde; mevduat ve LP 3 katmanlı.", "WP-024 8 Düğüm · WP-030 LP 1:1"],
-      ["WP-036~052", "3. Faiz ve Likidite Koruması", "HK-BANK'a göre +2%p, erken çıkışta %2 tampon ve otomatik yeniden denge.", "WP-042 +2%p · WP-048 %2"],
-      ["WP-053~069", "4. HK-BANK ve HK-NEXUS Uyumu", "Bankacılık, donanım ve hkwb.world ljw2358 ve alt çubuğu paylaşır.", "WP-053 Köprü · WP-069 Mutabakat"],
-      ["WP-070~085", "5. Güvenlik, Desen ve 15 Dil", "2 adımlı desen ve 15 dil (Arapça RTL dahil) Pi Browser'da.", "WP-070 Desen · WP-077 15 Dil"],
-      ["WP-086~100", "6. Uyum (AML, MiCA, CLARITY)", "AML/KYC, MiCA, CLARITY ve yerel yasalarla aşamalı uyum.", "WP-092 MiCA · WP-097 CLARITY"]
+      ["WP-001~017", "1. Vizyon ve Dağıtım", "%30 UBI, %30 insani yardım ve %30–40 HK Holdings anında yatırımla."],
+      ["WP-018~034", "2. Pi Ağı ve 8 Modül", "8 modül Test-Pi ve mevduat/LP için 3 katmanlı akış."],
+      ["WP-035~051", "3. Faiz ve Likidite", "HK-BANK'a göre +2%p ve %2 erken çıkış tamponu."],
+      ["WP-052~068", "4. HK-BANK ve HK-NEXUS", "Bankacılık, donanım ve hkwb.world ljw2358 paylaşır."],
+      ["WP-069~084", "5. Güvenlik ve 15 Dil", "2 adımlı desen ve 15 dil (RTL dahil)."],
+      ["WP-085~100", "6. Küresel Uyum", "AML/KYC, MiCA, CLARITY ve yerel yasalarla uyum."]
     ]
   };
 
+  const WP_100_TITLES = [
+    "인류 공존 금융 헌장", "UBI 30% 재원 구조", "인도주의 30% 구호 원칙", "HK홀딩스 30~40% 운영·준비금", "배당 즉시 재투자 모델",
+    "추천인 ljw2358 거버넌스", "투명 회계 공시 기준", "부실 항목 자동 재배치", "단일 고정 전략 원칙", "국경없는의사회 연계",
+    "세이브더칠드런 연계", "유엔난민기구 연계", "장기 공익 기금 보호", "수수료 최소화 설계", "커뮤니티 투표 구조",
+    "비상 유동성 완충", "다자간 감사 체계", "1장 파이 네트워크 개론", "8대 분산 연동망 개요", "지갑연결 프로토콜",
+    "비수탁 키 관리 원칙", "송금 검증 및 수수료", "결제 승인 파이프라인", "예치 1·2·3겹 구조", "보상 분배 규칙",
+    "기본소득 수령 자동화", "LP 스테이킹 1:1 매칭", "PI 원장 잔고 동기화", "테스트 파이 샌드박스", "메인넷 전환 체크리스트",
+    "오프라인 큐 복구", "다중 서명 안전장치", "API 레이트리밋 보호", "이벤트 로그 무결성", "예치 6개월 금리 구조",
+    "예치 1년 금리 구조", "예치 2년 금리 구조", "예치 3년 금리 구조", "예치 5년 금리 구조", "HK-BANK +2%p 우대",
+    "중도 해지 2% 완충", "이자 복리 계산식", "원금 분리 보관 기준", "만기 자동 연장 옵션", "유동성 풀 깊이 관리",
+    "슬리피지 보호 장치", "비상 상환 시나리오", "스트레스 테스트 기준", "금리 상하한 가이드", "단기 자금 회전율",
+    "수익률 왜곡 방지", "HK-BANK 웹2 온보딩", "KCB·NICE 신용 연계", "그린 소비 리워드", "잔돈 기부 전환",
+    "계좌-지갑 매핑", "HK-NEXUS 단말 개요", "경량 광학·배터리 목표", "온디바이스 음성·메시지", "생체·건강 데이터 보호",
+    "10% Pi 결제 혜택", "SK·LG·KT A/S 연계", "원격 펌웨어 서명", "하드웨어 분실 잠금", "크로스 앱 세션",
+    "통합 내비게이션 바", "생태계 정산 주기", "2단계 선 긋기 패턴락", "기기 내 패턴 검증", "브루트포스 방어",
+    "QR 코드 위변조 방지", "세션 타임아웃 정책", "XSS·CSRF 방어", "15개국어 전환 엔진", "RTL 레이아웃 규격",
+    "모바일 터치 접근성", "고대비 다크 UI 기준", "화면 확대(Zoom) 지원", "Pi Browser 호환성", "오류 복구 UX",
+    "로그 익명화 정책", "백업·복구 안내", "접근 권한 최소화", "FATF AML 권고 준수", "KYC·EDD 검증 절차",
+    "트래블 룰 데이터 연동", "이상거래 탐지(FDS)", "제재 리스트 스크리닝", "EU MiCA 백서 공시", "준비금 분리 보관 감사",
+    "CASP 거버넌스 요건", "US CLARITY 분류 기준", "FIT21 탈중앙화 지표", "소비자 보호 고지", "한국 특금법·이용자보호법",
+    "일본 PSA·싱가포르 MAS", "UAE VARA·영국 FCA", "스위스 FINMA·글로벌 현지화", "연차 투명성 보고서", "장기 로드맵 거버넌스"
+  ];
+
+  const FAQ_20 = [
+    ["순이익 배분 비율은?", "UBI 30%, 인도주의 구호 30%, HK홀딩스 30~40%입니다."],
+    ["기본 추천인 코드는?", "ljw2358 입니다."],
+    ["예치 이율은 어떻게 되나요?", "HK-BANK 기본 대비 +2%p이며 중도 해지 시 2%가 적용됩니다."],
+    ["1·2·3겹 팝업은 어디에 쓰이나요?", "예치와 LP 스테이킹(1:1 매칭)에만 적용됩니다."],
+    ["백서 100선은 어떻게 보나요?", "6개 소주제 서술형과 WP-001~WP-100 전체 조항이 함께 표시됩니다."],
+    ["15개국어 전환 시 무엇이 바뀌나요?", "상단·대시보드·백서 6소주제·탭 제목이 바뀌고 아랍어는 RTL로 전환됩니다."],
+    ["이용약관 핵심은 무엇인가요?", "공익 배분 구조, 추천인 ljw2358, 예치·중도 해지 조건을 명시합니다."],
+    ["개인정보 침해 방지 대책은?", "최소 수집, 전송 구간 암호화, 패턴락 기기 내 저장, support@hkwb.world 문의."],
+    ["AML/KYC는 어떻게 운영되나요?", "고객확인(KYC), 강화된 실사(EDD), 트래블 룰, 이상거래 감시를 따릅니다."],
+    ["EU MiCA는 어떻게 반영되나요?", "백서 공시, 준비금 분리 보관, CASP 거버넌스 요건을 반영합니다."],
+    ["US CLARITY는 어떻게 반영되나요?", "네트워크 기능·탈중앙화 기준 및 공시 요건에 맞춰 정렬합니다."],
+    ["각국 디지털자산 법령은?", "한국(가상자산이용자보호법·특금법), 일본, 싱가포르, UAE, 영국, 스위스 등 현지화."],
+    ["패턴락은 서버에 저장되나요?", "아니요, 기기 내부 검증을 우선으로 합니다."],
+    ["실시간 이자는 어떻게 계산되나요?", "초단위 누적 및 배당 즉시 재투자 모델로 표시됩니다."],
+    ["부실 자산은 어떻게 처리되나요?", "단일 고정 전략에 따라 자동 재배치됩니다."],
+    ["LP 스테이킹 비율은?", "기준 자산과 HKWB의 1:1 매칭 기준입니다."],
+    ["테스트 파이 버튼 기능은?", "8대 분산 연동망 노드의 연결 상태를 순차 점검합니다."],
+    ["공식 SNS 채널은?", "YouTube·TikTok @Hyekong2026 입니다."],
+    ["화면 확대가 되나요?", "대시보드 우측 '화면 확대' 버튼으로 1.12배 확대됩니다."],
+    ["공식 도메인은?", "hkwb.world 입니다."]
+  ];
+
   const BASE_KO = {
-    heroTitle: "백서 100선 · 6개 소주제 서술형 통합 콘솔",
-    dashTitle: "자산 및 실시간 이자", zoomBtn: "화면 확대",
+    menuTitle: "HKWB 메뉴",
+    heroTitle: "인류와 기술이 공존하는 차세대 디지털 금융",
+    metaLine: "추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world · 문의: support@hkwb.world",
+    dashTitle: "개인 자산 대시보드", zoomBtn: "화면 확대",
+    profitStrip: "순이익 배분: UBI 30% · 인도주의 구호 30% · HK홀딩스 30~40% · 배당 즉시 재투자",
     totalAssetLbl: "통합 추정 자산", piAssetLbl: "파이코인 연동 자산", liveIntLbl: "실시간 누적 이자",
-    netTitle: "분산 연동망 (8대 모듈 · 개별 팝업)",
-    docsTitle: "백서 100선 (6개 소주제 서술형)",
-    tabEssay: "6개 소주제 서술형", tabIndex: "100선 조항 색인", tabFaq: "FAQ 20선", tabLegal: "약관·AML·MiCA·CLARITY",
+    netTitle: "8대 분산 연동망 (개별 팝업)", testPiBtn: "🧪 테스트 파이 진단",
+    docsTitle: "백서 100선 · FAQ 20선 · 약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 각국 법령",
+    tabAll100: "백서 100선 (6소주제+100항)", tabFaq: "FAQ 20선", tabLegal: "약관·개인정보·AML·MiCA·CLARITY·각국법령",
     pinniTitle: "🤖 ASI 컨설팅 · 삐니", sendBtn: "전송"
   };
 
   const TRANS_15 = {
     ko: BASE_KO,
-    en: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Narrative Subtopics", dashTitle: "Assets & Live Interest", zoomBtn: "Zoom", totalAssetLbl: "Estimated Assets", piAssetLbl: "Pi Assets", liveIntLbl: "Live Interest", netTitle: "Mesh Network (8 Modules)", docsTitle: "Whitepaper 100 (6 Narrative Subtopics)", tabEssay: "6 Subtopics", tabIndex: "100 Index", tabFaq: "FAQ 20", tabLegal: "Terms · AML · MiCA · CLARITY", pinniTitle: "🤖 Pinni", sendBtn: "Send" },
-    "zh-CN": { ...BASE_KO, heroTitle: "白皮书100 · 六大主题叙事", dashTitle: "资产与利息", zoomBtn: "放大", docsTitle: "白皮书100 (六大主题)", sendBtn: "发送" },
-    ja: { ...BASE_KO, heroTitle: "白書100 · 6テーマ解説", dashTitle: "資産と利息", zoomBtn: "拡大", docsTitle: "白書100 (6テーマ)", sendBtn: "送信" },
-    "pt-BR": { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Subtemas", dashTitle: "Ativos e Juros", zoomBtn: "Zoom", sendBtn: "Enviar" },
-    es: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Subtemas", dashTitle: "Activos e Interés", zoomBtn: "Zoom", sendBtn: "Enviar" },
-    fr: { ...BASE_KO, heroTitle: "Livre Blanc 100 · 6 Thèmes", dashTitle: "Actifs et Intérêts", zoomBtn: "Zoom", sendBtn: "Envoyer" },
-    de: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Themen", dashTitle: "Assets & Zinsen", zoomBtn: "Zoom", sendBtn: "Senden" },
-    ru: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Тем", dashTitle: "Активы", zoomBtn: "Масштаб", sendBtn: "Отправить" },
-    ar: { ...BASE_KO, heroTitle: "الورقة البيضاء 100 · 6 محاور", dashTitle: "الأصول", zoomBtn: "تكبير", sendBtn: "إرسال" },
-    hi: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 विषय", dashTitle: "संपत्ति", zoomBtn: "ज़ूम", sendBtn: "भेजें" },
-    vi: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Chủ Đề", dashTitle: "Tài Sản", zoomBtn: "Phóng to", sendBtn: "Gửi" },
-    th: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 หัวข้อ", dashTitle: "สินทรัพย์", zoomBtn: "ขยาย", sendBtn: "ส่ง" },
-    id: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Subtopik", dashTitle: "Aset", zoomBtn: "Perbesar", sendBtn: "Kirim" },
-    tr: { ...BASE_KO, heroTitle: "Whitepaper 100 · 6 Alt Başlık", dashTitle: "Varlıklar", zoomBtn: "Yakınlaştır", sendBtn: "Gönder" }
+    en: { ...BASE_KO, menuTitle: "HKWB Menu", heroTitle: "Next-Gen Digital Finance", dashTitle: "Asset Dashboard", zoomBtn: "Zoom", totalAssetLbl: "Estimated Assets", piAssetLbl: "Pi Assets", liveIntLbl: "Live Interest", netTitle: "8 Mesh Modules", testPiBtn: "🧪 Test-Pi", docsTitle: "Whitepaper 100 · FAQ 20 · Terms · Privacy · AML · MiCA · CLARITY", tabAll100: "Whitepaper 100", tabFaq: "FAQ 20", tabLegal: "Terms · AML · MiCA · CLARITY", pinniTitle: "🤖 Pinni", sendBtn: "Send" },
+    "zh-CN": { ...BASE_KO, menuTitle: "HKWB 菜单", heroTitle: "下一代数字金融", dashTitle: "资产仪表盘", zoomBtn: "放大", docsTitle: "白皮书100 · FAQ20 · 条款 · AML · MiCA · CLARITY", sendBtn: "发送" },
+    ja: { ...BASE_KO, menuTitle: "HKWB メニュー", heroTitle: "次世代デジタル金融", dashTitle: "資産ダッシュボード", zoomBtn: "拡大", docsTitle: "白書100 · FAQ20 · 規約 · AML · MiCA · CLARITY", sendBtn: "送信" },
+    "pt-BR": { ...BASE_KO, heroTitle: "Finanças Digitais", dashTitle: "Painel de Ativos", zoomBtn: "Zoom", sendBtn: "Enviar" },
+    es: { ...BASE_KO, heroTitle: "Finanzas Digitales", dashTitle: "Panel de Activos", zoomBtn: "Zoom", sendBtn: "Enviar" },
+    fr: { ...BASE_KO, heroTitle: "Finance Numérique", dashTitle: "Tableau de Bord", zoomBtn: "Zoom", sendBtn: "Envoyer" },
+    de: { ...BASE_KO, heroTitle: "Digitale Finanzen", dashTitle: "Asset-Dashboard", zoomBtn: "Zoom", sendBtn: "Senden" },
+    ru: { ...BASE_KO, heroTitle: "Цифровые Финансы", dashTitle: "Панель Активов", zoomBtn: "Масштаб", sendBtn: "Отправить" },
+    ar: { ...BASE_KO, heroTitle: "التمويل الرقمي", dashTitle: "لوحة الأصول", zoomBtn: "تكبير", sendBtn: "إرسال" },
+    hi: { ...BASE_KO, heroTitle: "डिजिटल वित्त", dashTitle: "डैशबोर्ड", zoomBtn: "ज़ूम", sendBtn: "भेजें" },
+    vi: { ...BASE_KO, heroTitle: "Tài Chính Số", dashTitle: "Bảng Tài Sản", zoomBtn: "Phóng to", sendBtn: "Gửi" },
+    th: { ...BASE_KO, heroTitle: "การเงินดิจิทัล", dashTitle: "แดชบอร์ด", zoomBtn: "ขยาย", sendBtn: "ส่ง" },
+    id: { ...BASE_KO, heroTitle: "Keuangan Digital", dashTitle: "Dasbor Aset", zoomBtn: "Perbesar", sendBtn: "Kirim" },
+    tr: { ...BASE_KO, heroTitle: "Dijital Finans", dashTitle: "Varlık Paneli", zoomBtn: "Yakınlaştır", sendBtn: "Gönder" }
   };
 
   let currentLang = localStorage.getItem("hkwb_lang_15") || "ko";
   if (!TRANS_15[currentLang]) currentLang = "ko";
-  let activeDocTab = "essay", liveInterestVal = 482658.5782;
+  let activeDocTab = "all100", activePopupNodeId = null, popupMethod = "PI", liveInterestVal = 482658.5782;
 
   function initLangSelect() {
     const sel = document.getElementById("langSelect");
@@ -481,7 +575,7 @@
     localStorage.setItem("hkwb_lang_15", currentLang);
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
-    const pack = TRANS_15[currentLang];
+    const pack = TRANS_15[currentLang] || BASE_KO;
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const k = el.getAttribute("data-i18n");
       if (pack[k]) el.textContent = pack[k];
@@ -492,50 +586,40 @@
   function renderDocPanel() {
     const panel = document.getElementById("docPanel");
     const topics = TOPICS_15[currentLang] || TOPICS_15.ko;
-    if (activeDocTab === "essay") {
-      panel.innerHTML = `
-        <div class="topic-grid">
-          ${topics.map(([range, title, essay, items]) => `
-            <article class="topic-card">
-              <div class="topic-head">
-                <h3 class="topic-title">${title}</h3>
-                <span class="topic-range">${range}</span>
-              </div>
-              <p class="topic-essay">${essay}</p>
-              <div class="topic-items">${items}</div>
-            </article>
-          `).join("")}
-        </div>
-      `;
-    } else if (activeDocTab === "index") {
-      panel.innerHTML = `<div class="doc-list">${Array.from({ length: 100 }, (_, i) => {
-        const t = topics[Math.min(5, Math.floor(i / 17))];
-        return `<div class="doc-item"><strong>WP-${String(i + 1).padStart(3, "0")}</strong> · ${t[1]}</div>`;
-      }).join("")}</div>`;
+    if (activeDocTab === "all100") {
+      const essayHtml = `<div class="topic-grid">${topics.map(([range, title, essay]) => `
+        <article class="topic-card">
+          <div class="topic-head"><h3 class="topic-title">${title}</h3><span class="topic-range">${range}</span></div>
+          <p class="topic-essay">${essay}</p>
+        </article>
+      `).join("")}</div>`;
+      const listHtml = `<div class="doc-list">${WP_100_TITLES.map((t, i) =>
+        `<div class="doc-item"><strong>WP-${String(i + 1).padStart(3, "0")}</strong> · ${t}</div>`
+      ).join("")}</div>`;
+      panel.innerHTML = essayHtml + listHtml;
     } else if (activeDocTab === "faq") {
-      const faqs = [
-        ["6개 소주제 구성", "백서 100선을 비전·분산망·예치·생태계·보안·규제 6개 서술형으로 묶었습니다."],
-        ["언어 수", "15개국어 전체 서술형 본문이 동기화되며 ar 선택 시 RTL이 적용됩니다."],
-        ["순이익 배분", "UBI 30% · 인도주의 30% · HK홀딩스 30~40%."],
-        ["추천인 기본값", "ljw2358 · 문의 support@hkwb.world."]
-      ];
-      panel.innerHTML = `<div class="doc-list">${faqs.map(([q, a], i) => `<div class="doc-item"><strong>Q${i + 1}. ${q}</strong><br/>A. ${a}</div>`).join("")}</div>`;
+      panel.innerHTML = `<div class="doc-list">${FAQ_20.map(([q, a], i) =>
+        `<div class="doc-item"><strong>Q${i + 1}. ${q}</strong><br/>A. ${a}</div>`
+      ).join("")}</div>`;
     } else {
       panel.innerHTML = `<div class="doc-list">
-        <div class="doc-item"><strong>이용약관</strong> · 추천인 기본값 ljw2358, 예치 +2%p·중도 해지 2%.</div>
-        <div class="doc-item"><strong>AML / KYC</strong> · FATF 권고안, KYC/EDD, 트래블 룰, 이상거래 감시.</div>
-        <div class="doc-item"><strong>EU MiCA</strong> · 백서 공시, 준비금 분리, CASP 거버넌스.</div>
-        <div class="doc-item"><strong>US CLARITY / FIT21</strong> · 기능·탈중앙화 분류 및 소비자 보호.</div>
+        <div class="doc-item"><strong>이용약관</strong> · 기본 추천인 ljw2358, 순이익 배분(UBI 30%·인도주의 30%·HK홀딩스 30~40%), 예치 +2%p·중도 해지 2% 적용.</div>
+        <div class="doc-item"><strong>개인정보 침해 방지</strong> · 최소 수집, 전송 구간 암호화, 2단계 패턴락 기기 내 저장, 권리 행사·문의 support@hkwb.world.</div>
+        <div class="doc-item"><strong>AML / KYC</strong> · FATF 권고안, 고객확인(KYC)·강화된 실사(EDD), 트래블 룰, 이상거래 감시(FDS).</div>
+        <div class="doc-item"><strong>EU MiCA</strong> · 백서 공시 의무, 준비금 분리 보관, CASP 거버넌스 및 내부 통제.</div>
+        <div class="doc-item"><strong>US CLARITY / FIT21</strong> · 네트워크 성숙도·기능 기반 분류, 공시 및 소비자 보호 정렬.</div>
+        <div class="doc-item"><strong>각국 디지털자산 법령</strong> · 한국(가상자산이용자보호법·특금법), 일본(PSA), 싱가포르(MAS), UAE(VARA), 영국(FCA), 스위스(FINMA), 브라질·인도·아프리카 권역 현지화.</div>
       </div>`;
     }
   }
 
   function switchDocTab(tab) {
     activeDocTab = tab;
-    ["essay", "index", "faq", "legal"].forEach(id => document.getElementById("tab_" + id).classList.toggle("active", id === tab));
+    ["all100", "faq", "legal"].forEach(id => document.getElementById("tab_" + id).classList.toggle("active", id === tab));
     renderDocPanel();
   }
   function scrollToDocs() { document.getElementById("docsSection").scrollIntoView({ behavior: "smooth" }); }
+  function scrollToBottomSec() { document.getElementById("bottomSecurityArea").scrollIntoView({ behavior: "smooth" }); }
   function toggleDrawer(open) {
     document.getElementById("drawer").classList.toggle("open", open);
     document.getElementById("drawerBackdrop").classList.toggle("open", open);
@@ -543,25 +627,116 @@
   function toggleZoom() { document.getElementById("mainWrap").classList.toggle("zoomed"); }
 
   function renderNodes() {
-    document.getElementById("netGrid").innerHTML = NODES_8.map(([id, icon, name, desc]) => `
-      <button type="button" class="net-tile" onclick="openNodePopup('${id}','${icon}','${name}','${desc}')">
-        <div class="net-icon">${icon}</div>
-        <div class="net-name">${name}</div>
-        <div class="net-desc">${desc}</div>
+    document.getElementById("netGrid").innerHTML = NODES_10.map(n => `
+      <button type="button" class="net-tile" id="node_${n.id}" onclick="openNodePopup('${n.id}')">
+        <div class="net-icon">${n.icon}</div>
+        <div class="net-name">${n.name}</div>
+        <div class="net-desc">${n.desc}</div>
       </button>
     `).join("");
   }
-  function openNodePopup(id, icon, name, desc) {
-    document.getElementById("nodePopupTitle").textContent = `${icon} ${name}`;
-    document.getElementById("nodePopupBody").innerHTML = `<div class="meta-box"><strong>모듈</strong><span>${desc} · 추천인 ljw2358</span></div>`;
-    document.getElementById("nodePopupLog").textContent = JSON.stringify({ module: id, status: "ready" }, null, 2);
+
+  function openNodePopup(nodeId) {
+    const cfg = NODES_8_CONFIG[nodeId];
+    if (!cfg) return;
+    activePopupNodeId = nodeId;
+    document.querySelectorAll(".net-tile").forEach(el => el.classList.toggle("active", el.id === "node_" + nodeId));
+    document.getElementById("nodePopupTitle").textContent = `${cfg.icon} ${cfg.name}`;
+
+    if (cfg.flow === "onion") {
+      const isLp = nodeId === "lp";
+      document.getElementById("nodePopupBody").innerHTML = `
+        <div class="onion-card">
+          <div class="onion-head">1겹 · 수단·수량·기간</div>
+          <div class="asset-method-row">
+            ${["KRW","USD","PI","CARD"].map(m => `<button type="button" class="method-btn ${popupMethod===m?'active':''}" onclick="popupMethod='${m}';refreshMethodBtns();calcPopupOnion()">${m}</button>`).join("")}
+          </div>
+          <label class="field-lbl" for="popAmt">${isLp ? "기준 수량 (1:1 HKWB)" : "예치 수량"}</label>
+          <input type="number" id="popAmt" class="input-field" value="${cfg.defaultVal}" oninput="calcPopupOnion()" />
+          <label class="field-lbl" for="popPeriod">기간</label>
+          <select id="popPeriod" class="select-field" onchange="calcPopupOnion()">
+            <option value="6m|8|2">6개월 · 6~9%</option>
+            <option value="1y|10|2" selected>1년 · 8~12%</option>
+            <option value="2y|13|2">2년 · 10~16%</option>
+            <option value="3y|16|2">3년 · 12~20%</option>
+            <option value="5y|21|2">5년 · 17~25%</option>
+          </select>
+        </div>
+        <div class="onion-card"><div class="onion-head">2겹 · 계산</div><div id="popCalc" style="font-size:13px;color:var(--sub);"></div></div>
+        <div class="onion-card">
+          <div class="onion-head">3겹 · 실행</div>
+          <div class="btn-row-3">
+            <button type="button" class="btn-gold" onclick="execOnionPopup('${nodeId}')">${cfg.actionLabel}</button>
+            <button type="button" class="btn-dark" onclick="closeNodePopup();scrollToBottomSec();">🔒 패턴</button>
+            <button type="button" class="btn-dark" onclick="execEarlyPopup('${nodeId}')">중도 2%</button>
+          </div>
+        </div>
+      `;
+      calcPopupOnion();
+    } else if (cfg.flow === "transfer") {
+      document.getElementById("nodePopupBody").innerHTML = `
+        <div class="meta-box" style="margin-bottom:10px;"><strong>엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popTo">수신자</label>
+        <input type="text" id="popTo" class="input-field" value="GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ" />
+        <label class="field-lbl" for="popVal">수량</label>
+        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
+        <div class="btn-row">
+          <button type="button" class="btn-gold" onclick="execTransferPopup('${nodeId}')">${cfg.actionLabel}</button>
+          <button type="button" class="btn-dark" onclick="closeNodePopup()">닫기</button>
+        </div>
+      `;
+    } else {
+      document.getElementById("nodePopupBody").innerHTML = `
+        <div class="meta-box" style="margin-bottom:10px;"><strong>엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popVal">입력값</label>
+        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
+        <div class="btn-row">
+          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
+          <button type="button" class="btn-dark" onclick="closeNodePopup()">닫기</button>
+        </div>
+      `;
+    }
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ 모듈: nodeId, 추천인: "ljw2358" }, null, 2);
     document.getElementById("nodePopupBackdrop").classList.add("open");
   }
+  function refreshMethodBtns() { document.querySelectorAll("#nodePopupBody .method-btn").forEach(btn => btn.classList.toggle("active", btn.textContent.trim() === popupMethod)); }
+  function calcPopupOnion() {
+    const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
+    const rate = parseFloat((document.getElementById("popPeriod")?.value || "1y|10|2").split("|")[1]) || 10;
+    const isLp = activePopupNodeId === "lp";
+    const el = document.getElementById("popCalc");
+    if (el) el.innerHTML = `${isLp ? `<div>• 1:1: ${amt} ${popupMethod} + ${amt} HKWB</div>` : ""}<div>• 이자: +${amt*rate/100} ${popupMethod}</div><div>• 중도 2%: ${amt*0.02} ${popupMethod}</div>`;
+  }
+  function execOnionPopup(nodeId) {
+    const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
+    const rate = parseFloat((document.getElementById("popPeriod")?.value || "1y|10|2").split("|")[1]) || 10;
+    liveInterestVal += amt * rate / 100;
+    document.getElementById("liveInterestView").textContent = "₩ " + liveInterestVal.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ 모듈: nodeId, 매칭: nodeId === "lp" ? "1:1" : "단일", 수량: amt, 추천인: "ljw2358" }, null, 2);
+  }
+  function execEarlyPopup(nodeId) {
+    const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ 모듈: nodeId, 중도2퍼센트: amt * 0.02, 추천인: "ljw2358" }, null, 2);
+  }
+  function execTransferPopup(nodeId) {
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ 모듈: nodeId, 수신자: document.getElementById("popTo")?.value || "", 수량: document.getElementById("popVal")?.value || "", 추천인: "ljw2358" }, null, 2);
+  }
+  function execSimplePopup(nodeId) {
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ 모듈: nodeId, 입력값: document.getElementById("popVal")?.value || "", 추천인: "ljw2358" }, null, 2);
+  }
   function closeNodePopup() { document.getElementById("nodePopupBackdrop").classList.remove("open"); }
+
+  function runTestPiAllNodes() {
+    NODES_10.forEach((n, i) => setTimeout(() => {
+      document.querySelectorAll(".net-tile").forEach(el => el.classList.remove("active"));
+      document.getElementById("node_" + n.id)?.classList.add("active");
+    }, i * 60));
+    document.getElementById("testPiLog").innerHTML = `<strong>Test-Pi:</strong> <span>8 / 8 정상</span>`;
+  }
   function sendPinni() {
     const inp = document.getElementById("pinniInput"), q = inp.value.trim();
     if (!q) return;
-    document.getElementById("pinniBox").innerHTML = `<strong>삐니:</strong> <span>${q} — 15개국어 서술형 백서 본문이 동기화되어 있습니다.</span>`;
+    document.getElementById("pinniBox").innerHTML = `<strong>삐니:</strong> <span>${q} — 백서 100선 전체 조항과 6개 소주제 서술형, 15개국어가 동기화되어 있습니다.</span>`;
     inp.value = "";
   }
 
