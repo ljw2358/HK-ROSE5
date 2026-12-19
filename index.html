@@ -157,7 +157,6 @@
     </div>
   </header>
 
-  <!-- 삼선(≡) 햄버거 메뉴 서랍: 내용물 완비 -->
   <aside class="drawer drawer-left" id="menuDrawer">
     <div class="drawer-head">
       <strong data-i18n="menu_title">HK Menu</strong>
@@ -186,7 +185,6 @@
     </div>
   </aside>
 
-  <!-- 오른쪽 서랍: 요약 + FAQ 20선 + 규제/약관 -->
   <aside class="drawer drawer-right" id="drawer">
     <div class="drawer-head">
       <strong data-i18n="drawer_title">Docs, FAQ 20 & Compliance</strong>
@@ -259,7 +257,6 @@
     </section>
   </main>
 
-  <!-- 공용 모달(8대 연동망 팝업 / 패턴 인증 게이트 / 약관·규제) -->
   <div class="modal-backdrop" id="modalBackdrop">
     <div class="modal-window" id="modalWindow">
       <div class="modal-header" id="modalHeader">
@@ -276,7 +273,7 @@
   <script src="https://sdk.minepi.com/pi-sdk.js" async></script>
   <script>
     (() => {
-      const STORAGE_KEY = "hkwb_console_full_v5";
+      const STORAGE_KEY = "hkwb_console_final_v6";
       const REF_CODE = "ljw2358";
       const RTL_LANGS = new Set(["ar", "he", "fa", "ur"]);
 
@@ -472,7 +469,6 @@
         document.getElementById("logBox").textContent = state.logs.map(translateText).join("\n") || dict().status_wait;
       }
 
-      // Backend API Hook
       async function apiPost(path, payload) {
         const url = `${state.apiBaseUrl.replace(/\/+$/, "")}${path}`;
         try {
@@ -483,7 +479,6 @@
         }
       }
 
-      // Pi SDK v2.0 Payment Callbacks + Server Approve/Complete
       const piCallbacks = {
         onReadyForServerApproval: async (paymentId) => {
           const r = await apiPost("/api/pi/payments/approve", { paymentId, network: state.network });
@@ -528,7 +523,6 @@
         log(`${memo}: ${formatPi(amountPi)} -> ${formatPi(finalPi)} (-10%), UBI +${formatPi(ubi)}`);
       }
 
-      // 3x3 Pattern Gate (송금·결제 실행 시 반드시 호출)
       function requirePatternGate(onVerified) {
         pendingAction = onVerified;
         const d = dict();
@@ -745,7 +739,6 @@
         input.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
       })();
 
-      // Draggable Modal
       (() => {
         const win = document.getElementById("modalWindow"), hdr = document.getElementById("modalHeader");
         let drag = false, sx = 0, sy = 0, ox = 0, oy = 0;
@@ -754,7 +747,6 @@
         window.addEventListener("pointerup", () => { drag = false; });
       })();
 
-      // Wiring
       document.getElementById("netSelect").value = state.network;
       document.getElementById("netSelect").addEventListener("change", e => { state.network = e.target.value; saveState(); runDiagnostics(); });
       document.getElementById("btnHamburger").addEventListener("click", () => document.getElementById("menuDrawer").classList.add("open"));
