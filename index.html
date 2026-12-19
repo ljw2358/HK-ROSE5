@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" dir="ltr">
+<html lang="ko">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
@@ -37,7 +37,6 @@
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .brand-hk { font-size: 18px; font-weight: 900; letter-spacing: 0.04em; color: var(--gold); white-space: nowrap; }
-  .lang-badge { font-size: 11px; color: var(--cyan); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 140px; }
   .lang-select {
     max-width: 245px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line-gold);
     background: #141b3d; color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
@@ -115,14 +114,11 @@
 
   .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 70; display: none; }
   .backdrop.open { display: block; }
-  .drawer { position: fixed; top: 0; left: -100%; width: min(480px, 94vw); height: 100vh; background: #0a1028; border-right: 1px solid var(--line-gold); z-index: 80; overflow-y: auto; padding: 16px; transition: left 0.22s ease; }
-  [dir="rtl"] .drawer { left: auto; right: -100%; border-right: none; border-left: 1px solid var(--line-gold); transition: right 0.22s ease; }
+  .drawer { position: fixed; top: 0; left: -100%; width: min(468px, 94vw); height: 100vh; background: #0a1028; border-right: 1px solid var(--line-gold); z-index: 80; overflow-y: auto; padding: 16px; transition: left 0.22s ease; }
   .drawer.open { left: 0; }
-  [dir="rtl"] .drawer.open { left: auto; right: 0; }
   .acc-layer-1 { border: 1px solid var(--line-gold); border-radius: var(--r-md); margin-bottom: 10px; background: rgba(18, 26, 58, 0.88); overflow: hidden; }
   .acc-btn-1 { width: 100%; padding: 12px 14px; background: rgba(34, 24, 72, 0.9); border: none; color: var(--gold); font-size: 13px; font-weight: 900; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-  [dir="rtl"] .acc-btn-1, [dir="rtl"] .acc-btn-2 { text-align: right; }
-  .acc-body-1 { display: none; padding: 10px 12px; font-size: 12px; color: var(--sub); max-height: 360px; overflow-y: auto; }
+  .acc-body-1 { display: none; padding: 10px 12px; font-size: 12px; color: var(--sub); }
   .acc-body-1.open { display: block; }
   .acc-layer-2 { border: 1px solid var(--line-soft); border-radius: var(--r-sm); margin-bottom: 8px; background: rgba(9, 14, 34, 0.88); }
   .acc-btn-2 { width: 100%; padding: 9px 11px; background: transparent; border: none; color: var(--cyan); font-size: 12px; font-weight: 800; text-align: left; cursor: pointer; display: flex; justify-content: space-between; }
@@ -223,15 +219,15 @@
     <div class="acc-body-1" id="accLegal">
       <div class="acc-layer-2">
         <button class="acc-btn-2" onclick="toggleAcc('legalTerms')"><span data-i18n="legalTermsBtn">이용약관</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalTerms"><p data-i18n="legalTermsBody1">추천인 기본값 ljw2358 기준 이용약관 · EU MiCA(2023/1114) 공시 준수.</p></div>
+        <div class="acc-body-2" id="legalTerms"><p data-i18n="legalTermsBody1">추천인 기본값 ljw2358 기준 이용약관.</p></div>
       </div>
       <div class="acc-layer-2">
         <button class="acc-btn-2" onclick="toggleAcc('legalPrivacy')"><span data-i18n="legalPrivacyBtn">개인정보 처리방침</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalPrivacy"><p data-i18n="legalPrivacyBody1">최소 정보 수집, 암호화 보관 및 GDPR·개인정보보호법 준수.</p></div>
+        <div class="acc-body-2" id="legalPrivacy"><p data-i18n="legalPrivacyBody1">최소 정보 수집 및 보호.</p></div>
       </div>
       <div class="acc-layer-2">
         <button class="acc-btn-2" onclick="toggleAcc('legalAml')"><span data-i18n="legalAmlBtn">AML / KYC · MiCA · CLARITY</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalAml"><p data-i18n="legalAmlBody1">특금법·가상자산이용자보호법·FATF 트래블 룰 및 각국 자산 보관 기준 적용.</p></div>
+        <div class="acc-body-2" id="legalAml"><p data-i18n="legalAmlBody1">글로벌 법령 준수.</p></div>
       </div>
     </div>
   </div>
@@ -242,7 +238,6 @@
     <div class="topbar-left">
       <button class="hamburger-btn" onclick="toggleDrawer(true)" aria-label="메뉴 열기">☰</button>
       <div class="brand-hk">HKWB</div>
-      <span class="lang-badge" id="langBadge">ko · 한국어</span>
     </div>
     <select class="lang-select" id="langSelect" aria-label="60개국어 선택" onchange="setLanguage(this.value)"></select>
   </header>
@@ -312,7 +307,7 @@
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; font-size:12px;">
       <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer" class="btn-chip">▶ YouTube @Hyekong2026</a>
-      <a href="https://www.tiktok.com/@hyekong2025" target="_blank" rel="noopener noreferrer" class="btn-chip">♪ TikTok @hyekong2025</a>
+      <a href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer" class="btn-chip">♪ TikTok @Hyekong2026</a>
       <span class="btn-chip">✉ support@hkwb.world</span>
     </div>
   </section>
@@ -389,8 +384,8 @@
     ["km", "53. ខ្មែរ"], ["lo", "54. ລາວ"], ["mn", "55. Монгол"], ["ka", "56. ქართული"],
     ["am", "57. አማርኛ"], ["ne", "58. नेपाली"], ["si", "59. සිංහල"], ["is", "60. Íslenska"]
   ];
-  const RTL_SET = new Set(["ar", "he", "fa", "ur"]);
 
+  // 예치(deposit)와 LP 스테이킹(lp)만 onion(1·2·3겹), 나머지 6개는 각자 전용 모드
   const NODES_8_CONFIG = {
     wallet: { icon: "🔗", name: "지갑연결", desc: "연동 · 상태", endpoint: "https://api.hkwb.world/api/pi/auth/verify", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "wallet", actionLabel: "지갑 연동" },
     transfer: { icon: "➤", name: "송금", desc: "수신자 · 전송", endpoint: "https://api.hkwb.world/api/pi/transfer", defaultVal: "100", flow: "transfer", actionLabel: "송금 실행" },
@@ -428,111 +423,17 @@
     thPeriod: "기간", thBank: "HK-BANK", thHkwb: "HKWB +2%", thEarly: "중도",
     p6m: "6개월", p1y: "1년", p2y: "2년", p3y: "3년", p5y: "5년",
     menuWpTitle: "2. 백서 100선", menuFaqTitle: "3. FAQ 20선", menuLegalTitle: "4. 약관 · 개인정보 · AML/KYC",
-    legalTermsBtn: "이용약관", legalTermsBody1: "추천인 기본값 ljw2358 기준 이용약관 · EU MiCA(2023/1114) 공시 준수.",
-    legalPrivacyBtn: "개인정보 처리방침", legalPrivacyBody1: "최소 정보 수집, 암호화 보관 및 GDPR·개인정보보호법 준수.",
-    legalAmlBtn: "AML / KYC · MiCA · CLARITY", legalAmlBody1: "특금법·가상자산이용자보호법·FATF 트래블 룰 및 각국 자산 보관 기준 적용.",
+    legalTermsBtn: "이용약관", legalTermsBody1: "추천인 기본값 ljw2358 기준 이용약관.",
+    legalPrivacyBtn: "개인정보 처리방침", legalPrivacyBody1: "최소 정보 수집 및 보호.",
+    legalAmlBtn: "AML / KYC · MiCA · CLARITY", legalAmlBody1: "글로벌 법령 준수.",
     layer1: "1겹 · 수단·수량·기간", layer2: "2겹 · 만기·1:1 매칭·중도(2%) 계산", layer3: "3겹 · 패턴 인증 실행",
     earlyBtn: "중도 해지 (2%)", patternBtn: "🔒 패턴 인증 이동", closeBtn: "닫기",
-    keyMod: "모듈", keyName: "항목", keyVal: "입력값", keyTo: "수신자", keyMemo: "메모", keyRef: "추천인", keyTime: "시각",
-    nodes: {
-      wallet: ["지갑연결", "연동 · 상태", "지갑 연동"],
-      transfer: ["송금", "수신자 · 전송", "송금 실행"],
-      pay: ["결제", "수단 · 승인", "결제 승인"],
-      deposit: ["예치", "1·2·3겹 이율", "예치 실행"],
-      reward: ["보상", "활동 · 수령", "보상 수령"],
-      ubi: ["기본소득", "UBI · 수령", "기본소득 수령"],
-      lp: ["LP 스테이킹", "1·2·3겹 1:1", "1:1 스테이킹 실행"],
-      pi: ["PI 수량", "원장 · 조회", "잔고 조회"]
-    }
-  };
-
-  const CORE_TRANS = {
-    en: {
-      heroTitle: "Next-Generation Digital Finance Where Humanity & Technology Coexist",
-      dashTitle: "Personal Asset Dashboard", zoomBtn: "Zoom",
-      profitStrip: "Net Profit: UBI 30% · HK Holdings 30% · Auto Reinvest · Risk Rebalance",
-      totalAssetLbl: "Estimated Total Assets", piAssetLbl: "Pi Network Linked Balance", liveIntLbl: "Live Accrued Interest",
-      netTitle: "Distributed Mesh (8 Modules · Popups)", testPiBtn: "🧪 Test Mesh with Test-Pi", goBottomSecBtn: "QR & Pattern",
-      pinniTitle: "🤖 ASI Consulting · Pinni", pinniPlaceholder: "Ask Pinni a question", sendBtn: "Send",
-      bottomSecTitle: "Security Area · QR Code & 2-Step Gesture Pattern Lock",
-      qrBoxTitle: "📱 HKWB QR Code", patBoxTitle: "🔒 Pattern Lock (2-Step Draw)",
-      resetLineBtn: "Clear Line", resetAllBtn: "Reset All", newWinBtn: "↗ Pop Out", closeBtn: "Close",
-      nodes: {
-        wallet: ["Wallet Link", "Link · Status", "Link Wallet"],
-        transfer: ["Transfer", "Recipient · Send", "Send Now"],
-        pay: ["Pay", "Method · Approve", "Approve Pay"],
-        deposit: ["Deposit", "1·2·3-Layer APY", "Deposit"],
-        reward: ["Rewards", "Activity · Claim", "Claim Reward"],
-        ubi: ["UBI", "UBI · Claim", "Claim UBI"],
-        lp: ["LP Staking", "1·2·3-Layer 1:1", "Stake 1:1"],
-        pi: ["PI Balance", "Ledger · Query", "Query Balance"]
-      }
-    },
-    "zh-CN": {
-      heroTitle: "人类与科技共生的下一代数字金融",
-      dashTitle: "个人资产仪表盘", zoomBtn: "放大",
-      profitStrip: "净利润分配：UBI 30% · HK控股 30% · 股息复投 · 风险再平衡",
-      totalAssetLbl: "综合估算资产", piAssetLbl: "Pi链关联资产", liveIntLbl: "实时累计利息",
-      netTitle: "分布式联动网（8大模块 · 独立弹窗）", testPiBtn: "🧪 测试派联动测试", goBottomSecBtn: "二维码与手势",
-      pinniTitle: "🤖 ASI咨询 · 皮妮", pinniPlaceholder: "向皮妮提问", sendBtn: "发送",
-      bottomSecTitle: "安全区 · 二维码与双步连线图案锁",
-      qrBoxTitle: "📱 HKWB 二维码", patBoxTitle: "🔒 图案安全锁（双步绘制）",
-      resetLineBtn: "清除连线", resetAllBtn: "全部重置", newWinBtn: "↗ 新窗口", closeBtn: "关闭",
-      nodes: {
-        wallet: ["钱包连接", "绑定 · 状态", "连接钱包"],
-        transfer: ["转账", "收款方 · 发送", "执行转账"],
-        pay: ["支付", "方式 · 审批", "确认支付"],
-        deposit: ["存款", "1·2·3层利率", "执行存款"],
-        reward: ["奖励", "活跃 · 领取", "领取奖励"],
-        ubi: ["基本收入", "UBI · 领取", "领取UBI"],
-        lp: ["LP质押", "1·2·3层 1:1", "1:1质押"],
-        pi: ["PI数量", "账本 · 查询", "查询余额"]
-      }
-    },
-    "zh-TW": {
-      heroTitle: "人類與科技共生的次世代數位金融",
-      dashTitle: "個人資產儀表板", zoomBtn: "放大",
-      profitStrip: "淨利分配：UBI 30% · HK控股 30% · 配息再投入 · 風險再平衡",
-      totalAssetLbl: "綜合估算資產", piAssetLbl: "Pi鏈關聯資產", liveIntLbl: "即時累計利息",
-      netTitle: "分散式聯動網（8大模組 · 獨立彈窗）", testPiBtn: "🧪 測試派聯動測試", goBottomSecBtn: "QR與手勢",
-      pinniTitle: "🤖 ASI諮詢 · 삐니", pinniPlaceholder: "向삐니提問", sendBtn: "送出",
-      bottomSecTitle: "安全區 · QR碼與雙步連線圖案鎖",
-      qrBoxTitle: "📱 HKWB QR碼", patBoxTitle: "🔒 圖案安全鎖（雙步繪製）",
-      resetLineBtn: "清除連線", resetAllBtn: "全部重設", newWinBtn: "↗ 新視窗", closeBtn: "關閉"
-    },
-    ja: {
-      heroTitle: "人類と技術が共存する次世代デジタル金融",
-      dashTitle: "個人資産ダッシュボード", zoomBtn: "拡大",
-      profitStrip: "純利益配分：UBI 30% · HKホールディングス 30% · 自動再投資",
-      totalAssetLbl: "統合推定資産", piAssetLbl: "Pi連動残高", liveIntLbl: "リアルタイム累計利息",
-      netTitle: "分散連携網（8モジュール · ポップアップ）", testPiBtn: "🧪 Test-Pi連携テスト", goBottomSecBtn: "QR・パターン",
-      pinniTitle: "🤖 ASIコンサル · ピニ", pinniPlaceholder: "ピニに質問を入力", sendBtn: "送信",
-      bottomSecTitle: "セキュリティ領域 · QRコード＆2段階パターンロック",
-      qrBoxTitle: "📱 HKWB QRコード", patBoxTitle: "🔒 パターンロック",
-      resetLineBtn: "線クリア", resetAllBtn: "全リセット", newWinBtn: "↗ 別窓", closeBtn: "閉じる"
-    },
-    vi: { heroTitle: "Tài chính số thế hệ mới", dashTitle: "Bảng điều khiển tài sản", sendBtn: "Gửi", closeBtn: "Đóng" },
-    th: { heroTitle: "การเงินดิจิทัลยุคใหม่", dashTitle: "แดชบอร์ดสินทรัพย์", sendBtn: "ส่ง", closeBtn: "ปิด" },
-    id: { heroTitle: "Keuangan digital generasi baru", dashTitle: "Dasbor aset pribadi", sendBtn: "Kirim", closeBtn: "Tutup" },
-    es: { heroTitle: "Finanzas digitales de próxima generación", dashTitle: "Panel de activos", sendBtn: "Enviar", closeBtn: "Cerrar" },
-    fr: { heroTitle: "Finance numérique nouvelle génération", dashTitle: "Tableau des actifs", sendBtn: "Envoyer", closeBtn: "Fermer" },
-    de: { heroTitle: "Digitale Finanzwelt der nächsten Generation", dashTitle: "Vermögensübersicht", sendBtn: "Senden", closeBtn: "Schließen" },
-    ar: { heroTitle: "التمويل الرقمي للجيل القادم", dashTitle: "لوحة الأصول الشخصية", sendBtn: "إرسال", closeBtn: "إغلاق" },
-    he: { heroTitle: "פיננסים דיגיטליים מהדור הבא", dashTitle: "לוח נכסים אישי", sendBtn: "שלח", closeBtn: "סגור" },
-    fa: { heroTitle: "امور مالی دیجیتال نسل بعدی", dashTitle: "داشبورد دارایی", sendBtn: "ارسال", closeBtn: "بستن" },
-    ru: { heroTitle: "Цифровые финансы нового поколения", dashTitle: "Панель активов", sendBtn: "Отправить", closeBtn: "Закрыть" },
-    hi: { heroTitle: "अगली पीढ़ी का डिजिटल वित्त", dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड", sendBtn: "भेजें", closeBtn: "बंद करें" }
+    keyMod: "모듈", keyName: "항목", keyVal: "입력값", keyTo: "수신자", keyMemo: "메모", keyRef: "추천인", keyTime: "시각"
   };
 
   const I18N_60 = {};
   LANGS_60.forEach(([code, label]) => {
-    const tr = CORE_TRANS[code] || {};
-    I18N_60[code] = {
-      ...BASE_KO,
-      ...tr,
-      nodes: { ...BASE_KO.nodes, ...(tr.nodes || {}) },
-      _langLabel: label
-    };
+    I18N_60[code] = { ...BASE_KO, _langLabel: label };
   });
 
   let currentLang = localStorage.getItem("hkwb_lang") || "ko";
@@ -540,31 +441,17 @@
   let activePopupNodeId = null, popupMethod = "PI", liveInterestVal = 482658.5782;
 
   function t(key) { return (I18N_60[currentLang] && I18N_60[currentLang][key]) || BASE_KO[key] || key; }
-  function nodeTitle(id) {
-    const arr = (I18N_60[currentLang] && I18N_60[currentLang].nodes && I18N_60[currentLang].nodes[id]) || BASE_KO.nodes[id];
-    return (arr && arr[0]) || (NODES_8_CONFIG[id] && NODES_8_CONFIG[id].name) || id;
-  }
-  function nodeDesc(id) {
-    const arr = (I18N_60[currentLang] && I18N_60[currentLang].nodes && I18N_60[currentLang].nodes[id]) || BASE_KO.nodes[id];
-    return (arr && arr[1]) || (NODES_8_CONFIG[id] && NODES_8_CONFIG[id].desc) || "";
-  }
-  function nodeAction(id) {
-    const arr = (I18N_60[currentLang] && I18N_60[currentLang].nodes && I18N_60[currentLang].nodes[id]) || BASE_KO.nodes[id];
-    return (arr && arr[2]) || (NODES_8_CONFIG[id] && NODES_8_CONFIG[id].actionLabel) || "실행";
-  }
+  function nodeTitle(id) { return (NODES_8_CONFIG[id] && NODES_8_CONFIG[id].name) || id; }
 
   function initLangSelect() {
     const sel = document.getElementById("langSelect");
     sel.innerHTML = LANGS_60.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
     sel.value = currentLang;
   }
-
   function setLanguage(lang) {
     currentLang = I18N_60[lang] ? lang : "ko";
     localStorage.setItem("hkwb_lang", currentLang);
     document.documentElement.lang = currentLang;
-    document.documentElement.dir = RTL_SET.has(currentLang) ? "rtl" : "ltr";
-    document.getElementById("langBadge").textContent = `${currentLang} · ${(I18N_60[currentLang]._langLabel || "").replace(/^\d+\.\s*/, "")}`;
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.getAttribute("data-i18n-placeholder")); });
     renderNodes();
@@ -572,7 +459,6 @@
       openNodePopup(activePopupNodeId, true);
     }
   }
-
   function toggleDrawer(open) {
     document.getElementById("drawer").classList.toggle("open", open);
     document.getElementById("drawerBackdrop").classList.toggle("open", open);
@@ -586,7 +472,7 @@
       <button type="button" class="net-tile" id="node_${n.id}" onclick="openNodePopup('${n.id}')">
         <div class="net-icon">${n.icon}</div>
         <div class="net-name">${nodeTitle(n.id)}</div>
-        <div class="net-desc">${nodeDesc(n.id)}</div>
+        <div class="net-desc">${n.desc}</div>
       </button>
     `).join("");
   }
@@ -596,9 +482,8 @@
     if (!cfg) return;
     activePopupNodeId = nodeId;
     const title = nodeTitle(nodeId);
-    const act = nodeAction(nodeId);
     document.querySelectorAll(".net-tile").forEach(el => el.classList.toggle("active", el.id === "node_" + nodeId));
-    document.getElementById("nodePopupTitle").textContent = `${cfg.icon} ${title}`;
+    document.getElementById("nodePopupTitle").textContent = `${cfg.icon} ${title} — 전용 팝업창`;
 
     if (cfg.flow === "onion") {
       const isLp = nodeId === "lp";
@@ -608,138 +493,215 @@
           <div class="asset-method-row">
             ${["KRW","USD","PI","CARD"].map(m => `<button type="button" class="method-btn ${popupMethod===m?'active':''}" onclick="popupMethod='${m}';refreshMethodBtns();calcPopupOnion()">${m}</button>`).join("")}
           </div>
-          <label class="field-lbl" for="popAmt">${isLp ? "1:1 HKWB" : "Amount"}</label>
+          <label class="field-lbl" for="popAmt">${isLp ? "기준 자산 수량 (1:1 HKWB 페어 자동 계산)" : "예치 수량"}</label>
           <input type="number" id="popAmt" class="input-field" value="${cfg.defaultVal}" oninput="calcPopupOnion()" />
-          <label class="field-lbl" for="popPeriod">Period</label>
+          <label class="field-lbl" for="popPeriod">기간 선택</label>
           <select id="popPeriod" class="select-field" onchange="calcPopupOnion()">
-            <option value="6m|8|2|6~9%">6M · 6~9%</option>
-            <option value="1y|10|2|8~12%" selected>1Y · 8~12%</option>
-            <option value="2y|13|2|10~16%">2Y · 10~16%</option>
-            <option value="3y|16|2|12~20%">3Y · 12~20%</option>
-            <option value="5y|21|2|17~25%">5Y · 17~25%</option>
+            <option value="6m|8|2|6~9%">6개월 · HKWB 6~9%</option>
+            <option value="1y|10|2|8~12%" selected>1년 · HKWB 8~12%</option>
+            <option value="2y|13|2|10~16%">2년 · HKWB 10~16%</option>
+            <option value="3y|16|2|12~20%">3년 · HKWB 12~20%</option>
+            <option value="5y|21|2|17~25%">5년 · HKWB 17~25%</option>
           </select>
         </div>
-        <div class="onion-card"><div class="onion-head">${t("layer2")}</div><div id="popCalc" style="font-size:13px;color:var(--sub);"></div></div>
+        <div class="onion-card">
+          <div class="onion-head">${t("layer2")}</div>
+          <div id="popCalc" style="font-size:13px;color:var(--sub);"></div>
+        </div>
         <div class="onion-card">
           <div class="onion-head">${t("layer3")}</div>
           <div class="btn-row-3">
-            <button type="button" class="btn-gold" onclick="execOnionPopup('${nodeId}')">${act}</button>
+            <button type="button" class="btn-gold" onclick="execOnionPopup('${nodeId}')">${cfg.actionLabel}</button>
             <button type="button" class="btn-dark" onclick="closeNodePopup();scrollToBottomSec();">${t("patternBtn")}</button>
             <button type="button" class="btn-dark" onclick="execEarlyPopup('${nodeId}')">${t("earlyBtn")}</button>
           </div>
-        </div>`;
+        </div>
+      `;
       calcPopupOnion();
     } else if (cfg.flow === "transfer") {
       document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>Endpoint</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popTo">To</label>
-        <input type="text" id="popTo" class="input-field" value="GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ" />
-        <label class="field-lbl" for="popVal">Amount</label>
+        <div class="meta-box" style="margin-bottom:10px;"><strong>송금 엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popTo">수신자 (받는 사람 지갑 주소 또는 계정)</label>
+        <input type="text" id="popTo" class="input-field" value="GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ" placeholder="받는 분 주소 입력" />
+        <label class="field-lbl" for="popVal">송금 수량</label>
         <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">Memo</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="ljw2358" />
+        <label class="field-lbl" for="popMemo">메모</label>
+        <input type="text" id="popMemo" class="input-field" placeholder="메모 (추천인 ljw2358)" />
         <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execTransferPopup('${nodeId}')">${act}</button>
+          <button type="button" class="btn-gold" onclick="execTransferPopup('${nodeId}')">${cfg.actionLabel}</button>
           <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>`;
+        </div>
+      `;
+    } else if (cfg.flow === "wallet") {
+      document.getElementById("nodePopupBody").innerHTML = `
+        <div class="meta-box" style="margin-bottom:10px;"><strong>지갑 연동 엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popVal">지갑 주소</label>
+        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
+        <label class="field-lbl" for="popMemo">메모</label>
+        <input type="text" id="popMemo" class="input-field" placeholder="메모 (추천인 ljw2358)" />
+        <div class="btn-row">
+          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
+          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
+        </div>
+      `;
+    } else if (cfg.flow === "pay") {
+      document.getElementById("nodePopupBody").innerHTML = `
+        <div class="meta-box" style="margin-bottom:10px;"><strong>결제 승인 엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popVal">주문/결제 코드</label>
+        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
+        <label class="field-lbl" for="popMemo">결제 메모</label>
+        <input type="text" id="popMemo" class="input-field" placeholder="가맹점·결제 메모" />
+        <div class="btn-row">
+          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
+          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
+        </div>
+      `;
+    } else if (cfg.flow === "claim") {
+      document.getElementById("nodePopupBody").innerHTML = `
+        <div class="meta-box" style="margin-bottom:10px;"><strong>수령 엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popVal">수령 대상 (추천인 코드 또는 지갑 주소)</label>
+        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
+        <label class="field-lbl" for="popMemo">수령 메모</label>
+        <input type="text" id="popMemo" class="input-field" placeholder="수령 메모" />
+        <div class="btn-row">
+          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
+          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
+        </div>
+      `;
     } else {
       document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>Endpoint</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popVal">Value</label>
+        <div class="meta-box" style="margin-bottom:10px;"><strong>원장 조회 엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <div class="meta-box" style="margin-bottom:10px;"><strong>현재 연동 잔고</strong><span>11,778.8954 π</span></div>
+        <label class="field-lbl" for="popVal">조회 대상 주소</label>
         <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">Memo</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="ljw2358" />
+        <label class="field-lbl" for="popMemo">조회 메모</label>
+        <input type="text" id="popMemo" class="input-field" placeholder="조회 메모" />
         <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${act}</button>
+          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
           <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>`;
+        </div>
+      `;
     }
     if (!keepLog) {
-      document.getElementById("nodePopupLog").textContent = JSON.stringify({
-        lang: currentLang, [t("keyMod")]: nodeId, [t("keyName")]: title, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString()
-      }, null, 2);
+      const initLog = { [t("keyMod")]: nodeId, [t("keyName")]: title, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
+      document.getElementById("nodePopupLog").textContent = JSON.stringify(initLog, null, 2);
     }
     document.getElementById("nodePopupBackdrop").classList.add("open");
   }
 
   function refreshMethodBtns() {
-    document.querySelectorAll("#nodePopupBody .method-btn").forEach(btn => btn.classList.toggle("active", btn.textContent.trim() === popupMethod));
+    document.querySelectorAll("#nodePopupBody .method-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.textContent.trim() === popupMethod);
+    });
   }
+
   function calcPopupOnion() {
     const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
-    const rate = parseFloat((document.getElementById("popPeriod")?.value || "1y|10|2|8~12%").split("|")[1]) || 10;
+    const raw = (document.getElementById("popPeriod")?.value || "1y|10|2|8~12%").split("|");
+    const rate = parseFloat(raw[1]) || 10;
     const el = document.getElementById("popCalc");
+    const isLp = activePopupNodeId === "lp";
+    const lpLine = isLp
+      ? `<div>• <strong>1:1 매칭 페어</strong>: ${amt.toLocaleString()} ${popupMethod} + ${amt.toLocaleString()} HKWB (총 ${amt.toLocaleString()}쌍)</div>`
+      : "";
     if (el) {
       el.innerHTML = `
-        ${activePopupNodeId === "lp" ? `<div>• 1:1: <strong>${amt.toLocaleString()} ${popupMethod} + ${amt.toLocaleString()} HKWB</strong></div>` : ""}
-        <div>• APY (~${rate}%): <strong>+${(amt * rate / 100).toLocaleString()} ${popupMethod}</strong></div>
-        <div>• Early (2%): <strong>${(amt * 0.02).toLocaleString()} ${popupMethod}</strong></div>`;
+        ${lpLine}
+        <div>• 만기 예상 이자 (~${rate}%): <strong>+${(amt*rate/100).toLocaleString()} ${popupMethod}</strong></div>
+        <div>• 중도 해지 (2%): <strong>${(amt*0.02).toLocaleString()} ${popupMethod}</strong></div>
+      `;
     }
   }
+
   function execOnionPopup(nodeId) {
     const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
-    const rate = parseFloat((document.getElementById("popPeriod")?.value || "1y|10|2|8~12%").split("|")[1]) || 10;
-    const gain = amt * rate / 100;
+    const raw = (document.getElementById("popPeriod")?.value || "1y|10|2|8~12%").split("|");
+    const gain = amt * (parseFloat(raw[1]) || 10) / 100;
+    const isLp = nodeId === "lp";
     liveInterestVal += gain;
     document.getElementById("liveInterestView").textContent = "₩ " + liveInterestVal.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-    document.getElementById("nodePopupLog").textContent = JSON.stringify({
-      lang: currentLang, [t("keyMod")]: nodeId, match: nodeId === "lp" ? "1:1" : "single", amount: amt, unit: popupMethod, gain, [t("keyRef")]: "ljw2358"
-    }, null, 2);
+    const out = isLp
+      ? {
+          [t("keyMod")]: nodeId,
+          [t("keyName")]: nodeTitle(nodeId),
+          매칭비율: "1:1",
+          자산A: `${amt} ${popupMethod}`,
+          자산B: `${amt} HKWB`,
+          예상이자: `${gain} ${popupMethod}`,
+          [t("keyRef")]: "ljw2358",
+          [t("keyTime")]: new Date().toISOString()
+        }
+      : {
+          [t("keyMod")]: nodeId,
+          [t("keyName")]: nodeTitle(nodeId),
+          [t("keyVal")]: amt,
+          단위: popupMethod,
+          예상이자: `${gain} ${popupMethod}`,
+          [t("keyRef")]: "ljw2358",
+          [t("keyTime")]: new Date().toISOString()
+        };
+    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
+    document.getElementById("testPiLog").innerHTML = `<strong>${nodeTitle(nodeId)}:</strong><span>${isLp ? `1:1 (${amt} ${popupMethod} + ${amt} HKWB)` : `${amt} ${popupMethod}`} (+${gain})</span>`;
   }
+
   function execEarlyPopup(nodeId) {
     const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
-    document.getElementById("nodePopupLog").textContent = JSON.stringify({ lang: currentLang, [t("keyMod")]: nodeId, early2pct: amt * 0.02 }, null, 2);
+    const out = { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), 중도해지2퍼센트: amt * 0.02, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
+    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
   }
+
   function execTransferPopup(nodeId) {
     const to = document.getElementById("popTo")?.value.trim() || "";
     const val = document.getElementById("popVal")?.value.trim() || "";
-    document.getElementById("nodePopupLog").textContent = JSON.stringify({ lang: currentLang, [t("keyMod")]: nodeId, to, val, [t("keyRef")]: "ljw2358" }, null, 2);
+    const memo = document.getElementById("popMemo")?.value.trim() || "";
+    const out = { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), [t("keyTo")]: to, [t("keyVal")]: val, [t("keyMemo")]: memo, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
+    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
+    document.getElementById("testPiLog").innerHTML = `<strong>${nodeTitle(nodeId)}:</strong><span>${to || "수신자 미입력"} · ${val}</span>`;
   }
+
   function execSimplePopup(nodeId) {
     const val = document.getElementById("popVal")?.value.trim() || "";
-    document.getElementById("nodePopupLog").textContent = JSON.stringify({ lang: currentLang, [t("keyMod")]: nodeId, val, [t("keyRef")]: "ljw2358" }, null, 2);
+    const memo = document.getElementById("popMemo")?.value.trim() || "";
+    const out = { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), [t("keyVal")]: val, [t("keyMemo")]: memo, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
+    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
+    document.getElementById("testPiLog").innerHTML = `<strong>${nodeTitle(nodeId)}:</strong><span>${val}</span>`;
   }
+
   function openDetachedPopup() {
     if (!activePopupNodeId) return;
     const cfg = NODES_8_CONFIG[activePopupNodeId];
     const win = window.open("", `hkwb_${activePopupNodeId}`, "width=460,height=520");
     if (!win) return;
-    win.document.write(`<body dir="${RTL_SET.has(currentLang) ? "rtl" : "ltr"}" style="background:#0a1028;color:#fff;font-family:sans-serif;padding:20px"><h3>${cfg.icon} ${nodeTitle(activePopupNodeId)}</h3><p>${cfg.endpoint}</p></body>`);
+    win.document.write(`<body style="background:#0a1028;color:#fff;font-family:sans-serif;padding:20px"><h3>${cfg.icon} ${nodeTitle(activePopupNodeId)}</h3><p>${cfg.endpoint}</p></body>`);
   }
   function closeNodePopup() { document.getElementById("nodePopupBackdrop").classList.remove("open"); }
+
   function runTestPiAllNodes() {
     NODES_10.forEach((n, i) => setTimeout(() => {
       document.querySelectorAll(".net-tile").forEach(el => el.classList.remove("active"));
       document.getElementById("node_" + n.id)?.classList.add("active");
     }, i * 60));
-    document.getElementById("testPiLog").innerHTML = `<strong>[${currentLang}] Test-Pi:</strong> <span>8 / 8 OK</span>`;
+    document.getElementById("testPiLog").innerHTML = `<strong>테스트 파이:</strong><span>8 / 8 정상</span>`;
   }
+
   function sendPinni() {
     const inp = document.getElementById("pinniInput"), q = inp.value.trim();
     if (!q) return;
-    document.getElementById("pinniBox").innerHTML = `<strong>[${currentLang}] 삐니:</strong> <span>${q}</span>`;
+    document.getElementById("pinniBox").innerHTML = `<strong>삐니:</strong> <span>${q}</span>`;
     inp.value = "";
   }
 
-  const WP_TOPICS = ["거버넌스·원장", "EU MiCA·역외법", "특금법·이용자보호법", "AML/KYC·트래블룰", "세무·UBI·공익", "보안·SDK·브릿지"];
   function renderWpAndFaq() {
-    document.getElementById("accWp").innerHTML = Array.from({ length: 100 }, (_, i) => {
-      const idx = i + 1;
-      const topic = WP_TOPICS[i % WP_TOPICS.length];
-      return `
-        <div class="acc-layer-2">
-          <button class="acc-btn-2" onclick="toggleAcc('wp_${idx}')"><span>백서 ${idx}. [${topic}]</span><span>▼</span></button>
-          <div class="acc-body-2" id="wp_${idx}">제${idx}조(${topic}) — HKWB 단일 원장 무결성, 자산 분리 보관 및 공익 배분 기준을 규정합니다.</div>
-        </div>`;
-    }).join("");
-    document.getElementById("accFaq").innerHTML = Array.from({ length: 20 }, (_, i) => {
-      const idx = i + 1;
-      return `
-        <div class="acc-layer-2">
-          <button class="acc-btn-2" onclick="toggleAcc('faq_${idx}')"><span>FAQ ${idx}. 규제·보안 질의</span><span>▼</span></button>
-          <div class="acc-body-2" id="faq_${idx}">UBI 30% · HK홀딩스 30% · 중도 해지 2% · 2단계 패턴락 및 AML/KYC 절차 적용.</div>
-        </div>`;
-    }).join("");
+    document.getElementById("accWp").innerHTML = Array.from({ length: 6 }, (_, s) => `
+      <div class="acc-layer-2">
+        <button class="acc-btn-2" onclick="toggleAcc('wp_${s}')"><span>백서 섹션 #${s+1}</span><span>▼</span></button>
+        <div class="acc-body-2" id="wp_${s}">백서 100선 섹션 ${s+1}</div>
+      </div>`).join("");
+    document.getElementById("accFaq").innerHTML = Array.from({ length: 4 }, (_, f) => `
+      <div class="acc-layer-2">
+        <button class="acc-btn-2" onclick="toggleAcc('faq_${f}')"><span>FAQ #${f+1}</span><span>▼</span></button>
+        <div class="acc-body-2" id="faq_${f}">UBI 30% · HK홀딩스 30% · 중도 해지 2%</div>
+      </div>`).join("");
   }
 
   let patStep = 1, firstPattern = null, currentStroke = [], isDrawing = false;
@@ -788,5 +750,4 @@
 </script>
 </body>
 </html>
-
 
