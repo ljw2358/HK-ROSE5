@@ -122,8 +122,10 @@
   .acc-body-1.open { display: block; }
   .acc-layer-2 { border: 1px solid var(--line-soft); border-radius: var(--r-sm); margin-bottom: 8px; background: rgba(9, 14, 34, 0.88); }
   .acc-btn-2 { width: 100%; padding: 9px 11px; background: transparent; border: none; color: var(--cyan); font-size: 12px; font-weight: 800; text-align: left; cursor: pointer; display: flex; justify-content: space-between; }
-  .acc-body-2 { display: none; padding: 8px 11px 11px 11px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; color: var(--sub); }
+  .acc-body-2 { display: none; padding: 8px 11px 11px 11px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; color: var(--sub); line-height: 1.6; }
   .acc-body-2.open { display: block; }
+  .acc-body-2 ul { padding-left: 16px; margin-top: 6px; }
+  .acc-body-2 li { margin-bottom: 4px; }
   table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
   th, td { border: 1px solid var(--line-soft); padding: 6px 4px; text-align: center; }
   th { background: rgba(255, 212, 94, 0.16); color: var(--gold); }
@@ -215,19 +217,42 @@
     <div class="acc-body-1" id="accFaq"></div>
   </div>
   <div class="acc-layer-1">
-    <button class="acc-btn-1" onclick="toggleAcc('accLegal')"><span data-i18n="menuLegalTitle">4. 약관 · 개인정보 · AML/KYC</span><span>▼</span></button>
+    <button class="acc-btn-1" onclick="toggleAcc('accLegal')"><span data-i18n="menuLegalTitle">4. 약관 · 개인정보 · 글로벌 디지털자산 법령</span><span>▼</span></button>
     <div class="acc-body-1" id="accLegal">
       <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('legalTerms')"><span data-i18n="legalTermsBtn">이용약관</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalTerms"><p data-i18n="legalTermsBody1">추천인 기본값 ljw2358 기준 이용약관.</p></div>
+        <button class="acc-btn-2" onclick="toggleAcc('legalTerms')"><span data-i18n="legalTermsBtn">이용약관 (Terms of Service)</span><span>▼</span></button>
+        <div class="acc-body-2" id="legalTerms">
+          <p data-i18n="legalTermsBody1">제1조(목적): 본 약관은 HKWB(hkwb.world)가 제공하는 Pi Network 연동 Web3 디지털 금융 허브 서비스 이용 조건을 규정합니다.</p>
+          <ul>
+            <li>추천인 기본값은 <strong>ljw2358</strong>이며, 예치·LP 스테이킹·송금·결제·기본소득(UBI) 수령 등 8대 분산 연동망 서비스를 제공합니다.</li>
+            <li>순이익 배분 원칙: UBI(기본소득) 30%, 인도주의 구호 30%(국경없는의사회·세이브더칠드런·유엔난민기구 연계), HK홀딩스 운영·준비금 30~40%.</li>
+            <li>예치 이율은 HK-BANK 기본 대비 +2%p 상향 적용되며, 중도 해지 시 원금의 2% 수수료가 차감됩니다.</li>
+            <li>비수탁·분산 원장 연동 특성상 지갑 키·패턴락 분실 및 외부 전송 오입력에 대한 책임은 이용자 본인에게 있습니다.</li>
+          </ul>
+        </div>
       </div>
       <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('legalPrivacy')"><span data-i18n="legalPrivacyBtn">개인정보 처리방침</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalPrivacy"><p data-i18n="legalPrivacyBody1">최소 정보 수집 및 보호.</p></div>
+        <button class="acc-btn-2" onclick="toggleAcc('legalPrivacy')"><span data-i18n="legalPrivacyBtn">개인정보 처리방침 (Privacy Policy)</span><span>▼</span></button>
+        <div class="acc-body-2" id="legalPrivacy">
+          <p data-i18n="legalPrivacyBody1">HKWB는 GDPR(유럽), CCPA(미국), 개인정보보호법(한국) 원칙에 따라 최소한의 정보만 수집·보호합니다.</p>
+          <ul>
+            <li>수집 항목: Pi 지갑 공개 주소, 언어 설정(localStorage), 추천인 코드, 고객지원 문의 이메일(support@hkwb.world).</li>
+            <li>패턴락(2단계 선 긋기) 데이터는 기기 내부에만 저장되며 외부 서버로 전송되지 않습니다.</li>
+            <li>이용자는 언제든지 데이터 열람·정정·삭제를 요청할 수 있습니다.</li>
+          </ul>
+        </div>
       </div>
       <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('legalAml')"><span data-i18n="legalAmlBtn">AML / KYC · MiCA · CLARITY</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalAml"><p data-i18n="legalAmlBody1">글로벌 법령 준수.</p></div>
+        <button class="acc-btn-2" onclick="toggleAcc('legalAml')"><span data-i18n="legalAmlBtn">AML / KYC · MiCA · CLARITY · 각국 디지털자산 법령</span><span>▼</span></button>
+        <div class="acc-body-2" id="legalAml">
+          <p data-i18n="legalAmlBody1">HKWB는 FATF 권고안 및 주요 관할권의 디지털자산 규제를 준수하는 컴플라이언스 프레임워크를 지향합니다.</p>
+          <ul>
+            <li><strong>EU MiCA (Markets in Crypto-Assets)</strong>: 유럽연합 암호자산 서비스 제공자(CASP) 기준에 맞춘 투명한 백서 공시, 준비금 검증, 소비자 보호 원칙 준수.</li>
+            <li><strong>US CLARITY / FIT21</strong>: 미국 디지털자산 시장 구조 명확화 법안 기준에 따른 증권형·상품형 토큰 분류 및 정보 공개 체계 대응.</li>
+            <li><strong>대한민국 가상자산이용자보호법 / 특금법</strong>: 예치금 분리 보관, 이상거래 감시(FDS), 고객확인(KYC)·자금세탁방지(AML) 기준 반영.</li>
+            <li><strong>영국·싱가포르(MAS)·일본(PSA)·UAE(VARA)·홍콩(SFC)·브라질·인도·아프리카</strong>: 각국 트래블 룰(Travel Rule) 및 라이선스 요건에 맞춘 단계적 현지화 지원.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -367,36 +392,17 @@
 </nav>
 
 <script>
-  // 요청 14개국어(방글라/뱅갈어 통합) + 추가 11개국어 = 총 25개국어
   const LANGS_25 = [
-    ["ko", "1. 한국어"],
-    ["en", "2. English (영어)"],
-    ["zh-CN", "3. 简体中文 (중국어)"],
-    ["ar", "4. العربية (아랍어)"],
-    ["hi", "5. हिन्दी (인도어)"],
-    ["es", "6. Español (스페인어)"],
-    ["pt-BR", "7. Português · BR (브라질어)"],
-    ["uk", "8. Українська (우크라이나어)"],
-    ["ur", "9. اردو (파키스탄어)"],
-    ["bn", "10. বাংলা (방글라·뱅갈어)"],
-    ["uz", "11. Oʻzbek (우즈베키스탄어)"],
-    ["yo", "12. Yorùbá · NG (나이지리아)"],
-    ["fr-CM", "13. Français · CM (카메룬)"],
-    ["en-ZA", "14. English · ZA (남아공)"],
-    ["ja", "15. 日本語"],
-    ["vi", "16. Tiếng Việt"],
-    ["th", "17. ไทย"],
-    ["id", "18. Bahasa Indonesia"],
-    ["fr", "19. Français"],
-    ["de", "20. Deutsch"],
-    ["ru", "21. Русский"],
-    ["tr", "22. Türkçe"],
-    ["fa", "23. فارسی"],
-    ["sw", "24. Kiswahili"],
-    ["fil", "25. Filipino"]
+    ["ko", "1. 한국어"], ["en", "2. English (영어)"], ["zh-CN", "3. 简体中文 (중국어)"],
+    ["ar", "4. العربية (아랍어)"], ["hi", "5. हिन्दी (인도어)"], ["es", "6. Español (스페인어)"],
+    ["pt-BR", "7. Português · BR (브라질어)"], ["uk", "8. Українська (우크라이나어)"], ["ur", "9. اردو (파키스탄어)"],
+    ["bn", "10. বাংলা (방글라·뱅갈어)"], ["uz", "11. Oʻzbek (우즈베키스탄어)"], ["yo", "12. Yorùbá · NG (나이지리아)"],
+    ["fr-CM", "13. Français · CM (카메룬)"], ["en-ZA", "14. English · ZA (남아공)"], ["ja", "15. 日本語"],
+    ["vi", "16. Tiếng Việt"], ["th", "17. ไทย"], ["id", "18. Bahasa Indonesia"],
+    ["fr", "19. Français"], ["de", "20. Deutsch"], ["ru", "21. Русский"],
+    ["tr", "22. Türkçe"], ["fa", "23. فارسی"], ["sw", "24. Kiswahili"], ["fil", "25. Filipino"]
   ];
 
-  // 예치(deposit)와 LP 스테이킹(lp)만 onion(1·2·3겹), 나머지 6개는 각자 전용 모드
   const NODES_8_CONFIG = {
     wallet: { icon: "🔗", name: "지갑연결", desc: "연동 · 상태", endpoint: "https://api.hkwb.world/api/pi/auth/verify", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "wallet", actionLabel: "지갑 연동" },
     transfer: { icon: "➤", name: "송금", desc: "수신자 · 전송", endpoint: "https://api.hkwb.world/api/pi/transfer", defaultVal: "100", flow: "transfer", actionLabel: "송금 실행" },
@@ -428,23 +434,243 @@
     qrBoxTitle: "📱 HKWB QR 코드", patBoxTitle: "🔒 패턴 보안 잠금 (2단계 선 긋기)",
     patStep1: "1단계: 새 패턴을 선으로 이어 그리세요", patHint: "점을 드래그 또는 클릭해 3개 이상 이어 주세요.",
     resetLineBtn: "선 초기화", resetAllBtn: "전체 재설정", newWinBtn: "↗ 새 팝업창",
-    menuHeaderTitle: "HKWB 양파 아코디언 메뉴", menuRatesTitle: "1. 기간별 예치 이율표",
-    subRateTableBtn: "기간별 금리 비교표 (HK-BANK 기본 vs HKWB +2%)",
+    menuHeaderTitle: "HKWB 양파 아코디언 메뉴", menuRatesTitle: "1. 기간별 예치 이율표 (HK-BANK 기본 · HKWB +2% · 중도 2%)",
+    subRateTableBtn: "기간별 금리 비교표 (HK-BANK 기본 구상 vs HKWB +2% 상향)",
     rateDesc: "HK-BANK 기본 이율 대비 HKWB +2% 상향, 중도 해지 2% 적용.",
     thPeriod: "기간", thBank: "HK-BANK", thHkwb: "HKWB +2%", thEarly: "중도",
     p6m: "6개월", p1y: "1년", p2y: "2년", p3y: "3년", p5y: "5년",
-    menuWpTitle: "2. 백서 100선", menuFaqTitle: "3. FAQ 20선", menuLegalTitle: "4. 약관 · 개인정보 · AML/KYC",
-    legalTermsBtn: "이용약관", legalTermsBody1: "추천인 기본값 ljw2358 기준 이용약관.",
-    legalPrivacyBtn: "개인정보 처리방침", legalPrivacyBody1: "최소 정보 수집 및 보호.",
-    legalAmlBtn: "AML / KYC · MiCA · CLARITY", legalAmlBody1: "글로벌 법령 준수.",
+    menuWpTitle: "2. 백서 100선", menuFaqTitle: "3. FAQ 20선", menuLegalTitle: "4. 약관 · 개인정보 · 글로벌 디지털자산 법령",
+    legalTermsBtn: "이용약관 (Terms of Service)", legalTermsBody1: "제1조(목적): 본 약관은 HKWB(hkwb.world)가 제공하는 Pi Network 연동 Web3 디지털 금융 허브 서비스 이용 조건을 규정합니다.",
+    legalPrivacyBtn: "개인정보 처리방침 (Privacy Policy)", legalPrivacyBody1: "HKWB는 GDPR(유럽), CCPA(미국), 개인정보보호법(한국) 원칙에 따라 최소한의 정보만 수집·보호합니다.",
+    legalAmlBtn: "AML / KYC · MiCA · CLARITY · 각국 디지털자산 법령", legalAmlBody1: "HKWB는 FATF 권고안 및 주요 관할권의 디지털자산 규제를 준수하는 컴플라이언스 프레임워크를 지향합니다.",
     layer1: "1겹 · 수단·수량·기간", layer2: "2겹 · 만기·1:1 매칭·중도(2%) 계산", layer3: "3겹 · 패턴 인증 실행",
     earlyBtn: "중도 해지 (2%)", patternBtn: "🔒 패턴 인증 이동", closeBtn: "닫기",
     keyMod: "모듈", keyName: "항목", keyVal: "입력값", keyTo: "수신자", keyMemo: "메모", keyRef: "추천인", keyTime: "시각"
   };
 
+  // 25개국어 실제 핵심 UI 번역 데이터
+  const TRANS_PACK = {
+    en: {
+      heroTitle: "Next-Gen Digital Finance Where Humanity and Technology Coexist",
+      dashTitle: "Personal Asset Dashboard", zoomBtn: "Zoom",
+      totalAssetLbl: "Total Estimated Assets", piAssetLbl: "Pi-Linked Assets", liveIntLbl: "Real-Time Accrued Interest",
+      netTitle: "Distributed Mesh Network (8 Modules · Popups)", testPiBtn: "🧪 Test with Test-Pi",
+      pinniTitle: "🤖 ASI Consulting · Pinni", sendBtn: "Send",
+      menuHeaderTitle: "HKWB Accordion Menu", menuWpTitle: "2. Whitepaper (100 Items)", menuFaqTitle: "3. FAQ (20 Items)",
+      menuLegalTitle: "4. Terms · Privacy · Global Crypto Law", closeBtn: "Close"
+    },
+    "zh-CN": {
+      heroTitle: "人类与科技共存的下一代数字金融",
+      dashTitle: "个人资产仪表盘", zoomBtn: "放大",
+      totalAssetLbl: "综合估算资产", piAssetLbl: "Pi关联资产", liveIntLbl: "实时累计利息",
+      netTitle: "分布式联动网 (8大模块 · 独立弹窗)", testPiBtn: "🧪 使用Test-Pi测试",
+      pinniTitle: "🤖 ASI咨询 · Pinni", sendBtn: "发送",
+      menuHeaderTitle: "HKWB 菜单", menuWpTitle: "2. 白皮书 100条", menuFaqTitle: "3. 常见问题 20条",
+      menuLegalTitle: "4. 条款 · 隐私 · 全球数字资产法规", closeBtn: "关闭"
+    },
+    ar: {
+      heroTitle: "التمويل الرقمي من الجيل التالي حيث يتعايش الإنسان والتكنولوجيا",
+      dashTitle: "لوحة الأصول الشخصية", zoomBtn: "تكبير",
+      totalAssetLbl: "إجمالي الأصول التقديرية", piAssetLbl: "أصول Pi المرتبطة", liveIntLbl: "الفائدة المتراكمة المباشرة",
+      netTitle: "الشبكة الموزعة (8 وحدات)", testPiBtn: "🧪 اختبار بـ Test-Pi",
+      pinniTitle: "🤖 استشارات ASI · Pinni", sendBtn: "إرسال",
+      menuHeaderTitle: "قائمة HKWB", menuWpTitle: "2. الورقة البيضاء (100)", menuFaqTitle: "3. الأسئلة الشائعة (20)",
+      menuLegalTitle: "4. الشروط · الخصوصية · القوانين العالمية", closeBtn: "إغلاق"
+    },
+    hi: {
+      heroTitle: "अगली पीढ़ी का डिजिटल वित्त जहाँ मानवता और तकनीक साथ चलते हैं",
+      dashTitle: "व्यक्तिगत संपत्ति डैशबोर्ड", zoomBtn: "ज़ूम",
+      totalAssetLbl: "कुल अनुमानित संपत्ति", piAssetLbl: "Pi-लिंक्ड संपत्ति", liveIntLbl: "रीयल-टाइम ब्याज",
+      netTitle: "वितरित नेटवर्क (8 मॉड्यूल)", testPiBtn: "🧪 Test-Pi परीक्षण",
+      pinniTitle: "🤖 ASI परामर्श · Pinni", sendBtn: "भेजें",
+      menuHeaderTitle: "HKWB मेनू", menuWpTitle: "2. व्हाइटपेपर (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. नियम · गोपनीयता · वैश्विक कानून", closeBtn: "बंद करें"
+    },
+    es: {
+      heroTitle: "Finanzas digitales de próxima generación donde coexisten humanidad y tecnología",
+      dashTitle: "Panel de Activos Personales", zoomBtn: "Zoom",
+      totalAssetLbl: "Activos Totales Estimados", piAssetLbl: "Activos Vinculados a Pi", liveIntLbl: "Interés Acumulado en Vivo",
+      netTitle: "Red Distribuida (8 Módulos)", testPiBtn: "🧪 Probar con Test-Pi",
+      pinniTitle: "🤖 Consultoría ASI · Pinni", sendBtn: "Enviar",
+      menuHeaderTitle: "Menú HKWB", menuWpTitle: "2. Libro Blanco (100)", menuFaqTitle: "3. Preguntas Frecuentes (20)",
+      menuLegalTitle: "4. Términos · Privacidad · Ley Global", closeBtn: "Cerrar"
+    },
+    "pt-BR": {
+      heroTitle: "Finanças digitais de nova geração onde humanidade e tecnologia coexistem",
+      dashTitle: "Painel de Ativos Pessoais", zoomBtn: "Zoom",
+      totalAssetLbl: "Total Estimado de Ativos", piAssetLbl: "Ativos Vinculados ao Pi", liveIntLbl: "Juros Acumulados em Tempo Real",
+      netTitle: "Rede Distribuída (8 Módulos)", testPiBtn: "🧪 Testar com Test-Pi",
+      pinniTitle: "🤖 Consultoria ASI · Pinni", sendBtn: "Enviar",
+      menuHeaderTitle: "Menu HKWB", menuWpTitle: "2. Whitepaper (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Termos · Privacidade · Lei Global", closeBtn: "Fechar"
+    },
+    uk: {
+      heroTitle: "Цифрові фінанси нового покоління: співіснування людства та технологій",
+      dashTitle: "Панель особистих активів", zoomBtn: "Масштаб",
+      totalAssetLbl: "Загальні активи", piAssetLbl: "Активи Pi", liveIntLbl: "Нараховані відсотки",
+      netTitle: "Розподілена мережа (8 модулів)", testPiBtn: "🧪 Тест Test-Pi",
+      pinniTitle: "🤖 Консалтинг ASI · Pinni", sendBtn: "Надіслати",
+      menuHeaderTitle: "Меню HKWB", menuWpTitle: "2. Біла книга (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Умови · Конфіденційність · Закон", closeBtn: "Закрити"
+    },
+    ur: {
+      heroTitle: "اگلی نسل کا ڈیجیٹل فنانس جہاں انسانیت اور ٹیکنالوجی ساتھ چلتے ہیں",
+      dashTitle: "ذاتی اثاثوں کا ڈیش بورڈ", zoomBtn: "زوم",
+      totalAssetLbl: "کل تخمینی اثاثے", piAssetLbl: "Pi منسلک اثاثے", liveIntLbl: "براہ راست منافع",
+      netTitle: "تقسیم شدہ نیٹ ورک (8 ماڈیول)", testPiBtn: "🧪 Test-Pi ٹیسٹ",
+      pinniTitle: "🤖 ASI مشاورت · Pinni", sendBtn: "بھیجیں",
+      menuHeaderTitle: "HKWB مینو", menuWpTitle: "2. وائٹ پیپر (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. شرائط · رازداری · عالمی قوانین", closeBtn: "بند کریں"
+    },
+    bn: {
+      heroTitle: "পরবর্তী প্রজন্মের ডিজিটাল ফাইন্যান্স যেখানে মানবতা ও প্রযুক্তি সহাবস্থান করে",
+      dashTitle: "ব্যক্তিগত সম্পদ ড্যাশবোর্ড", zoomBtn: "জুম",
+      totalAssetLbl: "মোট আনুমানিক সম্পদ", piAssetLbl: "Pi সংযুক্ত সম্পদ", liveIntLbl: "রিয়েল-টাইম সুদ",
+      netTitle: "বিতরিত নেটওয়ার্ক (৮টি মডিউল)", testPiBtn: "🧪 Test-Pi পরীক্ষা",
+      pinniTitle: "🤖 ASI পরামর্শ · Pinni", sendBtn: "পাঠান",
+      menuHeaderTitle: "HKWB মেনু", menuWpTitle: "2. হোয়াইটপেপার (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. শর্তাবলী · গোপনীয়তা · বৈশ্বিক আইন", closeBtn: "বন্ধ করুন"
+    },
+    uz: {
+      heroTitle: "Insoniyat va texnologiya uyg‘unlashgan yangi avlod raqamli moliyasi",
+      dashTitle: "Shaxsiy aktivlar paneli", zoomBtn: "Kattalashtirish",
+      totalAssetLbl: "Jami taxminiy aktivlar", piAssetLbl: "Pi bilan bog‘langan aktivlar", liveIntLbl: "Real vaqt foizi",
+      netTitle: "Taqsimlangan tarmoq (8 modul)", testPiBtn: "🧪 Test-Pi sinovi",
+      pinniTitle: "🤖 ASI konsalting · Pinni", sendBtn: "Yuborish",
+      menuHeaderTitle: "HKWB menyusi", menuWpTitle: "2. Oq qog‘oz (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Shartlar · Maxfiylik · Global qonun", closeBtn: "Yopish"
+    },
+    yo: {
+      heroTitle: "Ìṣúná Owó Oní-nọ́ńbà tuntun níbi tí ẹ̀dá ènìyàn àti ìmọ̀-ẹ̀rọ ń gbé pọ̀",
+      dashTitle: "Pátákó Ohun-ìní Àdáni", zoomBtn: "Fẹ̀",
+      totalAssetLbl: "Àpapọ̀ Ohun-ìní", piAssetLbl: "Ohun-ìní Pi", liveIntLbl: "Èlé Lọ́wọ́lọ́wọ́",
+      netTitle: "Nẹ́tíwọ́ọ̀kì Pípín (8 Módù)", testPiBtn: "🧪 Ìdánwò Test-Pi",
+      pinniTitle: "🤖 Ìmọ̀ràn ASI · Pinni", sendBtn: "Ránṣẹ́",
+      menuHeaderTitle: "Àkójọ HKWB", menuWpTitle: "2. Ìwé Funfun (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Òfin · Àṣírí · Òfin Àgbáyé", closeBtn: "Pa"
+    },
+    "fr-CM": {
+      heroTitle: "Finance numérique nouvelle génération : humanité et technologie réunies",
+      dashTitle: "Tableau de bord des actifs", zoomBtn: "Zoom",
+      totalAssetLbl: "Actifs totaux estimés", piAssetLbl: "Actifs liés à Pi", liveIntLbl: "Intérêts en temps réel",
+      netTitle: "Réseau distribué (8 modules)", testPiBtn: "🧪 Tester avec Test-Pi",
+      pinniTitle: "🤖 Conseil ASI · Pinni", sendBtn: "Envoyer",
+      menuHeaderTitle: "Menu HKWB", menuWpTitle: "2. Livre blanc (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Conditions · Confidentialité · Lois", closeBtn: "Fermer"
+    },
+    "en-ZA": {
+      heroTitle: "Next-Gen Digital Finance Connecting Humanity and Technology",
+      dashTitle: "Personal Asset Dashboard", zoomBtn: "Zoom",
+      totalAssetLbl: "Total Estimated Assets", piAssetLbl: "Pi-Linked Assets", liveIntLbl: "Live Accrued Interest",
+      netTitle: "Distributed Network (8 Modules)", testPiBtn: "🧪 Test with Test-Pi",
+      pinniTitle: "🤖 ASI Consulting · Pinni", sendBtn: "Send",
+      menuHeaderTitle: "HKWB Menu", menuWpTitle: "2. Whitepaper (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Terms · Privacy · Global Crypto Law", closeBtn: "Close"
+    },
+    ja: {
+      heroTitle: "人類と技術が共存する次世代デジタル金融",
+      dashTitle: "個人資産ダッシュボード", zoomBtn: "拡大",
+      totalAssetLbl: "統合推定資産", piAssetLbl: "Pi連動資産", liveIntLbl: "リアルタイム利息",
+      netTitle: "分散連動網 (8モジュール)", testPiBtn: "🧪 Test-Piでテスト",
+      pinniTitle: "🤖 ASIコンサル · Pinni", sendBtn: "送信",
+      menuHeaderTitle: "HKWBメニュー", menuWpTitle: "2. ホワイトペーパー100選", menuFaqTitle: "3. FAQ 20選",
+      menuLegalTitle: "4. 規約・プライバシー・国際法規", closeBtn: "閉じる"
+    },
+    vi: {
+      heroTitle: "Tài chính số thế hệ mới nơi nhân loại và công nghệ cùng tồn tại",
+      dashTitle: "Bảng tài sản cá nhân", zoomBtn: "Phóng to",
+      totalAssetLbl: "Tổng tài sản ước tính", piAssetLbl: "Tài sản liên kết Pi", liveIntLbl: "Lãi tích lũy trực tiếp",
+      netTitle: "Mạng phân tán (8 mô-đun)", testPiBtn: "🧪 Thử với Test-Pi",
+      pinniTitle: "🤖 Tư vấn ASI · Pinni", sendBtn: "Gửi",
+      menuHeaderTitle: "Menu HKWB", menuWpTitle: "2. Sách trắng (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Điều khoản · Bảo mật · Luật toàn cầu", closeBtn: "Đóng"
+    },
+    th: {
+      heroTitle: "การเงินดิจิทัลยุคใหม่ที่มนุษยชาติและเทคโนโลยีอยู่ร่วมกัน",
+      dashTitle: "แดชบอร์ดสินทรัพย์ส่วนตัว", zoomBtn: "ขยาย",
+      totalAssetLbl: "สินทรัพย์รวมโดยประมาณ", piAssetLbl: "สินทรัพย์ที่เชื่อมโยง Pi", liveIntLbl: "ดอกเบี้ยสะสมเรียลไทม์",
+      netTitle: "เครือข่ายกระจายศูนย์ (8 โมดูล)", testPiBtn: "🧪 ทดสอบด้วย Test-Pi",
+      pinniTitle: "🤖 ที่ปรึกษา ASI · Pinni", sendBtn: "ส่ง",
+      menuHeaderTitle: "เมนู HKWB", menuWpTitle: "2. เอกสารไวท์เปเปอร์ (100)", menuFaqTitle: "3. คำถามที่พบบ่อย (20)",
+      menuLegalTitle: "4. ข้อกำหนด · ความเป็นส่วนตัว · กฎหมายโลก", closeBtn: "ปิด"
+    },
+    id: {
+      heroTitle: "Keuangan Digital Generasi Baru Tempat Kemanusiaan dan Teknologi Bersatu",
+      dashTitle: "Dasbor Aset Pribadi", zoomBtn: "Perbesar",
+      totalAssetLbl: "Total Estimasi Aset", piAssetLbl: "Aset Terhubung Pi", liveIntLbl: "Bunga Akumulasi Real-Time",
+      netTitle: "Jaringan Terdistribusi (8 Modul)", testPiBtn: "🧪 Uji dengan Test-Pi",
+      pinniTitle: "🤖 Konsultasi ASI · Pinni", sendBtn: "Kirim",
+      menuHeaderTitle: "Menu HKWB", menuWpTitle: "2. Whitepaper (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Ketentuan · Privasi · Hukum Global", closeBtn: "Tutup"
+    },
+    fr: {
+      heroTitle: "Finance numérique nouvelle génération où humanité et technologie coexistent",
+      dashTitle: "Tableau de bord des actifs", zoomBtn: "Zoom",
+      totalAssetLbl: "Actifs totaux estimés", piAssetLbl: "Actifs liés à Pi", liveIntLbl: "Intérêts en direct",
+      netTitle: "Réseau distribué (8 modules)", testPiBtn: "🧪 Tester avec Test-Pi",
+      pinniTitle: "🤖 Conseil ASI · Pinni", sendBtn: "Envoyer",
+      menuHeaderTitle: "Menu HKWB", menuWpTitle: "2. Livre blanc (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Conditions · Confidentialité · Droit", closeBtn: "Fermer"
+    },
+    de: {
+      heroTitle: "Digitale Finanzen der nächsten Generation: Menschlichkeit & Technologie",
+      dashTitle: "Persönliches Asset-Dashboard", zoomBtn: "Zoom",
+      totalAssetLbl: "Geschätztes Gesamtvermögen", piAssetLbl: "Pi-gebundene Vermögenswerte", liveIntLbl: "Echtzeit-Zinsen",
+      netTitle: "Verteiltes Netzwerk (8 Module)", testPiBtn: "🧪 Mit Test-Pi testen",
+      pinniTitle: "🤖 ASI-Beratung · Pinni", sendBtn: "Senden",
+      menuHeaderTitle: "HKWB-Menü", menuWpTitle: "2. Whitepaper (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. AGB · Datenschutz · Globales Recht", closeBtn: "Schließen"
+    },
+    ru: {
+      heroTitle: "Цифровые финансы нового поколения: союз человечества и технологий",
+      dashTitle: "Панель личных активов", zoomBtn: "Масштаб",
+      totalAssetLbl: "Оценка всех активов", piAssetLbl: "Активы Pi", liveIntLbl: "Проценты в реальном времени",
+      netTitle: "Распределённая сеть (8 модулей)", testPiBtn: "🧪 Тест Test-Pi",
+      pinniTitle: "🤖 Консалтинг ASI · Pinni", sendBtn: "Отправить",
+      menuHeaderTitle: "Меню HKWB", menuWpTitle: "2. Белая книга (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Условия · Конфиденциальность · Законы", closeBtn: "Закрыть"
+    },
+    tr: {
+      heroTitle: "İnsanlık ve Teknolojinin Birlikte Var Olduğu Yeni Nesil Dijital Finans",
+      dashTitle: "Kişisel Varlık Paneli", zoomBtn: "Yakınlaştır",
+      totalAssetLbl: "Tahmini Toplam Varlık", piAssetLbl: "Pi Bağlantılı Varlıklar", liveIntLbl: "Anlık Biriken Faiz",
+      netTitle: "Dağıtılmış Ağ (8 Modül)", testPiBtn: "🧪 Test-Pi ile Test Et",
+      pinniTitle: "🤖 ASI Danışmanlık · Pinni", sendBtn: "Gönder",
+      menuHeaderTitle: "HKWB Menüsü", menuWpTitle: "2. Teknik Rapor (100)", menuFaqTitle: "3. SSS (20)",
+      menuLegalTitle: "4. Şartlar · Gizlilik · Küresel Yasalar", closeBtn: "Kapat"
+    },
+    fa: {
+      heroTitle: "مالی دیجیتال نسل آینده که انسانیت و فناوری در آن همزیستی دارند",
+      dashTitle: "داشبورد دارایی های شخصی", zoomBtn: "بزرگ نمایی",
+      totalAssetLbl: "کل دارایی تخمینی", piAssetLbl: "دارایی های متصل به Pi", liveIntLbl: "سود لحظه ای",
+      netTitle: "شبکه توزیع شده (8 ماژول)", testPiBtn: "🧪 تست با Test-Pi",
+      pinniTitle: "🤖 مشاوره ASI · Pinni", sendBtn: "ارسال",
+      menuHeaderTitle: "منوی HKWB", menuWpTitle: "2. وایت پیپر (100)", menuFaqTitle: "3. سوالات متداول (20)",
+      menuLegalTitle: "4. قوانین · حریم خصوصی · مقررات جهانی", closeBtn: "بستن"
+    },
+    sw: {
+      heroTitle: "Fedha za Kidijitali za Kizazi Kijacho: Ubinadamu na Teknolojia",
+      dashTitle: "Dashibodi ya Mali Binafsi", zoomBtn: "Kuza",
+      totalAssetLbl: "Jumla ya Mali", piAssetLbl: "Mali za Pi", liveIntLbl: "Riba ya Moja kwa Moja",
+      netTitle: "Mtandao uliogawanywa (Moduli 8)", testPiBtn: "🧪 Jaribu na Test-Pi",
+      pinniTitle: "🤖 Ushauri wa ASI · Pinni", sendBtn: "Tuma",
+      menuHeaderTitle: "Menyu ya HKWB", menuWpTitle: "2. Waraka Mweupe (100)", menuFaqTitle: "3. Maswali (20)",
+      menuLegalTitle: "4. Masharti · Faragha · Sheria za Dunia", closeBtn: "Funga"
+    },
+    fil: {
+      heroTitle: "Susunod na Henerasyong Digital Finance para sa Sangkatauhan at Teknolohiya",
+      dashTitle: "Personal na Asset Dashboard", zoomBtn: "Zoom",
+      totalAssetLbl: "Kabuuang Tinantyang Asset", piAssetLbl: "Pi-Linked Assets", liveIntLbl: "Real-Time na Interes",
+      netTitle: "Distributed Network (8 Modules)", testPiBtn: "🧪 Subukan gamit ang Test-Pi",
+      pinniTitle: "🤖 ASI Consulting · Pinni", sendBtn: "Ipadala",
+      menuHeaderTitle: "HKWB Menu", menuWpTitle: "2. Whitepaper (100)", menuFaqTitle: "3. FAQ (20)",
+      menuLegalTitle: "4. Tuntunin · Privacy · Batas Pandaigdig", closeBtn: "Isara"
+    }
+  };
+
   const I18N_25 = {};
   LANGS_25.forEach(([code, label]) => {
-    I18N_25[code] = { ...BASE_KO, _langLabel: label };
+    I18N_25[code] = { ...BASE_KO, ...(TRANS_PACK[code] || {}), _langLabel: label };
   });
 
   let currentLang = localStorage.getItem("hkwb_lang") || "ko";
@@ -463,6 +689,7 @@
     currentLang = I18N_25[lang] ? lang : "ko";
     localStorage.setItem("hkwb_lang", currentLang);
     document.documentElement.lang = currentLang;
+    document.documentElement.dir = (currentLang === "ar" || currentLang === "ur" || currentLang === "fa") ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.getAttribute("data-i18n-placeholder")); });
     renderNodes();
@@ -543,50 +770,13 @@
           <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
         </div>
       `;
-    } else if (cfg.flow === "wallet") {
+    } else {
       document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>지갑 연동 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popVal">지갑 주소</label>
+        <div class="meta-box" style="margin-bottom:10px;"><strong>엔드포인트</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popVal">입력값</label>
         <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
         <label class="field-lbl" for="popMemo">메모</label>
         <input type="text" id="popMemo" class="input-field" placeholder="메모 (추천인 ljw2358)" />
-        <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
-          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>
-      `;
-    } else if (cfg.flow === "pay") {
-      document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>결제 승인 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popVal">주문/결제 코드</label>
-        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">결제 메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="가맹점·결제 메모" />
-        <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
-          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>
-      `;
-    } else if (cfg.flow === "claim") {
-      document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>수령 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popVal">수령 대상 (추천인 코드 또는 지갑 주소)</label>
-        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">수령 메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="수령 메모" />
-        <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
-          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>
-      `;
-    } else {
-      document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>원장 조회 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <div class="meta-box" style="margin-bottom:10px;"><strong>현재 연동 잔고</strong><span>11,778.8954 π</span></div>
-        <label class="field-lbl" for="popVal">조회 대상 주소</label>
-        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">조회 메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="조회 메모" />
         <div class="btn-row">
           <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
           <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
@@ -632,25 +822,8 @@
     liveInterestVal += gain;
     document.getElementById("liveInterestView").textContent = "₩ " + liveInterestVal.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
     const out = isLp
-      ? {
-          [t("keyMod")]: nodeId,
-          [t("keyName")]: nodeTitle(nodeId),
-          매칭비율: "1:1",
-          자산A: `${amt} ${popupMethod}`,
-          자산B: `${amt} HKWB`,
-          예상이자: `${gain} ${popupMethod}`,
-          [t("keyRef")]: "ljw2358",
-          [t("keyTime")]: new Date().toISOString()
-        }
-      : {
-          [t("keyMod")]: nodeId,
-          [t("keyName")]: nodeTitle(nodeId),
-          [t("keyVal")]: amt,
-          단위: popupMethod,
-          예상이자: `${gain} ${popupMethod}`,
-          [t("keyRef")]: "ljw2358",
-          [t("keyTime")]: new Date().toISOString()
-        };
+      ? { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), 매칭비율: "1:1", 자산A: `${amt} ${popupMethod}`, 자산B: `${amt} HKWB`, 예상이자: `${gain} ${popupMethod}`, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() }
+      : { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), [t("keyVal")]: amt, 단위: popupMethod, 예상이자: `${gain} ${popupMethod}`, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
     document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
     document.getElementById("testPiLog").innerHTML = `<strong>${nodeTitle(nodeId)}:</strong><span>${isLp ? `1:1 (${amt} ${popupMethod} + ${amt} HKWB)` : `${amt} ${popupMethod}`} (+${gain})</span>`;
   }
@@ -698,20 +871,38 @@
   function sendPinni() {
     const inp = document.getElementById("pinniInput"), q = inp.value.trim();
     if (!q) return;
-    document.getElementById("pinniBox").innerHTML = `<strong>삐니:</strong> <span>${q}</span>`;
+    document.getElementById("pinniBox").innerHTML = `<strong>삐니:</strong> <span>${q} — 백서 100선·FAQ 20선·글로벌 법령(MiCA/CLARITY)은 좌측 상단 메뉴(☰)에서 확인하실 수 있습니다.</span>`;
     inp.value = "";
   }
 
+  const WP_SECTIONS = [
+    { title: "제1장. 비전과 공익 철학 (1~17)", body: "HKWB는 인류와 기술이 공존하는 차세대 Web3 디지털 금융 허브입니다. 순이익의 60%를 공익에 환원하며(참여자 기본소득 UBI 30% + 국경없는의사회·세이브더칠드런·유엔난민기구 인도주의 구호 30%), 나머지 30~40%를 운영·준비금으로 재투자합니다." },
+    { title: "제2장. Pi Network 및 8대 분산 연동망 (18~34)", body: "지갑연결, 송금, 결제, 예치(1·2·3겹), 보상, 기본소득(UBI), LP 스테이킹(1:1 매칭), PI 수량 원장 조회 등 8대 모듈을 개별 팝업과 독립 엔드포인트로 분리하여 안정성과 투명성을 확보했습니다." },
+    { title: "제3장. 금리 모델 및 수익 배분 구조 (35~51)", body: "HK-BANK 기본 이율 대비 HKWB 예치 이율은 +2%p 상향(6개월 6~9% ~ 5년 17~25%) 적용되며, 중도 해지 시 2% 수수료가 적용됩니다. 발생 이자는 초단위 실시간 누적 및 재투자 구조로 설계되었습니다." },
+    { title: "제4장. HK-BANK · HK-NEXUS 생태계 연계 (52~68)", body: "인터넷 뱅킹(HK-BANK)으로 Web2 이용자를 유입시키고, 초경량 스마트 안경폰(HK-NEXUS, Pi 결제 10% 할인)과 HKWB Web3 금융 허브를 하나로 연결하는 통합 생태계입니다." },
+    { title: "제5장. 보안 아키텍처 및 패턴락 (69~84)", body: "기기 내 저장되는 2단계 선 긋기 패턴락, 추천인 코드(ljw2358) 기반 검증, HTTPS/SSL 통신, 최소 정보 수집 원칙으로 이용자 자산을 보호합니다." },
+    { title: "제6장. 글로벌 컴플라이언스 & 25개국어 확장 (85~100)", body: "EU MiCA, 미국 CLARITY/FIT21, 한국 가상자산이용자보호법, FATF 트래블 룰 등 각국 규제를 반영하며, 25개국어 현지화 인터페이스를 통해 전 세계 참여자에게 접근성을 제공합니다." }
+  ];
+
+  const FAQ_ITEMS = [
+    ["HKWB의 핵심 수익 배분 원칙은 무엇인가요?", "순이익의 30%는 참여자 기본소득(UBI), 30%는 인도주의 구호, 30~40%는 HK홀딩스 운영·준비금으로 배분됩니다."],
+    ["HKWB 예치 이율은 HK-BANK와 무엇이 다른가요?", "HK-BANK 기본 이율보다 모든 기간에서 +2%p 높게 적용되며, 중도 해지 시 원금의 2%가 차감됩니다."],
+    ["1·2·3겹 팝업은 어떤 모듈에 적용되나요?", "예치와 LP 스테이킹(1:1 매칭) 2개 모듈에만 1·2·3겹 구조가 적용되며, 나머지 6개 모듈은 전용 기능 화면으로 열립니다."],
+    ["기본 추천인 코드는 무엇인가요?", "모든 HKWB·HK-BANK·HK-NEXUS 서비스의 기본 추천인 코드는 ljw2358 입니다."],
+    ["MiCA·CLARITY 등 각국 법령은 어떻게 대응하나요?", "좌측 메뉴 4번 '약관 · 개인정보 · 글로벌 디지털자산 법령'에서 EU MiCA, 미국 CLARITY, 한국 가상자산이용자보호법, AML/KYC 기준을 통합 안내합니다."],
+    ["공식 문의 이메일과 채널은 어디인가요?", "support@hkwb.world 및 YouTube·TikTok @Hyekong2026 공식 채널을 이용하실 수 있습니다."]
+  ];
+
   function renderWpAndFaq() {
-    document.getElementById("accWp").innerHTML = Array.from({ length: 6 }, (_, s) => `
+    document.getElementById("accWp").innerHTML = WP_SECTIONS.map((sec, s) => `
       <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('wp_${s}')"><span>백서 섹션 #${s+1}</span><span>▼</span></button>
-        <div class="acc-body-2" id="wp_${s}">백서 100선 섹션 ${s+1}</div>
+        <button class="acc-btn-2" onclick="toggleAcc('wp_${s}')"><span>${sec.title}</span><span>▼</span></button>
+        <div class="acc-body-2 ${s === 0 ? "open" : ""}" id="wp_${s}">${sec.body}</div>
       </div>`).join("");
-    document.getElementById("accFaq").innerHTML = Array.from({ length: 4 }, (_, f) => `
+    document.getElementById("accFaq").innerHTML = FAQ_ITEMS.map((item, f) => `
       <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('faq_${f}')"><span>FAQ #${f+1}</span><span>▼</span></button>
-        <div class="acc-body-2" id="faq_${f}">UBI 30% · HK홀딩스 30% · 중도 해지 2%</div>
+        <button class="acc-btn-2" onclick="toggleAcc('faq_${f}')"><span>Q${f+1}. ${item[0]}</span><span>▼</span></button>
+        <div class="acc-body-2 ${f === 0 ? "open" : ""}" id="faq_${f}">${item[1]}</div>
       </div>`).join("");
   }
 
@@ -761,3 +952,4 @@
 </script>
 </body>
 </html>
+
