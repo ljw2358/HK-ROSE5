@@ -71,7 +71,7 @@
     .lang-select {
       padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border-gold);
       background: rgba(5, 8, 18, 0.96); color: var(--gold-1); font-size: 12px; font-weight: 700;
-      max-width: 225px;
+      max-width: 235px;
     }
 
     .btn {
@@ -333,7 +333,7 @@
 
     <section class="hero">
       <div>
-        <div class="hero-badge">⚡ 8대 분산 연동망 · +2%p 상향 금리 · 백서 100선 · FAQ 20선 · 규제·법제 통합</div>
+        <div class="hero-badge" data-i18n="heroBadge">⚡ 8대 분산 연동망 · +2%p 상향 금리 · 백서 100선 · FAQ 20선 · 규제·법제 통합</div>
         <h1 data-i18n="heroTitle">HKWB 차세대 디지털 금융 허브</h1>
         <p data-i18n="heroDesc">
           파이 네트워크(Pi) 기반 Web3 뱅킹과 Web2 HK-BANK, 스마트 안경폰 HK-NEXUS를 연결합니다.
@@ -341,7 +341,7 @@
           순이익 배분은 UBI 30% + HK 홀딩스 30% 기준으로 시뮬레이션합니다.
         </p>
         <div style="display:flex; flex-wrap:wrap; gap:8px;">
-          <button class="btn btn-gold" id="btnPiPayDemo" type="button">Pi 결제 테스트 (0.1 Pi)</button>
+          <button class="btn btn-gold" id="btnPiPayDemo" type="button" data-i18n="piPay">Pi 결제 테스트 (0.1 Pi)</button>
           <a class="btn btn-cyan" href="https://ljw2358.github.io/HK-BANK/" target="_blank" rel="noopener">HK-BANK 열기</a>
           <a class="btn btn-ghost" href="https://ljw2358.github.io/HK-NEXUS/" target="_blank" rel="noopener">HK-NEXUS 열기</a>
         </div>
@@ -364,7 +364,7 @@
         </div>
         <div class="kpi-card">
           <div class="kpi-label">언어 · 유튜브 허브</div>
-          <div class="kpi-val">60개국 / 60채널</div>
+          <div class="kpi-val" id="langStatusVal">60개국 / ko</div>
           <div class="kpi-note">RTL 자동 전환 · @Hyekong2026</div>
         </div>
       </div>
@@ -407,7 +407,6 @@
       </div>
     </section>
 
-    <!-- Legal, Privacy, AML, MiCA, CLARITY & Digital Asset Laws -->
     <div class="section-head">
       <h2>약관 · 개인정보 · AML · MiCA · CLARITY · 디지털 자산법</h2>
       <span>탭을 눌러 각 규제·법제 조항 상세 내용을 확인하세요</span>
@@ -653,22 +652,28 @@
           brandTitle: 'HKWB · Web3 Digital Banking Hub',
           piAuth: 'Pi 인증',
           patternLock: '3×3 패턴락',
+          heroBadge: '⚡ 8대 분산 연동망 · +2%p 상향 금리 · 백서 100선 · FAQ 20선 · 규제·법제 통합',
           heroTitle: 'HKWB 차세대 디지털 금융 허브',
-          heroDesc: '파이 네트워크(Pi) 기반 Web3 뱅킹과 Web2 HK-BANK, 스마트 안경폰 HK-NEXUS를 연결합니다. 변동 예치 이율은 +2.0%p 상향, 중도 해지 기준은 2% 패널티, 순이익 배분은 UBI 30% + HK 홀딩스 30% 기준으로 시뮬레이션합니다.'
+          heroDesc: '파이 네트워크(Pi) 기반 Web3 뱅킹과 Web2 HK-BANK, 스마트 안경폰 HK-NEXUS를 연결합니다. 변동 예치 이율은 +2.0%p 상향, 중도 해지 기준은 2% 패널티, 순이익 배분은 UBI 30% + HK 홀딩스 30% 기준으로 시뮬레이션합니다.',
+          piPay: 'Pi 결제 테스트 (0.1 Pi)'
         },
         en: {
           brandTitle: 'HKWB · Web3 Digital Banking Hub',
           piAuth: 'Pi Auth',
           patternLock: '3×3 Pattern',
+          heroBadge: '⚡ 8-Node Mesh · +2%p Uplift · 100 Whitepaper · 20 FAQ · Global Compliance',
           heroTitle: 'HKWB Next-Gen Digital Finance Hub',
-          heroDesc: 'Connects Pi-powered Web3 banking with HK-BANK and HK-NEXUS. Simulates +2.0%p deposit uplift, 2% early-exit penalty, and 30% UBI + 30% HK Holdings net-profit allocation.'
+          heroDesc: 'Connects Pi-powered Web3 banking with HK-BANK and HK-NEXUS. Simulates +2.0%p deposit uplift, 2% early-exit penalty, and 30% UBI + 30% HK Holdings net-profit allocation.',
+          piPay: 'Pi Payment Test (0.1 Pi)'
         },
         ar: {
           brandTitle: 'HKWB · مركز الخدمات المصرفية الرقمية Web3',
           piAuth: 'توثيق Pi',
           patternLock: 'نمط 3×3',
+          heroBadge: '⚡ 8 عقد موزعة · +2%p عائد · 100 ورقة بيضاء · 20 سؤالاً · امتثال عالمي',
           heroTitle: 'منصة HKWB للتمويل الرقمي',
-          heroDesc: 'يربط مصرفية Web3 القائمة على Pi مع HK-BANK وHK-NEXUS، مع محاكاة +2.0%p للودائع وغرامة خروج مبكر 2% وتوزيع 30% UBI و30% HK Holdings.'
+          heroDesc: 'يربط مصرفية Web3 القائمة على Pi مع HK-BANK وHK-NEXUS، مع محاكاة +2.0%p للودائع وغرامة خروج مبكر 2% وتوزيع 30% UBI و30% HK Holdings.',
+          piPay: 'اختبار دفع Pi (0.1 Pi)'
         }
       };
 
@@ -869,13 +874,14 @@
           const key = el.getAttribute('data-i18n');
           if (pack[key]) el.textContent = pack[key];
         });
+        if ($('langStatusVal')) $('langStatusVal').textContent = `60개국 / ${code}`;
       }
 
       function renderLangs() {
         const sel = $('langSelect');
         sel.innerHTML = LANGS_60.map((l) => `<option value="${l.code}" data-dir="${l.dir}">${l.label}</option>`).join('');
         const saved = localStorage.getItem('hkwb_lang_60');
-        if (saved) sel.value = saved;
+        if (saved && LANGS_60.some((l) => l.code === saved)) sel.value = saved;
         applyLangDir();
         sel.addEventListener('change', () => {
           localStorage.setItem('hkwb_lang_60', sel.value);
@@ -1126,3 +1132,4 @@
   </script>
 </body>
 </html>
+
