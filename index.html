@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>HKWB · Web3 Digital Banking & Pi Ecosystem Hub (hkwb.world)</title>
-  <meta name="description" content="HKWB(hkwb.world) Web3 디지털 뱅킹 허브 — 8대 분산 연동망, 실시간 계산기, 60개국어 RTL, 3x3 패턴락, 백서 100선, FAQ 20선, 삐니 고객센터, Pi SDK 훅." />
+  <title>HKWB · Web3 Digital Banking & Global Compliance Hub (hkwb.world)</title>
+  <meta name="description" content="HKWB(hkwb.world) Web3 디지털 뱅킹 허브 — 8대 분산 연동망, 실시간 계산기, 60개국어 RTL, 3x3 패턴락, 백서 100선, FAQ 20선, 이용약관·개인정보·AML·MiCA·CLARITY·디지털자산법, 삐니 고객센터, Pi SDK 훅." />
   <script src="https://sdk.minepi.com/pi-sdk.js"></script>
   <style>
     :root {
@@ -175,6 +175,15 @@
       font-size: 14px; font-weight: 700; text-align: center;
     }
 
+    .legal-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .legal-panel {
+      display: none; padding: 16px; border-radius: 12px;
+      background: rgba(6, 9, 20, 0.92); border: 1px solid rgba(246, 196, 83, 0.24);
+      font-size: 13px; color: var(--text-muted); white-space: pre-line;
+    }
+    .legal-panel.active { display: block; }
+    .legal-panel h3 { margin: 0 0 8px; color: var(--gold-1); font-size: 16px; }
+
     .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
     .chip {
       padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
@@ -322,7 +331,7 @@
 
     <section class="hero">
       <div>
-        <div class="hero-badge">⚡ 8대 분산 연동망 · +2%p 상향 금리 · 백서 100선 · FAQ 20선 · 삐니 ASI</div>
+        <div class="hero-badge">⚡ 8대 분산 연동망 · +2%p 상향 금리 · 백서 100선 · FAQ 20선 · 규제·법제 통합</div>
         <h1>HKWB 차세대 디지털 금융 허브</h1>
         <p>
           파이 네트워크(Pi) 기반 Web3 뱅킹과 Web2 <strong>HK-BANK</strong>, 스마트 안경폰 <strong>HK-NEXUS</strong>를 연결합니다.
@@ -396,6 +405,62 @@
       </div>
     </section>
 
+    <!-- Legal, Privacy, AML, MiCA, CLARITY & Digital Asset Laws -->
+    <div class="section-head">
+      <h2>약관 · 개인정보 · AML · MiCA · CLARITY · 디지털 자산법</h2>
+      <span>탭을 눌러 각 규제·법제 조항 전문 요약을 확인하세요</span>
+    </div>
+    <section class="card">
+      <div class="legal-tabs" id="legalTabs">
+        <button class="chip active" data-legal="terms" type="button">이용약관</button>
+        <button class="chip" data-legal="privacy" type="button">개인정보 처리방침</button>
+        <button class="chip" data-legal="aml" type="button">AML / CFT · Travel Rule</button>
+        <button class="chip" data-legal="mica" type="button">EU MiCA</button>
+        <button class="chip" data-legal="clarity" type="button">미국 CLARITY · 연방</button>
+        <button class="chip" data-legal="digital" type="button">각국 디지털 자산법</button>
+      </div>
+      <div class="legal-panel active" id="legal-terms">
+        <h3>이용약관 (Terms of Service)</h3>
+        1. 서비스 범위: HKWB(hkwb.world)는 Web3 디지털 뱅킹 시뮬레이션, 생태계 브릿지(HK-BANK, HK-NEXUS), 정보 제공을 지원합니다.
+        2. 금리·수익 고지: 기본 이율과 +2.0%p 상향 금리는 정책 및 공시에 따르며, 확정 수익을 보장하지 않습니다.
+        3. 중도 해지: 상품 약관에 따른 2% 패널티 기준이 적용될 수 있습니다.
+        4. 순이익 배분: UBI 30% + HK 홀딩스 30% 원칙을 기준으로 하며 운영·준비금은 유동 조정됩니다.
+        5. 문의: support@hkwb.world / 레퍼럴 ljw2358
+      </div>
+      <div class="legal-panel" id="legal-privacy">
+        <h3>개인정보 처리방침 (Privacy Policy · GDPR / 개인정보보호법)</h3>
+        1. 수집·이용 목적: 계정 식별, 컴플라이언스 검증, 고객 지원(support@hkwb.world) 및 서비스 품질 개선.
+        2. 온체인 비가역성: 블록체인 원장에 기록된 주소·트랜잭션은 기술적 특성상 수정·삭제가 불가합니다.
+        3. 국외 이전 및 보안: 암호화 전송(TLS), 접근 통제(RBAC), 제3자 위탁사 관리 기준을 적용합니다.
+        4. 정보주체 권리: 열람·정정·삭제·처리정지·이동권 요청은 공식 창구로 접수합니다.
+      </div>
+      <div class="legal-panel" id="legal-aml">
+        <h3>AML / CFT · Travel Rule · 제재 대응</h3>
+        1. CDD / EDD: 위험 기반 접근법(RBA)으로 고객확인 및 실질소유자(UBO) 검증을 수행합니다.
+        2. 제재 스크리닝: OFAC·UN·EU 제재 리스트 및 고위험·믹서 주소와의 연계를 차단합니다.
+        3. 보고 및 기록: 의심거래보고(STR/SAR) 내부 에스컬레이션과 법정 보존 의무를 준수합니다.
+        4. Travel Rule: 기준 금액 이상 송·수신자 정보 교환 요건을 관할권별로 적용합니다.
+      </div>
+      <div class="legal-panel" id="legal-mica">
+        <h3>EU MiCA (Markets in Crypto-Assets) 대응</h3>
+        1. 백서 공시: 표준 양식, 자산 분류(ART/EMT), 위험 경고 및 책임 고지 체계를 반영합니다.
+        2. 자산 보호: 수탁 자산 분리 보관 및 파산 도산 격리 원칙을 따릅니다.
+        3. 운영 탄력성: DORA 연계 ICT 리스크 관리, 민원 처리 및 이해상충 공개를 포함합니다.
+      </div>
+      <div class="legal-panel" id="legal-clarity">
+        <h3>미국 CLARITY · 연방 디지털 자산 규제 대응</h3>
+        1. 분류·공시: 디지털 자산의 법적 성격 검토, 탈중앙화·성숙도 공시 및 마케팅 과장 금지를 준수합니다.
+        2. 등록·지오펜싱: 연방·주 MTL/BSA 요건 검토 및 관할권별 접속 제한 정책을 운영합니다.
+        3. 감시·세무: 시장 조작 감시, 이해상충 분리, 세무 보고 지원 데이터를 정비합니다.
+      </div>
+      <div class="legal-panel" id="legal-digital">
+        <h3>각국 디지털 자산법 (APAC · MENA · UK · LATAM)</h3>
+        1. 대한민국: 특정금융정보법 및 가상자산이용자보호법 기준의 이용자 보호·공시 원칙을 반영합니다.
+        2. 일본·싱가포르·홍콩: 자금결제법, PSA, SFC/VASP 수탁 및 소매 위험 경고 요건을 매핑합니다.
+        3. UAE·영국·중남미: VARA/ADGM, FCA 금융프로모션 규정 및 현지 VASP 등록 요건을 점검합니다.
+      </div>
+    </section>
+
     <div class="section-head">
       <h2>HKWB 통합 백서 100선</h2>
       <span>6개 규제·기술·거버넌스 분야 배분 (총 100개)</span>
@@ -427,10 +492,10 @@
     </div>
     <section class="card chat-box">
       <div class="chat-log" id="chatLog">
-        <div class="msg msg-bot">혜공 형님, 삐니입니다. HKWB 금리(+2%p), 백서 100선, Pi SDK, HK-NEXUS 경로 중 무엇을 도와드릴까요?</div>
+        <div class="msg msg-bot">혜공 형님, 삐니입니다. HKWB 금리(+2%p), 백서 100선, 약관·AML·MiCA·CLARITY, Pi SDK, HK-NEXUS 경로 중 무엇을 도와드릴까요?</div>
       </div>
       <form class="chat-form" id="chatForm">
-        <input id="chatInput" type="text" placeholder="질문을 입력하세요 (예: 금리, 백서, 패턴락, 도메인)" required />
+        <input id="chatInput" type="text" placeholder="질문을 입력하세요 (예: 금리, 백서, 미카, 클라리티, 패턴락)" required />
         <button class="btn btn-gold" type="submit">전송</button>
       </form>
     </section>
@@ -739,7 +804,7 @@
         { q: 'Q16. 틱톡 채널도 연결되어 있나요?', a: '중앙 채널 박스에서 YouTube와 TikTok(@Hyekong2026)을 제공합니다.' },
         { q: 'Q17. 8대 분산 연동망은 각각 팝업이 열리나요?', a: '네, 카드 클릭 시 개별 모달 계산기가 열립니다.' },
         { q: 'Q18. 새로고침 시 언어 선택이 유지되나요?', a: 'localStorage(hkwb_lang_60)에 저장됩니다.' },
-        { q: 'Q19. 삐니 고객센터는 어떤 역할을 하나요?', a: '금리·백서·패턴락·도메인 등 핵심 안내를 즉시 제공합니다.' },
+        { q: 'Q19. 삐니 고객센터는 어떤 역할을 하나요?', a: '금리·백서·패턴락·도메인·규제 등 핵심 안내를 즉시 제공합니다.' },
         { q: 'Q20. 법률 자문을 대체하나요?', a: '아니요, 출시 전 각 관할권 법률·컴플라이언스 검토가 필요합니다.' }
       ];
 
@@ -838,6 +903,19 @@
         patternSeq = [];
         document.querySelectorAll('.pattern-dot').forEach((d) => d.classList.remove('selected'));
         $('patternSeq').textContent = '선택: 없음';
+      }
+
+      function initLegalTabs() {
+        const tabs = document.querySelectorAll('#legalTabs .chip');
+        tabs.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.legal;
+            tabs.forEach((b) => b.classList.toggle('active', b === btn));
+            document.querySelectorAll('.legal-panel').forEach((p) => {
+              p.classList.toggle('active', p.id === `legal-${target}`);
+            });
+          });
+        });
       }
 
       function renderWpFilters() {
@@ -977,6 +1055,8 @@
         let reply = 'support@hkwb.world 및 ljw2358 레퍼럴 기준으로 안내 중입니다.';
         if (q.includes('금리') || q.includes('이율')) reply = 'HKWB 변동 예치는 HK-BANK 기준 대비 +2.0%p 상향 시뮬레이션을 제공합니다.';
         else if (q.includes('백서')) reply = '백서 100선은 아키텍처·개인정보·AML·CLARITY·MiCA·글로벌 법제 6개 분야로 구성되어 있습니다.';
+        else if (q.includes('미카') || q.includes('mica')) reply = 'EU MiCA 탭에서 백서 공시, 위험 경고, 자산 분리 보관, DORA 연계를 확인하세요.';
+        else if (q.includes('클라') || q.includes('clarity')) reply = '미국 CLARITY 탭에서 분류·공시·지오펜싱·감시 요약을 확인하세요.';
         else if (q.includes('패턴')) reply = '상단 [3×3 패턴락] 버튼에서 4개 이상 연결해 인증할 수 있습니다.';
         else if (q.includes('도메인') || q.includes('pi')) reply = 'hkwb.world 루트의 validation-key.txt와 SSL 상태를 Pi Browser에서 확인하세요.';
         setTimeout(() => appendChat(reply, false), 160);
@@ -985,6 +1065,7 @@
       renderLangs();
       renderMesh();
       renderPattern();
+      initLegalTabs();
       renderWpFilters();
       renderWpGrid();
       renderYtGrid();
