@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>HK-BANK · Web2 Internet Banking & Compliance Hub</title>
-  <meta name="description" content="HK-BANK 인터넷 뱅킹 허브 — 6대 핵심 뱅킹 개별 팝업, 백서 100선, FAQ 20선, 개인정보/AML/CLARITY/MiCA 규제 대응, 60개 유튜브 허브, HKWB·HK-NEXUS 브릿지." />
+  <meta name="description" content="HK-BANK 인터넷 뱅킹 허브 — 6대 핵심 뱅킹 개별 팝업, 백서 100선, FAQ 20선, 개인정보/AML/CLARITY/MiCA 규제 대응, 60개국어 선택기, 60개 유튜브 허브, HKWB·HK-NEXUS 브릿지." />
   <style>
     :root {
       --bg-obsidian: #05070e;
@@ -67,6 +67,11 @@
     .brand-sub { font-size: 12px; color: var(--text-muted); }
 
     .topbar-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .lang-select {
+      padding: 9px 12px; border-radius: 11px; border: 1px solid var(--border-gold);
+      background: rgba(5, 8, 18, 0.94); color: var(--gold-1); font-size: 12px; font-weight: 700;
+      max-width: 210px;
+    }
 
     .btn {
       border: 1px solid var(--border-gold); border-radius: 11px; padding: 9px 14px;
@@ -300,6 +305,7 @@
         </div>
       </div>
       <div class="topbar-controls">
+        <select class="lang-select" id="langSelect" aria-label="60개국 언어 선택"></select>
         <a class="btn btn-cyan" href="https://hkwb.world" target="_blank" rel="noopener">HKWB로 이동</a>
         <a class="btn btn-gold" id="btnNexusTop" href="https://ljw2358.github.io/HK-NEXUS/" target="_blank" rel="noopener">HK-NEXUS로 이동</a>
       </div>
@@ -307,7 +313,7 @@
 
     <section class="hero">
       <div>
-        <div class="hero-badge">⚡ 6대 핵심 뱅킹 팝업 · 백서 100선 · FAQ 20선 · 60개 유튜브 허브</div>
+        <div class="hero-badge">⚡ 6대 핵심 뱅킹 팝업 · 백서 100선 · FAQ 20선 · 60개국어 · 60개 유튜브 허브</div>
         <h1>HK-BANK 통합 디지털 뱅킹</h1>
         <p>
           Web2 인터넷 뱅킹의 6대 핵심 서비스를 각각 독립된 팝업 창으로 실행하세요.
@@ -336,9 +342,9 @@
           <div class="kpi-note">6개 분야 배분 · 규제 대응</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-label">유튜브 글로벌 허브</div>
-          <div class="kpi-val">60 채널</div>
-          <div class="kpi-note">@Hyekong2026 연계</div>
+          <div class="kpi-label">언어 · 유튜브 허브</div>
+          <div class="kpi-val">60개국 / 60채널</div>
+          <div class="kpi-note">RTL 자동 전환 · @Hyekong2026</div>
         </div>
       </div>
     </section>
@@ -417,7 +423,7 @@
 
     <footer class="footer">
       <div>HK-BANK · HK홀딩스 · Referral: <strong>ljw2358</strong> · Contact: support@hkwb.world</div>
-      <div>NEXUS Path: ljw2358.github.io/HK-NEXUS/ · Whitepaper 100 · FAQ 20 · YT 60</div>
+      <div>NEXUS Path: ljw2358.github.io/HK-NEXUS/ · Whitepaper 100 · FAQ 20 · Lang 60 · YT 60</div>
     </footer>
   </div>
 
@@ -460,6 +466,69 @@
 
   <script>
     (function () {
+      const LANGS_60 = [
+        { code: 'ko', label: '01. 한국어 (KR)', dir: 'ltr' },
+        { code: 'en', label: '02. English (US)', dir: 'ltr' },
+        { code: 'zh-CN', label: '03. 中文简体 (CN)', dir: 'ltr' },
+        { code: 'zh-TW', label: '04. 中文繁體 (TW)', dir: 'ltr' },
+        { code: 'ja', label: '05. 日本語 (JP)', dir: 'ltr' },
+        { code: 'es', label: '06. Español (ES)', dir: 'ltr' },
+        { code: 'fr', label: '07. Français (FR)', dir: 'ltr' },
+        { code: 'de', label: '08. Deutsch (DE)', dir: 'ltr' },
+        { code: 'ar', label: '09. العربية (SA)', dir: 'rtl' },
+        { code: 'hi', label: '10. हिन्दी (IN)', dir: 'ltr' },
+        { code: 'pt', label: '11. Português (BR)', dir: 'ltr' },
+        { code: 'ru', label: '12. Русский (RU)', dir: 'ltr' },
+        { code: 'vi', label: '13. Tiếng Việt (VN)', dir: 'ltr' },
+        { code: 'th', label: '14. ไทย (TH)', dir: 'ltr' },
+        { code: 'id', label: '15. Bahasa Indonesia (ID)', dir: 'ltr' },
+        { code: 'ms', label: '16. Bahasa Melayu (MY)', dir: 'ltr' },
+        { code: 'tr', label: '17. Türkçe (TR)', dir: 'ltr' },
+        { code: 'it', label: '18. Italiano (IT)', dir: 'ltr' },
+        { code: 'pl', label: '19. Polski (PL)', dir: 'ltr' },
+        { code: 'nl', label: '20. Nederlands (NL)', dir: 'ltr' },
+        { code: 'fa', label: '21. فارسی (IR)', dir: 'rtl' },
+        { code: 'ur', label: '22. اردو (PK)', dir: 'rtl' },
+        { code: 'bn', label: '23. বাংলা (BD)', dir: 'ltr' },
+        { code: 'ta', label: '24. தமிழ் (IN)', dir: 'ltr' },
+        { code: 'te', label: '25. తెలుగు (IN)', dir: 'ltr' },
+        { code: 'mr', label: '26. मराठी (IN)', dir: 'ltr' },
+        { code: 'gu', label: '27. ગુજરાતી (IN)', dir: 'ltr' },
+        { code: 'kn', label: '28. ಕನ್ನಡ (IN)', dir: 'ltr' },
+        { code: 'ml', label: '29. മലയാളം (IN)', dir: 'ltr' },
+        { code: 'pa', label: '30. ਪੰਜਾਬੀ (IN)', dir: 'ltr' },
+        { code: 'uk', label: '31. Українська (UA)', dir: 'ltr' },
+        { code: 'ro', label: '32. Română (RO)', dir: 'ltr' },
+        { code: 'cs', label: '33. Čeština (CZ)', dir: 'ltr' },
+        { code: 'hu', label: '34. Magyar (HU)', dir: 'ltr' },
+        { code: 'sv', label: '35. Svenska (SE)', dir: 'ltr' },
+        { code: 'no', label: '36. Norsk (NO)', dir: 'ltr' },
+        { code: 'da', label: '37. Dansk (DK)', dir: 'ltr' },
+        { code: 'fi', label: '38. Suomi (FI)', dir: 'ltr' },
+        { code: 'el', label: '39. Ελληνικά (GR)', dir: 'ltr' },
+        { code: 'he', label: '40. עברית (IL)', dir: 'rtl' },
+        { code: 'tl', label: '41. Tagalog (PH)', dir: 'ltr' },
+        { code: 'sw', label: '42. Kiswahili (KE)', dir: 'ltr' },
+        { code: 'am', label: '43. Amharic (ET)', dir: 'ltr' },
+        { code: 'ha', label: '44. Hausa (NG)', dir: 'ltr' },
+        { code: 'yo', label: '45. Yoruba (NG)', dir: 'ltr' },
+        { code: 'ig', label: '46. Igbo (NG)', dir: 'ltr' },
+        { code: 'zu', label: '47. Zulu (ZA)', dir: 'ltr' },
+        { code: 'km', label: '48. Khmer (KH)', dir: 'ltr' },
+        { code: 'lo', label: '49. Lao (LA)', dir: 'ltr' },
+        { code: 'my', label: '50. မြန်မာ (MM)', dir: 'ltr' },
+        { code: 'mn', label: '51. Монгол (MN)', dir: 'ltr' },
+        { code: 'ka', label: '52. ქართული (GE)', dir: 'ltr' },
+        { code: 'hy', label: '53. Հայերեն (AM)', dir: 'ltr' },
+        { code: 'az', label: '54. Azərbaycan (AZ)', dir: 'ltr' },
+        { code: 'kk', label: '55. Қазақ (KZ)', dir: 'ltr' },
+        { code: 'uz', label: '56. Oʻzbek (UZ)', dir: 'ltr' },
+        { code: 'sr', label: '57. Srpski (RS)', dir: 'ltr' },
+        { code: 'hr', label: '58. Hrvatski (HR)', dir: 'ltr' },
+        { code: 'sl', label: '59. Slovenščina (SI)', dir: 'ltr' },
+        { code: 'bg', label: '60. Български (BG)', dir: 'ltr' }
+      ];
+
       const BANK_SERVICES = [
         { id: 1, code: 'BANK-01', name: '예금 · 적금', desc: 'HK-BANK 기본 이율 및 HKWB 연동 시 +2% 상향 금리 시뮬레이션', tag: 'DEPOSIT', baseRate: 0.038, hkwbRate: 0.058, note: 'HK-BANK 기본 3.8% / HKWB 연동 +2% 상향 5.8%' },
         { id: 2, code: 'BANK-02', name: '대출 · 신용평가', desc: 'KCB · NICE 신용평가 연동 금리 및 HKWB 상향 혜택 비교', tag: 'KCB / NICE', baseRate: 0.049, hkwbRate: 0.069, note: 'HK-BANK 기본 4.9% / HKWB 연동 시 우대 금리 적용' },
@@ -605,7 +674,7 @@
 
       const WP_ITEMS = [];
       WP_SECTIONS.forEach((sec, sIdx) => {
-        sec.items.forEach((text, iIdx) => {
+        sec.items.forEach((text) => {
           WP_ITEMS.push({
             num: WP_ITEMS.length + 1,
             sectionIdx: sIdx,
@@ -615,24 +684,9 @@
         });
       });
 
-      const YT_60_LABELS = [
-        '한국어 (KR)', 'English (US)', '中文简体 (CN)', '中文繁體 (TW)', '日本語 (JP)',
-        'Español (ES)', 'Français (FR)', 'Deutsch (DE)', 'العربية (SA)', 'हिन्दी (IN)',
-        'Português (BR)', 'Русский (RU)', 'Tiếng Việt (VN)', 'ไทย (TH)', 'Bahasa Indonesia (ID)',
-        'Bahasa Melayu (MY)', 'Türkçe (TR)', 'Italiano (IT)', 'Polski (PL)', 'Nederlands (NL)',
-        'فارسی (IR)', 'اردو (PK)', 'বাংলা (BD)', 'தமிழ் (IN)', 'తెలుగు (IN)',
-        'मराठी (IN)', 'ગુજરાતી (IN)', 'ಕನ್ನಡ (IN)', 'മലയാളം (IN)', 'ਪੰਜਾਬੀ (IN)',
-        'Українська (UA)', 'Română (RO)', 'Čeština (CZ)', 'Magyar (HU)', 'Svenska (SE)',
-        'Norsk (NO)', 'Dansk (DK)', 'Suomi (FI)', 'Ελληνικά (GR)', 'עברית (IL)',
-        'Tagalog (PH)', 'Kiswahili (KE)', 'Amharic (ET)', 'Hausa (NG)', 'Yoruba (NG)',
-        'Igbo (NG)', 'Zulu (ZA)', 'Khmer (KH)', 'Lao (LA)', 'မြန်မာ (MM)',
-        'Монгол (MN)', 'ქართული (GE)', 'Հայերեն (AM)', 'Azərbaycan (AZ)', 'Қазақ (KZ)',
-        'Oʻzbek (UZ)', 'Srpski (RS)', 'Hrvatski (HR)', 'Slovenščina (SI)', 'Български (BG)'
-      ];
-
-      const YT_CHANNELS_60 = YT_60_LABELS.map((label, idx) => ({
+      const YT_CHANNELS_60 = LANGS_60.map((lang, idx) => ({
         num: String(idx + 1).padStart(2, '0'),
-        label,
+        label: lang.label.replace(/^\d+\.\s*/, ''),
         url: 'https://www.youtube.com/@Hyekong2026'
       }));
 
@@ -669,6 +723,19 @@
         el.classList.add('show');
         clearTimeout(toast._t);
         toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+      }
+
+      function renderLangSelect() {
+        const sel = $('langSelect');
+        sel.innerHTML = LANGS_60.map((l) => `<option value="${l.code}" data-dir="${l.dir}">${l.label}</option>`).join('');
+        sel.addEventListener('change', () => {
+          const opt = sel.options[sel.selectedIndex];
+          const dir = opt ? opt.dataset.dir : 'ltr';
+          document.documentElement.lang = sel.value;
+          document.documentElement.dir = dir;
+          localStorage.setItem('hkwb_lang_60', sel.value);
+          toast(`언어 설정: ${opt.textContent} (${dir.toUpperCase()})`);
+        });
       }
 
       function renderBankGrid() {
@@ -813,6 +880,7 @@
         toast('전체 60개 유튜브 허브 표시');
       });
 
+      renderLangSelect();
       renderBankGrid();
       renderWpFilters();
       renderWpGrid();
