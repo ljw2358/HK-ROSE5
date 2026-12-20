@@ -388,7 +388,7 @@
 
     <div class="section-head">
       <h2 data-i18n="secTransfer">8대 분산 연동망 송금·수령 (패턴락 자동 실행)</h2>
-      <span>송금 노드와 수령 노드를 선택해 실행하면 3×3 패턴락이 자동 팝업됩니다</span>
+      <span data-i18n="subTransfer">송금 노드와 수령 노드를 선택해 실행하면 3×3 패턴락이 자동 팝업됩니다</span>
     </div>
     <section class="card">
       <div class="transfer-grid">
@@ -416,7 +416,7 @@
       <div class="calc-result" id="txPreview" style="margin-top:12px;"></div>
       <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
         <span style="font-size:12px; color:var(--accent-emerald);">✓ 송금 차감액과 수령 반영액의 비율 차이를 0.00%로 통일(공통 수수료 차감 기준)</span>
-        <button class="btn btn-gold" id="btnExecuteTransfer" type="button">송금 실행 (패턴락 자동 팝업)</button>
+        <button class="btn btn-gold" id="btnExecuteTransfer" type="button" data-i18n="btnTransfer">송금 실행 (패턴락 자동 팝업)</button>
       </div>
       <div class="ledger-log" id="ledgerLog">
         <div class="ledger-row"><span>원장 대기 중 — 송금 실행 시 패턴락 인증 후 기록됩니다.</span><span>기준: 동일 비율</span></div>
@@ -425,12 +425,12 @@
 
     <div class="section-head">
       <h2 data-i18n="secMesh">8대 분산 연동망 (개별 팝업·계산기)</h2>
-      <span>각 노드를 클릭하면 전용 시뮬레이션 팝업이 열립니다</span>
+      <span data-i18n="subMesh">각 노드를 클릭하면 전용 시뮬레이션 팝업이 열립니다</span>
     </div>
     <section class="mesh-grid" id="meshGrid"></section>
 
     <div class="section-head">
-      <h2>생태계 통합 브릿지</h2>
+      <h2 data-i18n="secBridge">생태계 통합 브릿지</h2>
       <span>ljw2358 공식 경로 고정</span>
     </div>
     <section class="card">
@@ -558,7 +558,7 @@
     </section>
 
     <div class="section-head">
-      <h2>삐니 (ASI) 고객센터</h2>
+      <h2 data-i18n="secChat">삐니 (ASI) 고객센터</h2>
       <span>HKWB · Pi SDK · 규제 · 브릿지 안내</span>
     </div>
     <section class="card chat-box">
@@ -572,7 +572,7 @@
     </section>
 
     <div class="section-head">
-      <h2>FAQ 20선</h2>
+      <h2 data-i18n="secFaq">FAQ 20선</h2>
       <span>아코디언을 눌러 상세 답변 확인</span>
     </div>
     <section id="faqList"></section>
@@ -711,9 +711,15 @@
           heroDesc: '파이 네트워크(Pi) 기반 Web3 뱅킹과 Web2 HK-BANK, 스마트 안경폰 HK-NEXUS를 연결합니다. 8대 분산 연동망 간 송금·수령은 동일 수수료/동일 금리 원장으로 차이 없이 계산되며, 송금 실행 시 3×3 패턴락 팝업이 자동으로 열립니다.',
           piPay: 'Pi 결제 테스트 (0.1 Pi)',
           secTransfer: '8대 분산 연동망 송금·수령 (패턴락 자동 실행)',
+          subTransfer: '송금 노드와 수령 노드를 선택해 실행하면 3×3 패턴락이 자동 팝업됩니다',
+          btnTransfer: '송금 실행 (패턴락 자동 팝업)',
           secMesh: '8대 분산 연동망 (개별 팝업·계산기)',
+          subMesh: '각 노드를 클릭하면 전용 시뮬레이션 팝업이 열립니다',
+          secBridge: '생태계 통합 브릿지',
           secLegal: '약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 디지털 자산법',
-          secWp: 'HKWB 통합 백서 100선'
+          secWp: 'HKWB 통합 백서 100선',
+          secChat: '삐니 (ASI) 고객센터',
+          secFaq: 'FAQ 20선'
         },
         en: {
           brandTitle: 'HKWB · Web3 Digital Banking Hub',
@@ -724,9 +730,15 @@
           heroDesc: 'Connects Pi Web3 banking with HK-BANK and HK-NEXUS. Mesh transfers apply identical fee ratios with zero node spread, and automatically trigger the 3×3 pattern lock modal.',
           piPay: 'Pi Payment Test (0.1 Pi)',
           secTransfer: '8-Node Mesh Transfer (Auto Pattern Lock)',
+          subTransfer: 'Select sender and receiver nodes to auto-launch 3×3 pattern lock',
+          btnTransfer: 'Execute Transfer (Auto Pattern Lock)',
           secMesh: '8 Distributed Mesh Nodes',
+          subMesh: 'Click any node to open its dedicated calculator popup',
+          secBridge: 'Ecosystem Bridge',
           secLegal: 'Terms · Privacy · AML/KYC · MiCA · CLARITY · Digital Asset Laws',
-          secWp: 'HKWB 100-Item Whitepaper'
+          secWp: 'HKWB 100-Item Whitepaper',
+          secChat: 'Bini (ASI) Support',
+          secFaq: 'FAQ 20'
         },
         ar: {
           brandTitle: 'HKWB · مركز الخدمات المصرفية الرقمية Web3',
@@ -737,9 +749,15 @@
           heroDesc: 'يربط مصرفية Web3 القائمة على Pi مع HK-BANK وHK-NEXUS، مع تطبيق نفس نسبة الرسوم دون فروق بين العقد وفتح قفل النمط 3×3 تلقائياً عند التحويل.',
           piPay: 'اختبار دفع Pi (0.1 Pi)',
           secTransfer: 'تحويل واستلام العقد الثماني (قفل نمط تلقائي)',
+          subTransfer: 'اختر العقدة المرسلة والمستلمة لفتح قفل النمط تلقائياً',
+          btnTransfer: 'تنفيذ التحويل (قفل نمط تلقائي)',
           secMesh: 'العقد الموزعة الثماني',
+          subMesh: 'انقر على أي عقدة لفتح حاسبة المحاكاة',
+          secBridge: 'جسر النظام البيئي',
           secLegal: 'الشروط · الخصوصية · AML/KYC · MiCA · CLARITY · قوانين الأصول الرقمية',
-          secWp: 'الورقة البيضاء لـ HKWB (100 بند)'
+          secWp: 'الورقة البيضاء لـ HKWB (100 بند)',
+          secChat: 'دعم بيني (ASI)',
+          secFaq: 'الأسئلة الشائعة (20)'
         }
       };
 
@@ -758,9 +776,15 @@
             heroDesc: `Unified Pi Web3, HK-BANK & HK-NEXUS hub. Zero-spread mesh transfers with automatic 3×3 pattern lock. Active locale: ${langName}.`,
             piPay: 'Pi Pay (0.1 Pi)',
             secTransfer: `8-Node Transfer · ${langName}`,
+            subTransfer: `Auto 3×3 pattern lock on transfer (${langName})`,
+            btnTransfer: `Transfer · ${langName}`,
             secMesh: `8 Mesh Nodes · ${langName}`,
+            subMesh: `Click any node popup (${langName})`,
+            secBridge: `Ecosystem Bridge · ${langName}`,
             secLegal: `Terms · Privacy · AML/KYC · MiCA · CLARITY · ${langName}`,
-            secWp: `Whitepaper 100 · ${langName}`
+            secWp: `Whitepaper 100 · ${langName}`,
+            secChat: `Bini Support · ${langName}`,
+            secFaq: `FAQ 20 · ${langName}`
           };
         }
       });
