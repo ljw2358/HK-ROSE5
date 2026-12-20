@@ -3,126 +3,62 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover" />
-<title>HKWB · HK 그룹 디지털 금융 허브 (2000+ Line Edition)</title>
+<title>HKWB · HK 그룹 디지털 금융 허브</title>
 <script src="https://sdk.minepi.com/pi-sdk.js"></script>
 <script>if (window.Pi && Pi.init) Pi.init({ version: "2.0", sandbox: true });</script>
 <style>
   :root {
-    --bg-top: #070b1e;
-    --bg-mid: #161036;
-    --bg-bot: #050814;
-    --card-bg: rgba(18, 24, 56, 0.92);
-    --card-soft: rgba(29, 24, 68, 0.86);
-    --line-gold: rgba(255, 212, 94, 0.36);
-    --line-soft: rgba(255, 255, 255, 0.12);
-    --gold: #ffd45e;
-    --gold-deep: #f59e0b;
-    --purple: #8b5cf6;
-    --cyan: #5eead4;
-    --green: #34d399;
-    --purple-btn: #7c3aed;
-    --blue-btn: #2563eb;
-    --emerald-btn: #059669;
-    --text: #f8fafc;
-    --sub: #cbd5e1;
-    --muted: #94a3b8;
-    --r-lg: 18px;
-    --r-md: 12px;
-    --r-sm: 8px;
+    --bg-top: #070b1e; --bg-mid: #161036; --bg-bot: #050814;
+    --card-bg: rgba(18, 24, 56, 0.92); --card-soft: rgba(29, 24, 68, 0.86);
+    --line-gold: rgba(255, 212, 94, 0.36); --line-soft: rgba(255, 255, 255, 0.12);
+    --gold: #ffd45e; --gold-deep: #f59e0b; --cyan: #5eead4; --green: #34d399;
+    --purple-btn: #7c3aed; --blue-btn: #2563eb; --emerald-btn: #059669;
+    --text: #f8fafc; --sub: #cbd5e1; --muted: #94a3b8;
+    --r-lg: 18px; --r-md: 12px; --r-sm: 8px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
     min-height: 100vh;
     background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bot) 100%);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
-    line-height: 1.5;
-    overflow-x: hidden;
+    color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", "Noto Sans Arabic", sans-serif;
+    line-height: 1.5; overflow-x: hidden;
   }
   .wrap { max-width: 1140px; margin: 0 auto; padding: 12px 14px 128px 14px; }
   .wrap.zoomed { zoom: 1.12; }
   .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 10px 12px;
-    margin-bottom: 14px;
-    border-radius: var(--r-lg);
-    background: rgba(8, 12, 28, 0.94);
-    backdrop-filter: blur(12px);
-    border: 1px solid var(--line-gold);
+    position: sticky; top: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 12px; margin-bottom: 14px; border-radius: var(--r-lg);
+    background: rgba(8, 12, 28, 0.94); backdrop-filter: blur(12px); border: 1px solid var(--line-gold);
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
   .hamburger-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    border: 1px solid var(--line-gold);
-    background: rgba(34, 24, 72, 0.92);
-    color: var(--gold);
-    font-size: 20px;
-    font-weight: 800;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line-gold);
+    background: rgba(34, 24, 72, 0.92); color: var(--gold); font-size: 20px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
   }
   .brand-hk { font-size: 18px; font-weight: 900; letter-spacing: 0.04em; color: var(--gold); white-space: nowrap; }
   .lang-select {
-    max-width: 245px;
-    padding: 8px 10px;
-    border-radius: 12px;
-    border: 1px solid var(--line-gold);
-    background: #141b3d;
-    color: var(--text);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
+    max-width: 245px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line-gold);
+    background: #141b3d; color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer;
   }
   .card {
-    background: var(--card-bg);
-    border: 1px solid var(--line-gold);
-    border-radius: var(--r-lg);
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    background: var(--card-bg); border: 1px solid var(--line-gold); border-radius: var(--r-lg);
+    padding: 16px; margin-bottom: 14px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
   }
   .hero-title { font-size: 22px; font-weight: 900; line-height: 1.3; margin-bottom: 12px; color: var(--text); }
   .meta-box {
-    background: rgba(10, 15, 36, 0.82);
-    border: 1px solid var(--line-soft);
-    border-radius: var(--r-md);
-    padding: 12px 14px;
-    font-size: 12px;
-    color: var(--sub);
+    background: rgba(10, 15, 36, 0.82); border: 1px solid var(--line-soft);
+    border-radius: var(--r-md); padding: 12px 14px; font-size: 12px; color: var(--sub);
   }
   .meta-box strong { display: block; color: var(--gold); font-size: 13px; margin-bottom: 4px; }
   .sec-title {
-    font-size: 17px;
-    font-weight: 900;
-    color: var(--text);
-    margin-bottom: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
+    font-size: 17px; font-weight: 900; color: var(--text); margin-bottom: 10px;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
   .banner-strip {
-    background: var(--card-soft);
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    border-radius: var(--r-md);
-    padding: 10px 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #e9d5ff;
-    text-align: center;
-    margin-bottom: 12px;
+    background: var(--card-soft); border: 1px solid rgba(167, 139, 250, 0.35);
+    border-radius: var(--r-md); padding: 10px 12px; font-size: 12px; font-weight: 700;
+    color: #e9d5ff; text-align: center; margin-bottom: 12px;
   }
   .asset-row-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 720px) { .asset-row-3 { grid-template-columns: 1fr; } }
@@ -131,43 +67,24 @@
   .asset-num { font-size: 21px; font-weight: 900; color: var(--text); word-break: break-word; }
   .asset-num.green { color: var(--green); }
   .asset-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
   .net-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
   @media (max-width: 760px) { .net-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .net-tile {
-    background: rgba(12, 18, 44, 0.92);
-    border: 1px solid var(--line-soft);
-    border-radius: var(--r-md);
-    padding: 14px 8px;
-    text-align: center;
-    cursor: pointer;
-    transition: all 0.16s ease;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 100px;
+    background: rgba(12, 18, 44, 0.92); border: 1px solid var(--line-soft); border-radius: var(--r-md);
+    padding: 14px 8px; text-align: center; cursor: pointer; transition: all 0.16s ease;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 100px;
   }
   .net-tile:hover, .net-tile.active {
-    border-color: var(--gold);
-    background: rgba(45, 31, 90, 0.94);
-    box-shadow: 0 0 16px rgba(255, 212, 94, 0.22);
+    border-color: var(--gold); background: rgba(45, 31, 90, 0.94); box-shadow: 0 0 16px rgba(255, 212, 94, 0.22);
   }
   .net-icon {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    font-weight: 900;
-    background: rgba(255, 212, 94, 0.14);
-    color: var(--gold);
-    border: 1px solid rgba(255, 212, 94, 0.3);
+    width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900; background: rgba(255, 212, 94, 0.14); color: var(--gold); border: 1px solid rgba(255, 212, 94, 0.3);
   }
   .net-name { font-size: 14px; font-weight: 800; color: var(--text); }
   .net-desc { font-size: 11px; color: var(--muted); }
+
   .onion-card { background: rgba(11, 17, 42, 0.9); border: 1px solid rgba(255, 212, 94, 0.28); border-radius: var(--r-md); padding: 14px; margin-bottom: 12px; }
   .onion-head { font-size: 14px; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
   .asset-method-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
@@ -182,19 +99,10 @@
   .btn-gold { padding: 12px 14px; border-radius: var(--r-md); border: none; background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #090d1a; font-size: 13px; font-weight: 900; cursor: pointer; }
   .btn-dark { padding: 12px 14px; border-radius: var(--r-md); border: 1px solid var(--line-soft); background: #1a2246; color: var(--text); font-size: 13px; font-weight: 800; cursor: pointer; }
   .btn-chip {
-    padding: 7px 11px;
-    border-radius: 999px;
-    border: 1px solid var(--line-gold);
-    background: rgba(31, 23, 66, 0.92);
-    color: var(--gold);
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
+    padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line-gold); background: rgba(31, 23, 66, 0.92);
+    color: var(--gold); font-size: 12px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
   }
+
   .half-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   @media (max-width: 640px) { .half-split { grid-template-columns: 1fr; } }
   .half-box { background: rgba(10, 16, 38, 0.92); border: 1px solid var(--line-gold); border-radius: var(--r-md); padding: 14px; text-align: center; }
@@ -203,83 +111,60 @@
   .pattern-dots-layer { position: relative; z-index: 2; width: 100%; height: 100%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); align-items: center; justify-items: center; }
   .dot-node { width: 18px; height: 18px; border-radius: 50%; background: rgba(255, 212, 94, 0.35); border: 2px solid var(--gold); cursor: pointer; transition: transform 0.12s ease, background 0.12s ease; }
   .dot-node.active { background: var(--gold); transform: scale(1.25); box-shadow: 0 0 10px var(--gold); }
+
   .backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); z-index: 70; display: none; }
   .backdrop.open { display: block; }
-  .drawer { position: fixed; top: 0; left: -100%; width: min(468px, 94vw); height: 100vh; background: #0a1028; border-right: 1px solid var(--line-gold); z-index: 80; overflow-y: auto; padding: 16px; transition: left 0.22s ease; }
+  .drawer { position: fixed; top: 0; left: -100%; width: min(500px, 95vw); height: 100vh; background: #0a1028; border-right: 1px solid var(--line-gold); z-index: 80; overflow-y: auto; padding: 16px; transition: left 0.22s ease; }
   .drawer.open { left: 0; }
+  html[dir="rtl"] .drawer { left: auto; right: -100%; border-right: none; border-left: 1px solid var(--line-gold); transition: right 0.22s ease; }
+  html[dir="rtl"] .drawer.open { right: 0; }
   .acc-layer-1 { border: 1px solid var(--line-gold); border-radius: var(--r-md); margin-bottom: 10px; background: rgba(18, 26, 58, 0.88); overflow: hidden; }
   .acc-btn-1 { width: 100%; padding: 12px 14px; background: rgba(34, 24, 72, 0.9); border: none; color: var(--gold); font-size: 13px; font-weight: 900; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-  .acc-body-1 { display: none; padding: 10px 12px; font-size: 12px; color: var(--sub); }
+  .acc-body-1 { display: none; padding: 10px 12px; font-size: 12px; color: var(--sub); max-height: 440px; overflow-y: auto; }
   .acc-body-1.open { display: block; }
   .acc-layer-2 { border: 1px solid var(--line-soft); border-radius: var(--r-sm); margin-bottom: 8px; background: rgba(9, 14, 34, 0.88); }
   .acc-btn-2 { width: 100%; padding: 9px 11px; background: transparent; border: none; color: var(--cyan); font-size: 12px; font-weight: 800; text-align: left; cursor: pointer; display: flex; justify-content: space-between; }
   .acc-body-2 { display: none; padding: 8px 11px 11px 11px; border-top: 1px solid rgba(255, 255, 255, 0.06); font-size: 12px; color: var(--sub); }
   .acc-body-2.open { display: block; }
+  .wp-item { padding: 4px 0; border-bottom: 1px dashed rgba(255,255,255,0.08); font-size: 11px; }
+  .legal-list { padding-left: 16px; margin-top: 4px; }
+  .legal-list li { margin-bottom: 4px; }
   table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 6px; }
   th, td { border: 1px solid var(--line-soft); padding: 6px 4px; text-align: center; }
   th { background: rgba(255, 212, 94, 0.16); color: var(--gold); }
+
   .eco-bar {
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    z-index: 2147483647 !important;
-    display: grid !important;
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 8px;
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
-    background: rgba(6, 10, 24, 0.98) !important;
-    backdrop-filter: blur(12px);
-    border-top: 1px solid var(--line-gold);
-    visibility: visible !important;
-    opacity: 1 !important;
+    position: fixed !important; left: 0 !important; right: 0 !important; bottom: 0 !important;
+    z-index: 2147483647 !important; display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)) 10px;
+    background: rgba(6, 10, 24, 0.98) !important; backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line-gold); visibility: visible !important; opacity: 1 !important;
   }
   .eco-btn { padding: 11px 6px; border-radius: 12px; text-decoration: none; color: #ffffff; font-size: 12px; font-weight: 900; text-align: center; display: flex; align-items: center; justify-content: center; }
   .eco-btn.hkwb { background: var(--blue-btn); }
   .eco-btn.bank { background: var(--emerald-btn); }
   .eco-btn.nexus { background: var(--purple-btn); }
+
   .node-popup-backdrop {
-    position: fixed;
-    inset: 0;
-    z-index: 120;
-    background: rgba(2, 6, 18, 0.78);
-    backdrop-filter: blur(5px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    padding: 14px;
+    position: fixed; inset: 0; z-index: 120; background: rgba(2, 6, 18, 0.78); backdrop-filter: blur(5px);
+    display: none; align-items: center; justify-content: center; padding: 14px;
   }
   .node-popup-backdrop.open { display: flex; }
+  .auth-backdrop { z-index: 200; }
   .node-popup-win {
-    width: min(580px, 96vw);
-    max-height: 88vh;
-    overflow-y: auto;
-    background: #0c1330;
-    border: 1px solid var(--gold);
-    border-radius: var(--r-lg);
-    padding: 16px;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    width: min(580px, 96vw); max-height: 88vh; overflow-y: auto;
+    background: #0c1330; border: 1px solid var(--gold); border-radius: var(--r-lg);
+    padding: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
   }
   .node-popup-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-bottom: 10px;
-    margin-bottom: 12px;
-    border-bottom: 1px solid var(--line-soft);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--line-soft);
   }
   .node-popup-title { font-size: 16px; font-weight: 900; color: var(--gold); }
   .node-popup-log {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: var(--r-sm);
-    background: #060b1d;
-    border: 1px solid var(--line-soft);
-    font-size: 12px;
-    color: var(--cyan);
-    white-space: pre-wrap;
-    word-break: break-word;
+    margin-top: 10px; padding: 10px 12px; border-radius: var(--r-sm);
+    background: #060b1d; border: 1px solid var(--line-soft);
+    font-size: 12px; color: var(--cyan); white-space: pre-wrap; word-break: break-word;
   }
 </style>
 </head>
@@ -298,24 +183,20 @@
 
   <div class="acc-layer-1">
     <button class="acc-btn-1" onclick="toggleAcc('accRates')">
-      <span data-i18n="menuRatesTitle">1. 기간별 예치 이율표 (HK-BANK 기본 · HKWB +2% · 중도 2%)</span>
-      <span>▼</span>
+      <span data-i18n="menuRatesTitle">1. 기간별 예치 이율표 (HK-BANK 기본 · HKWB +2% · 중도 2%)</span><span>▼</span>
     </button>
     <div class="acc-body-1 open" id="accRates">
       <div class="acc-layer-2">
         <button class="acc-btn-2" onclick="toggleAcc('subRateTable')">
-          <span data-i18n="subRateTableBtn">기간별 금리 비교표 (HK-BANK 기본 구상 vs HKWB +2% 상향)</span>
-          <span>▼</span>
+          <span data-i18n="subRateTableBtn">기간별 금리 비교표 (HK-BANK 기본 구상 vs HKWB +2% 상향)</span><span>▼</span>
         </button>
         <div class="acc-body-2 open" id="subRateTable">
           <p data-i18n="rateDesc">HK-BANK 기본 이율 대비 HKWB +2% 상향, 중도 해지 2% 적용.</p>
           <table>
             <thead>
               <tr>
-                <th data-i18n="thPeriod">기간</th>
-                <th data-i18n="thBank">HK-BANK</th>
-                <th data-i18n="thHkwb">HKWB +2%</th>
-                <th data-i18n="thEarly">중도</th>
+                <th data-i18n="thPeriod">기간</th><th data-i18n="thBank">HK-BANK</th>
+                <th data-i18n="thHkwb">HKWB +2%</th><th data-i18n="thEarly">중도</th>
               </tr>
             </thead>
             <tbody>
@@ -335,24 +216,71 @@
     <button class="acc-btn-1" onclick="toggleAcc('accWp')"><span data-i18n="menuWpTitle">2. 백서 100선</span><span>▼</span></button>
     <div class="acc-body-1" id="accWp"></div>
   </div>
+
   <div class="acc-layer-1">
     <button class="acc-btn-1" onclick="toggleAcc('accFaq')"><span data-i18n="menuFaqTitle">3. FAQ 20선</span><span>▼</span></button>
     <div class="acc-body-1" id="accFaq"></div>
   </div>
+
   <div class="acc-layer-1">
-    <button class="acc-btn-1" onclick="toggleAcc('accLegal')"><span data-i18n="menuLegalTitle">4. 약관 · 개인정보 · AML/KYC</span><span>▼</span></button>
+    <button class="acc-btn-1" onclick="toggleAcc('accLegal')"><span data-i18n="menuLegalTitle">4. 약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 주요국 자산법</span><span>▼</span></button>
     <div class="acc-body-1" id="accLegal">
       <div class="acc-layer-2">
         <button class="acc-btn-2" onclick="toggleAcc('legalTerms')"><span data-i18n="legalTermsBtn">이용약관</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalTerms"><p data-i18n="legalTermsBody1">추천인 기본값 ljw2358 기준 이용약관.</p></div>
+        <div class="acc-body-2 open" id="legalTerms">
+          <ul class="legal-list">
+            <li data-i18n="legalTerms1">추천인 기본값 ljw2358 적용 및 계정·지갑 책임 원칙.</li>
+            <li data-i18n="legalTerms2">순이익 배분: UBI 30% · HK홀딩스 30% · 배당 즉시 재투자 · 부실 재배치.</li>
+            <li data-i18n="legalTerms3">예치·LP 스테이킹 1·2·3겹 구조, LP 1:1 매칭, 중도 해지 2% 수수료.</li>
+            <li data-i18n="legalTerms4">8대 연동망 승인 시 패턴 인증(최초 2회 등록, 이후 1회 인증) 필수.</li>
+          </ul>
+        </div>
       </div>
       <div class="acc-layer-2">
         <button class="acc-btn-2" onclick="toggleAcc('legalPrivacy')"><span data-i18n="legalPrivacyBtn">개인정보 처리방침</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalPrivacy"><p data-i18n="legalPrivacyBody1">최소 정보 수집 및 보호.</p></div>
+        <div class="acc-body-2 open" id="legalPrivacy">
+          <ul class="legal-list">
+            <li data-i18n="legalPrivacy1">최소 정보 수집 및 목적 외 이용 금지.</li>
+            <li data-i18n="legalPrivacy2">패턴 잠금 시퀀스 로컬 저장·검증 및 전송 구간 TLS 암호화.</li>
+            <li data-i18n="legalPrivacy3">열람·정정·삭제·처리정지 권리 보장 (support@hkwb.world).</li>
+          </ul>
+        </div>
       </div>
       <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('legalAml')"><span data-i18n="legalAmlBtn">AML / KYC · MiCA · CLARITY</span><span>▼</span></button>
-        <div class="acc-body-2" id="legalAml"><p data-i18n="legalAmlBody1">글로벌 법령 준수.</p></div>
+        <button class="acc-btn-2" onclick="toggleAcc('legalAml')"><span data-i18n="legalAmlBtn">AML / KYC · 트래블룰</span><span>▼</span></button>
+        <div class="acc-body-2" id="legalAml">
+          <ul class="legal-list">
+            <li data-i18n="legalAml1">고객확인(KYC/CDD/EDD) 및 고위험 관할 스크리닝.</li>
+            <li data-i18n="legalAml2">FATF 트래블룰 송·수신자 식별 정보 검증 및 의심거래(STR) 보고 체계.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-layer-2">
+        <button class="acc-btn-2" onclick="toggleAcc('legalMica')"><span data-i18n="legalMicaBtn">EU MiCA (암호자산시장법) 통과 요건</span><span>▼</span></button>
+        <div class="acc-body-2" id="legalMica">
+          <ul class="legal-list">
+            <li data-i18n="legalMica1">CASP 인가·자기자본 요건 충족 및 백서 공시 의무 이행.</li>
+            <li data-i18n="legalMica2">고객 자산 분리보관 및 시장조작 방지·감사 로그.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-layer-2">
+        <button class="acc-btn-2" onclick="toggleAcc('legalClarity')"><span data-i18n="legalClarityBtn">미국 CLARITY · 디지털 자산 규제 대응</span><span>▼</span></button>
+        <div class="acc-body-2" id="legalClarity">
+          <ul class="legal-list">
+            <li data-i18n="legalClarity1">디지털 상품·결제 토큰 분류 기준 및 공시·수탁 요건 정합성 확보.</li>
+            <li data-i18n="legalClarity2">제재 리스트 필터링 및 감사 가능한 원장 기록 유지.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="acc-layer-2">
+        <button class="acc-btn-2" onclick="toggleAcc('legalGlobal')"><span data-i18n="legalGlobalBtn">주요국 자산법 통과 체크리스트</span><span>▼</span></button>
+        <div class="acc-body-2" id="legalGlobal">
+          <ul class="legal-list">
+            <li data-i18n="legalGlobal1">대한민국: 가상자산이용자보호법·특금법 실명·예치금 보호 기준.</li>
+            <li data-i18n="legalGlobal2">일본·싱가포르·영국·UAE: 관할별 라이선스·지오펜싱 게이트.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -417,14 +345,14 @@
     <div class="net-grid" id="netGrid"></div>
     <div class="meta-box" id="testPiLog" style="margin-top:12px;">
       <strong data-i18n="testPiStatusLbl">테스트 파이(Test-Pi) 연동망 상태:</strong>
-      <span data-i18n="testPiStatusMsg">대기 중 — 예치·LP 스테이킹만 1·2·3겹 팝업으로 연결됩니다.</span>
+      <span data-i18n="testPiStatusMsg">대기 중 — 8대 모듈 승인 시 패턴 잠금(최초 2회 등록, 이후 1회 인증)이 동작합니다.</span>
     </div>
   </section>
 
   <section class="card">
     <div class="sec-title"><span data-i18n="pinniTitle">🤖 ASI 컨설팅 · 삐니</span></div>
     <div class="meta-box" id="pinniBox" style="margin-bottom:10px;" data-i18n="pinniWelcome">
-      삐니: 예치·LP 스테이킹만 1·2·3겹 팝업(LP 1:1 매칭)이고, 나머지 6개 모듈은 전용 기능으로 분리되어 있습니다.
+      삐니: 예치·LP 스테이킹만 1·2·3겹 팝업(LP 1:1 매칭)이고, 8대 모듈 승인 시 패턴 인증이 연결됩니다.
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
       <input type="text" id="pinniInput" class="input-field" style="margin-bottom:0; flex:1 1 220px;" placeholder="삐니에게 문의할 내용을 입력하세요" data-i18n-placeholder="pinniPlaceholder" />
@@ -438,7 +366,7 @@
   </section>
 
   <section class="card" id="bottomSecurityArea">
-    <div class="sec-title"><span data-i18n="bottomSecTitle">하단 보안 영역 · QR 코드 & 2단계 선 긋기 패턴 잠금</span></div>
+    <div class="sec-title"><span data-i18n="bottomSecTitle">하단 보안 영역 · QR 코드 &amp; 패턴 잠금 (최초 2회 · 이후 1회)</span></div>
     <div class="half-split">
       <div class="half-box">
         <div style="font-size:13px; font-weight:900; color:var(--cyan); margin-bottom:6px;" data-i18n="qrBoxTitle">📱 HKWB QR 코드</div>
@@ -453,7 +381,7 @@
         <div style="font-size:11px; color:var(--sub); margin-top:8px;">support@hkwb.world</div>
       </div>
       <div class="half-box">
-        <div style="font-size:13px; font-weight:900; color:var(--gold); margin-bottom:4px;" data-i18n="patBoxTitle">🔒 패턴 보안 잠금 (2단계 선 긋기)</div>
+        <div style="font-size:13px; font-weight:900; color:var(--gold); margin-bottom:4px;" data-i18n="patBoxTitle">🔒 패턴 보안 잠금 (선 긋기)</div>
         <div style="font-size:11px; color:var(--cyan); margin-bottom:6px;" id="patternStepBadge" data-i18n="patStep1">1단계: 새 패턴을 선으로 이어 그리세요</div>
         <div class="pattern-canvas-wrap" id="patternWrap">
           <svg class="pattern-svg" id="patternSvg" viewBox="0 0 192 192">
@@ -485,6 +413,27 @@
   </div>
 </div>
 
+<div class="node-popup-backdrop auth-backdrop" id="authPatternBackdrop" onclick="if(event.target===this)cancelAuthPattern()">
+  <div class="node-popup-win" role="dialog" aria-modal="true" style="max-width:360px; text-align:center;">
+    <div class="node-popup-head">
+      <div class="node-popup-title" id="authPatternTitle" data-i18n="authTitle">🔒 승인 패턴 인증</div>
+      <button type="button" class="btn-dark" style="padding:6px 10px;" onclick="cancelAuthPattern()">✕</button>
+    </div>
+    <div style="font-size:12px; color:var(--cyan); margin-bottom:8px;" id="authPatternBadge">최초 등록: 1/2회 패턴을 그리세요</div>
+    <div class="pattern-canvas-wrap" id="authPatternWrap">
+      <svg class="pattern-svg" viewBox="0 0 192 192">
+        <polyline id="authPolyline" fill="none" stroke="#5eead4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" points="" />
+      </svg>
+      <div class="pattern-dots-layer" id="authDotsLayer"></div>
+    </div>
+    <div style="font-size:11px; color:var(--sub); min-height:18px;" id="authPatternMsg" data-i18n="authHint">3개 이상 연결하면 즉시 판정합니다.</div>
+    <div style="display:flex; gap:8px; justify-content:center; margin-top:10px;">
+      <button type="button" class="btn-chip" onclick="resetAuthStroke()" data-i18n="resetLineBtn">선 초기화</button>
+      <button type="button" class="btn-chip" onclick="fullResetPattern();syncAuthBadge();" data-i18n="resetAllBtn">전체 재설정</button>
+    </div>
+  </div>
+</div>
+
 <nav class="eco-bar" aria-label="생태계 이동">
   <a href="https://hkwb.world" target="_blank" rel="noopener noreferrer" class="eco-btn hkwb">HKWB</a>
   <a href="https://ljw2358.github.io/HK-BANK" target="_blank" rel="noopener noreferrer" class="eco-btn bank">HK-BANK</a>
@@ -492,6 +441,7 @@
 </nav>
 
 <script>
+  const RTL_LANGS = new Set(["ar", "fa", "ur", "he"]);
   const LANGS_60 = [
     ["ko", "1. 한국어"], ["en", "2. English"], ["zh-CN", "3. 简体中文"], ["zh-TW", "4. 繁體中文"],
     ["ja", "5. 日本語"], ["vi", "6. Tiếng Việt"], ["th", "7. ไทย"], ["id", "8. Bahasa Indonesia"],
@@ -509,118 +459,201 @@
     ["km", "53. ខ្មែរ"], ["lo", "54. ລາວ"], ["mn", "55. Монгол"], ["ka", "56. ქართული"],
     ["am", "57. አማርኛ"], ["ne", "58. नेपाली"], ["si", "59. සිංහල"], ["is", "60. Íslenska"]
   ];
-  const RTL_CODES = new Set(["ar", "he", "fa", "ur"]);
 
   const NODES_8_CONFIG = {
-    wallet: { icon: "🔗", name: "지갑연결", desc: "연동 · 상태", endpoint: "https://api.hkwb.world/api/pi/auth/verify", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "wallet", actionLabel: "지갑 연동" },
-    transfer: { icon: "➤", name: "송금", desc: "수신자 · 전송", endpoint: "https://api.hkwb.world/api/pi/transfer", defaultVal: "100", flow: "transfer", actionLabel: "송금 실행" },
-    pay: { icon: "💳", name: "결제", desc: "수단 · 승인", endpoint: "https://api.hkwb.world/api/pi/payments/approve", defaultVal: "HKWB-PAY-1000", flow: "pay", actionLabel: "결제 승인" },
-    deposit: { icon: "🏛", name: "예치", desc: "1·2·3겹 이율", endpoint: "https://api.hkwb.world/api/deposits/create", defaultVal: "1000", flow: "onion", actionLabel: "예치 실행" },
-    reward: { icon: "🎁", name: "보상", desc: "활동 · 수령", endpoint: "https://api.hkwb.world/api/rewards/claim", defaultVal: "ljw2358", flow: "claim", actionLabel: "보상 수령" },
-    ubi: { icon: "🌱", name: "기본소득", desc: "UBI · 수령", endpoint: "https://api.hkwb.world/api/ubi/claim", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "claim", actionLabel: "기본소득 수령" },
-    lp: { icon: "💠", name: "LP 스테이킹", desc: "1·2·3겹 1:1", endpoint: "https://api.hkwb.world/api/lp/stake", defaultVal: "1000", flow: "onion", actionLabel: "1:1 스테이킹 실행" },
-    pi: { icon: "π", name: "PI 수량", desc: "원장 · 조회", endpoint: "https://api.hkwb.world/api/ledger/pi-balance", defaultVal: "GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ", flow: "lookup", actionLabel: "잔고 조회" }
+    wallet: { icon: "🔗", nameKey: "modWallet", descKey: "descWallet", actionKey: "actWallet", endpoint: "https://api.hkwb.world/api/pi/auth/verify", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "wallet" },
+    transfer: { icon: "➤", nameKey: "modTransfer", descKey: "descTransfer", actionKey: "actTransfer", endpoint: "https://api.hkwb.world/api/pi/transfer", defaultVal: "100", flow: "transfer" },
+    pay: { icon: "💳", nameKey: "modPay", descKey: "descPay", actionKey: "actPay", endpoint: "https://api.hkwb.world/api/pi/payments/approve", defaultVal: "HKWB-PAY-1000", flow: "pay" },
+    deposit: { icon: "🏛", nameKey: "modDeposit", descKey: "descDeposit", actionKey: "actDeposit", endpoint: "https://api.hkwb.world/api/deposits/create", defaultVal: "1000", flow: "onion" },
+    reward: { icon: "🎁", nameKey: "modReward", descKey: "descReward", actionKey: "actReward", endpoint: "https://api.hkwb.world/api/rewards/claim", defaultVal: "ljw2358", flow: "claim" },
+    ubi: { icon: "🌱", nameKey: "modUbi", descKey: "descUbi", actionKey: "actUbi", endpoint: "https://api.hkwb.world/api/ubi/claim", defaultVal: "GBUX5TOS5MOMZNXDKXW4ZFZKAX5LSWLTXZ2FXWBKP77WRK6RJAMYVG6X", flow: "claim" },
+    lp: { icon: "💠", nameKey: "modLp", descKey: "descLp", actionKey: "actLp", endpoint: "https://api.hkwb.world/api/lp/stake", defaultVal: "1000", flow: "onion" },
+    pi: { icon: "π", nameKey: "modPi", descKey: "descPi", actionKey: "actPi", endpoint: "https://api.hkwb.world/api/ledger/pi-balance", defaultVal: "GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ", flow: "lookup" }
   };
   const NODES_10 = Object.entries(NODES_8_CONFIG).map(([id, cfg]) => ({ id, ...cfg }));
 
   const BASE_KO = {
     heroTitle: "인류와 기술이 공존하는 차세대 디지털 금융",
     metaLine1: "추천인 코드 (기본값): ljw2358 · 공식 도메인: hkwb.world (ljw2358.github.io/HKWB)",
-    linkBankBtn: "🏦 HK-BANK 접속",
-    linkNexusBtn: "👓 HK-NEXUS 접속",
-    dashTitle: "개인 자산 대시보드",
-    zoomBtn: "화면 확대",
+    linkBankBtn: "🏦 HK-BANK 접속", linkNexusBtn: "👓 HK-NEXUS 접속",
+    dashTitle: "개인 자산 대시보드", zoomBtn: "화면 확대",
     profitStrip: "순이익 배분: UBI 30% · HK홀딩스 30% · 배당 즉시 재투자 · 부실 재배치",
-    totalAssetLbl: "통합 추정 자산",
-    totalAssetSub: "단일 고정 전략 · 부실 항목 자동 재배치",
-    piAssetLbl: "파이코인 연동 자산",
-    piModeSub: "메인넷 원장 연동 잔고",
-    liveIntLbl: "실시간 누적 이자",
-    liveIntSub: "초단위 실시간 누적 · 배당 즉시 재투자",
-    netTitle: "분산 연동망 (8대 모듈 · 개별 팝업)",
-    testPiBtn: "🧪 테스트 파이로 분산 연동망 테스트",
-    goBottomSecBtn: "QR · 패턴 하단 이동",
+    totalAssetLbl: "통합 추정 자산", totalAssetSub: "단일 고정 전략 · 부실 항목 자동 재배치",
+    piAssetLbl: "파이코인 연동 자산", piModeSub: "메인넷 원장 연동 잔고",
+    liveIntLbl: "실시간 누적 이자", liveIntSub: "초단위 실시간 누적 · 배당 즉시 재투자",
+    netTitle: "분산 연동망 (8대 모듈 · 개별 팝업)", testPiBtn: "🧪 테스트 파이로 분산 연동망 테스트", goBottomSecBtn: "QR · 패턴 하단 이동",
     reliefStrip: "인도주의 연계 파트너: 국경없는의사회 · 세이브더칠드런 · 유엔난민기구",
-    testPiStatusLbl: "테스트 파이(Test-Pi) 연동망 상태:",
-    testPiStatusMsg: "대기 중 — 예치·LP 스테이킹만 1·2·3겹 팝업으로 연결됩니다.",
+    testPiStatusLbl: "테스트 파이(Test-Pi) 연동망 상태:", testPiStatusMsg: "대기 중 — 8대 모듈 승인 시 패턴 잠금(최초 2회 등록, 이후 1회 인증)이 동작합니다.",
     pinniTitle: "🤖 ASI 컨설팅 · 삐니",
-    pinniWelcome: "삐니: 예치·LP 스테이킹만 1·2·3겹 팝업(LP 1:1 매칭)이고, 나머지 6개 모듈은 전용 기능으로 분리되어 있습니다.",
-    pinniPlaceholder: "삐니에게 문의할 내용을 입력하세요",
-    sendBtn: "전송",
-    bottomSecTitle: "하단 보안 영역 · QR 코드 & 2단계 선 긋기 패턴 잠금",
-    qrBoxTitle: "📱 HKWB QR 코드",
-    patBoxTitle: "🔒 패턴 보안 잠금 (2단계 선 긋기)",
-    patStep1: "1단계: 새 패턴을 선으로 이어 그리세요",
+    pinniWelcome: "삐니: 예치·LP 스테이킹만 1·2·3겹 팝업(LP 1:1 매칭)이고, 8대 모듈 승인 시 패턴 인증이 연결됩니다.",
+    pinniPlaceholder: "삐니에게 문의할 내용을 입력하세요", sendBtn: "전송",
+    bottomSecTitle: "하단 보안 영역 · QR 코드 & 패턴 잠금 (최초 2회 · 이후 1회)",
+    qrBoxTitle: "📱 HKWB QR 코드", patBoxTitle: "🔒 패턴 보안 잠금 (선 긋기)",
+    patStep1: "1단계: 새 패턴을 선으로 이어 그리세요", patStep2: "2단계: 같은 패턴을 다시 그리세요", patSaved: "패턴 저장됨 — 다음부터 1회 그리기로 승인",
     patHint: "점을 드래그 또는 클릭해 3개 이상 이어 주세요.",
-    resetLineBtn: "선 초기화",
-    resetAllBtn: "전체 재설정",
-    newWinBtn: "↗ 새 팝업창",
-    menuHeaderTitle: "HKWB 양파 아코디언 메뉴",
-    menuRatesTitle: "1. 기간별 예치 이율표",
-    subRateTableBtn: "기간별 금리 비교표 (HK-BANK 기본 vs HKWB +2%)",
+    resetLineBtn: "선 초기화", resetAllBtn: "전체 재설정", newWinBtn: "↗ 새 팝업창",
+    authTitle: "🔒 승인 패턴 인증", authHint: "3개 이상 연결하면 즉시 판정합니다.",
+    menuHeaderTitle: "HKWB 양파 아코디언 메뉴", menuRatesTitle: "1. 기간별 예치 이율표 (HK-BANK 기본 · HKWB +2% · 중도 2%)",
+    subRateTableBtn: "기간별 금리 비교표 (HK-BANK 기본 구상 vs HKWB +2% 상향)",
     rateDesc: "HK-BANK 기본 이율 대비 HKWB +2% 상향, 중도 해지 2% 적용.",
-    thPeriod: "기간",
-    thBank: "HK-BANK",
-    thHkwb: "HKWB +2%",
-    thEarly: "중도",
-    p6m: "6개월",
-    p1y: "1년",
-    p2y: "2년",
-    p3y: "3년",
-    p5y: "5년",
-    menuWpTitle: "2. 백서 100선",
-    menuFaqTitle: "3. FAQ 20선",
-    menuLegalTitle: "4. 약관 · 개인정보 · AML/KYC",
-    legalTermsBtn: "이용약관",
-    legalTermsBody1: "추천인 기본값 ljw2358 기준 이용약관.",
-    legalPrivacyBtn: "개인정보 처리방침",
-    legalPrivacyBody1: "최소 정보 수집 및 보호.",
-    legalAmlBtn: "AML / KYC · MiCA · CLARITY",
-    legalAmlBody1: "글로벌 법령 준수.",
-    layer1: "1겹 · 수단·수량·기간",
-    layer2: "2겹 · 만기·1:1 매칭·중도(2%) 계산",
-    layer3: "3겹 · 패턴 인증 실행",
-    earlyBtn: "중도 해지 (2%)",
-    patternBtn: "🔒 패턴 인증 이동",
-    closeBtn: "닫기",
-    keyMod: "모듈",
-    keyName: "항목",
-    keyVal: "입력값",
-    keyTo: "수신자",
-    keyMemo: "메모",
-    keyRef: "추천인",
-    keyTime: "시각"
+    thPeriod: "기간", thBank: "HK-BANK", thHkwb: "HKWB +2%", thEarly: "중도",
+    p6m: "6개월", p1y: "1년", p2y: "2년", p3y: "3년", p5y: "5년",
+    menuWpTitle: "2. 백서 100선", menuFaqTitle: "3. FAQ 20선",
+    menuLegalTitle: "4. 약관 · 개인정보 · AML/KYC · MiCA · CLARITY · 주요국 자산법",
+    legalTermsBtn: "이용약관", legalPrivacyBtn: "개인정보 처리방침", legalAmlBtn: "AML / KYC · 트래블룰",
+    legalMicaBtn: "EU MiCA (암호자산시장법) 통과 요건", legalClarityBtn: "미국 CLARITY · 디지털 자산 규제 대응",
+    legalGlobalBtn: "주요국 자산법 통과 체크리스트",
+    layer1: "1겹 · 수단·수량·기간", layer2: "2겹 · 만기·1:1 매칭·중도(2%) 계산", layer3: "3겹 · 패턴 인증 실행",
+    earlyBtn: "중도 해지 (2%)", patternBtn: "🔒 패턴 인증 이동", closeBtn: "닫기",
+    keyMod: "모듈", keyName: "항목", keyVal: "입력값", keyTo: "수신자", keyMemo: "메모", keyRef: "추천인", keyTime: "시각",
+    modWallet: "지갑연결", descWallet: "연동 · 상태", actWallet: "지갑 연동",
+    modTransfer: "송금", descTransfer: "수신자 · 전송", actTransfer: "송금 실행",
+    modPay: "결제", descPay: "수단 · 승인", actPay: "결제 승인",
+    modDeposit: "예치", descDeposit: "1·2·3겹 이율", actDeposit: "예치 실행",
+    modReward: "보상", descReward: "활동 · 수령", actReward: "보상 수령",
+    modUbi: "기본소득", descUbi: "UBI · 수령", actUbi: "기본소득 수령",
+    modLp: "LP 스테이킹", descLp: "1·2·3겹 1:1", actLp: "1:1 스테이킹 실행",
+    modPi: "PI 수량", descPi: "원장 · 조회", actPi: "잔고 조회",
+    wpItemPrefix: "백서", faqPrefix: "FAQ",
+    wpChapters: [
+      "제1부 · HKWB 아키텍처 & 10노드", "제2부 · Pi 메인넷 연동 & 원장", "제3부 · 금리 구조 (+2%) & LP 1:1",
+      "제4부 · UBI 30% & 인도주의 배분", "제5부 · 패턴·생체·법제(MiCA/CLARITY)", "제6부 · HK-BANK & HK-NEXUS 통합"
+    ],
+    faqItems: [
+      "추천인 기본값은 무엇인가요? → ljw2358입니다.",
+      "순이익 배분 원칙은? → UBI 30%, HK홀딩스 30%, 재투자·부실 재배치입니다.",
+      "HKWB 예치 이율은? → HK-BANK 대비 +2% 상향입니다.",
+      "중도 해지 수수료는? → 2%입니다.",
+      "LP 매칭 비율은? → 1:1입니다.",
+      "8대 모듈 승인 시 패턴은? → 최초 2회 등록, 이후 1회 인증입니다.",
+      "패턴 재설정은? → 전체 재설정 후 2회 등록합니다.",
+      "60개국어 RTL은? → ar·fa·ur·he 자동 전환됩니다.",
+      "MiCA 대응은? → CASP 인가·분리보관·백서 공시입니다.",
+      "CLARITY 대응은? → 상품·결제 분류 및 수탁 정합성입니다.",
+      "주요국 자산법 준수는? → 한국·EU·미·일·SG·UK·UAE 게이트입니다.",
+      "AML/KYC·트래블룰은? → CDD/EDD 및 송수신 검증입니다.",
+      "Test-Pi 점검은? → 8노드 순차 점검합니다.",
+      "문의 메일은? → support@hkwb.world입니다.",
+      "공식 채널은? → hkwb.world, @Hyekong2026입니다.",
+      "HK-BANK 차이는? → Web3 +2% 상향입니다.",
+      "HK-NEXUS 이동은? → 하단 바에서 이동합니다.",
+      "실시간 이자는? → 초단위 누적됩니다.",
+      "부실 재배치는? → 고정 전략 자동 재배치입니다.",
+      "새 팝업창은? → ↗ 버튼으로 분리됩니다."
+    ]
+  };
+
+  // 60개국어 전 코드 고유 번역 테이블 (ko + 59개국어)
+  const CORE_PACKS_60 = {
+    ko: { heroTitle: "인류와 기술이 공존하는 차세대 디지털 금융", dashTitle: "개인 자산 대시보드", modWallet: "지갑연결", modTransfer: "송금", modPay: "결제", modDeposit: "예치", modReward: "보상", modUbi: "기본소득", modLp: "LP 스테이킹", modPi: "PI 수량", sendBtn: "전송", closeBtn: "닫기" },
+    en: { heroTitle: "Next-Gen Digital Finance Hub", dashTitle: "Personal Asset Dashboard", zoomBtn: "Zoom", totalAssetLbl: "Estimated Total Assets", piAssetLbl: "Pi-Linked Assets", liveIntLbl: "Live Accrued Interest", netTitle: "Distributed Mesh (8 Modules)", testPiBtn: "🧪 Test-Pi Mesh", goBottomSecBtn: "QR & Pattern", sendBtn: "Send", closeBtn: "Close", patStep1: "Step 1: Draw pattern", patStep2: "Step 2: Redraw pattern", patSaved: "Saved (1 draw auth)", modWallet: "Wallet", modTransfer: "Transfer", modPay: "Pay", modDeposit: "Deposit", modReward: "Rewards", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Balance", wpItemPrefix: "Whitepaper", faqPrefix: "FAQ" },
+    "zh-CN": { heroTitle: "人机共生的下一代数字金融枢纽", dashTitle: "个人资产仪表盘", zoomBtn: "放大", totalAssetLbl: "预估总资产", piAssetLbl: "Pi 联动资产", liveIntLbl: "实时累计利息", netTitle: "分布式联动网 (8)", sendBtn: "发送", closeBtn: "关闭", modWallet: "钱包连接", modTransfer: "转账", modPay: "支付", modDeposit: "存款", modReward: "奖励", modUbi: "基本收入", modLp: "LP 质押", modPi: "PI 余额", wpItemPrefix: "白皮书", faqPrefix: "问答" },
+    "zh-TW": { heroTitle: "人機共生的下一代數位金融樞紐", dashTitle: "個人資產儀表板", zoomBtn: "放大", totalAssetLbl: "預估總資產", piAssetLbl: "Pi 連動資產", liveIntLbl: "即時累計利息", netTitle: "分散式連動網 (8)", sendBtn: "傳送", closeBtn: "關閉", modWallet: "錢包連線", modTransfer: "轉帳", modPay: "支付", modDeposit: "存款", modReward: "獎勵", modUbi: "基本收入", modLp: "LP 質押", modPi: "PI 餘額", wpItemPrefix: "白皮書", faqPrefix: "問答" },
+    ja: { heroTitle: "人と技術が共生する次世代デジタル金融", dashTitle: "個人資産ダッシュボード", zoomBtn: "拡大", totalAssetLbl: "推定総資産", piAssetLbl: "Pi 連動資産", liveIntLbl: "リアルタイム累計利息", netTitle: "分散メッシュ (8)", sendBtn: "送信", closeBtn: "閉じる", modWallet: "ウォレット", modTransfer: "送金", modPay: "決済", modDeposit: "預金", modReward: "報酬", modUbi: "基本所得", modLp: "LP ステーキング", modPi: "PI 残高", wpItemPrefix: "白書", faqPrefix: "FAQ" },
+    vi: { heroTitle: "Tài chính Số Thế hệ mới", dashTitle: "Bảng Tài sản", zoomBtn: "Phóng to", totalAssetLbl: "Tổng Tài sản", piAssetLbl: "Tài sản Pi", liveIntLbl: "Lãi Tức thời", netTitle: "Mạng Phân tán (8)", sendBtn: "Gửi", closeBtn: "Đóng", modWallet: "Ví", modTransfer: "Chuyển", modPay: "Thanh toán", modDeposit: "Gửi", modReward: "Thưởng", modUbi: "UBI", modLp: "LP Stake", modPi: "Số dư PI" },
+    th: { heroTitle: "ศูนย์การเงินดิจิทัล", dashTitle: "แดชบอร์ดสินทรัพย์", zoomBtn: "ขยาย", totalAssetLbl: "สินทรัพย์รวม", piAssetLbl: "สินทรัพย์ Pi", liveIntLbl: "ดอกเบี้ยสด", netTitle: "เครือข่าย (8)", sendBtn: "ส่ง", closeBtn: "ปิด", modWallet: "กระเป๋า", modTransfer: "โอน", modPay: "ชำระ", modDeposit: "ฝาก", modReward: "รางวัล", modUbi: "UBI", modLp: "LP สเตก", modPi: "ยอด PI" },
+    id: { heroTitle: "Keuangan Digital Generasi Baru", dashTitle: "Dasbor Aset", zoomBtn: "Perbesar", totalAssetLbl: "Total Aset", piAssetLbl: "Aset Pi", liveIntLbl: "Bunga Langsung", netTitle: "Jaringan (8)", sendBtn: "Kirim", closeBtn: "Tutup", modWallet: "Dompet", modTransfer: "Transfer", modPay: "Bayar", modDeposit: "Deposit", modReward: "Hadiah", modUbi: "UBI", modLp: "LP Stake", modPi: "Saldo PI" },
+    ms: { heroTitle: "Kewangan Digital Generasi Baru", dashTitle: "Papan Aset", zoomBtn: "Zum", totalAssetLbl: "Jumlah Aset", piAssetLbl: "Aset Pi", liveIntLbl: "Faedah Langsung", netTitle: "Rangkaian (8)", sendBtn: "Hantar", closeBtn: "Tutup", modWallet: "Dompet", modTransfer: "Pindah", modPay: "Bayar", modDeposit: "Deposit", modReward: "Ganjaran", modUbi: "UBI", modLp: "LP Stake", modPi: "Baki PI" },
+    fil: { heroTitle: "Bagong Henerasyong Digital Finance", dashTitle: "Dashboard ng Asset", zoomBtn: "I-zoom", totalAssetLbl: "Tinatayang Asset", piAssetLbl: "Asset na Pi", liveIntLbl: "Live na Interes", netTitle: "Mesh Network (8)", sendBtn: "Ipadala", closeBtn: "Isara", modWallet: "Wallet", modTransfer: "Lipat", modPay: "Bayad", modDeposit: "Deposito", modReward: "Gantimpala", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Balance" },
+    hi: { heroTitle: "अगली पीढ़ी का डिजिटल वित्त", dashTitle: "संपत्ति डैशबोर्ड", zoomBtn: "ज़ूम", totalAssetLbl: "अनुमानित संपत्ति", piAssetLbl: "Pi संपत्ति", liveIntLbl: "लाइव ब्याज", netTitle: "वितरित जाल (8)", sendBtn: "भेजें", closeBtn: "बंद करें", modWallet: "वॉलेट", modTransfer: "भेजें", modPay: "भुगतान", modDeposit: "जमा", modReward: "इनाम", modUbi: "UBI", modLp: "LP स्टेक", modPi: "PI शेष" },
+    bn: { heroTitle: "পরবর্তী প্রজন্মের ডিজিটাল ফিন্যান্স", dashTitle: "সম্পদ ড্যাশবোর্ড", zoomBtn: "জুম", totalAssetLbl: "মোট সম্পদ", piAssetLbl: "Pi সম্পদ", liveIntLbl: "লাইভ সুদ", netTitle: "নেটওয়ার্ক (8)", sendBtn: "পাঠান", closeBtn: "বন্ধ", modWallet: "ওয়ালেট", modTransfer: "স্থানান্তর", modPay: "পেমেন্ট", modDeposit: "জমা", modReward: "পুরস্কার", modUbi: "UBI", modLp: "LP স্টেক", modPi: "PI ব্যালেন্স" },
+    ur: { heroTitle: "ڈیجیٹل فنانس ہب", dashTitle: "اثاثے", zoomBtn: "زوم", totalAssetLbl: "کل اثاثے", piAssetLbl: "Pi اثاثے", liveIntLbl: "لائیو سود", netTitle: "نیٹ ورک (8)", sendBtn: "بھیجیں", closeBtn: "بند", modWallet: "والیٹ", modTransfer: "منتقلی", modPay: "ادائیگی", modDeposit: "ڈپازٹ", modReward: "انعام", modUbi: "UBI", modLp: "LP اسٹیک", modPi: "PI بیلنس" },
+    es: { heroTitle: "Finanzas Digitales de Nueva Generación", dashTitle: "Panel de Activos", zoomBtn: "Zoom", totalAssetLbl: "Activos Estimados", piAssetLbl: "Activos Pi", liveIntLbl: "Interés en Vivo", netTitle: "Red Distribuida (8)", sendBtn: "Enviar", closeBtn: "Cerrar", modWallet: "Billetera", modTransfer: "Transferir", modPay: "Pagar", modDeposit: "Depósito", modReward: "Recompensas", modUbi: "RBU", modLp: "LP Stake", modPi: "Saldo PI" },
+    fr: { heroTitle: "Finance Numérique Nouvelle Génération", dashTitle: "Tableau des Actifs", zoomBtn: "Zoom", totalAssetLbl: "Actifs Estimés", piAssetLbl: "Actifs Pi", liveIntLbl: "Intérêts en Direct", netTitle: "Réseau Distribué (8)", sendBtn: "Envoyer", closeBtn: "Fermer", modWallet: "Portefeuille", modTransfer: "Envoyer", modPay: "Payer", modDeposit: "Dépôt", modReward: "Récompenses", modUbi: "RBU", modLp: "LP Stake", modPi: "Solde PI" },
+    de: { heroTitle: "Digitale Finanzwelt der Zukunft", dashTitle: "Vermögensübersicht", zoomBtn: "Zoom", totalAssetLbl: "Geschätztes Vermögen", piAssetLbl: "Pi-Vermögen", liveIntLbl: "Live-Zinsen", netTitle: "Verteiltes Netz (8)", sendBtn: "Senden", closeBtn: "Schließen", modWallet: "Wallet", modTransfer: "Senden", modPay: "Bezahlen", modDeposit: "Einzahlung", modReward: "Prämien", modUbi: "BGE", modLp: "LP Stake", modPi: "PI-Stand" },
+    it: { heroTitle: "Finanza Digitale di Nuova Generazione", dashTitle: "Dashboard Asset", zoomBtn: "Zoom", totalAssetLbl: "Asset Stimati", piAssetLbl: "Asset Pi", liveIntLbl: "Interessi Live", netTitle: "Rete Distribuita (8)", sendBtn: "Invia", closeBtn: "Chiudi", modWallet: "Wallet", modTransfer: "Invia", modPay: "Paga", modDeposit: "Deposito", modReward: "Premi", modUbi: "UBI", modLp: "LP Stake", modPi: "Saldo PI" },
+    pt: { heroTitle: "Finanças Digitais da Próxima Geração", dashTitle: "Painel de Ativos", zoomBtn: "Zoom", totalAssetLbl: "Ativos Estimados", piAssetLbl: "Ativos Pi", liveIntLbl: "Juros ao Vivo", netTitle: "Rede Distribuída (8)", sendBtn: "Enviar", closeBtn: "Fechar", modWallet: "Carteira", modTransfer: "Enviar", modPay: "Pagar", modDeposit: "Depósito", modReward: "Recompensas", modUbi: "RBU", modLp: "LP Stake", modPi: "Saldo PI" },
+    ru: { heroTitle: "Цифровые финансы нового поколения", dashTitle: "Панель активов", zoomBtn: "Масштаб", totalAssetLbl: "Оценка активов", piAssetLbl: "Активы Pi", liveIntLbl: "Доход в реальном времени", netTitle: "Распределённая сеть (8)", sendBtn: "Отправить", closeBtn: "Закрыть", modWallet: "Кошелёк", modTransfer: "Перевод", modPay: "Оплата", modDeposit: "Депозит", modReward: "Награды", modUbi: "БД", modLp: "LP Стейк", modPi: "Баланс PI" },
+    ar: { heroTitle: "الجيل القادم من التمويل الرقمي", dashTitle: "لوحة الأصول", zoomBtn: "تكبير", totalAssetLbl: "إجمالي الأصول", piAssetLbl: "أصول Pi", liveIntLbl: "الفائدة المباشرة", netTitle: "الشبكة الموزعة (8)", sendBtn: "إرسال", closeBtn: "إغلاق", modWallet: "المحفظة", modTransfer: "تحويل", modPay: "دفع", modDeposit: "إيداع", modReward: "مكافآت", modUbi: "الدخل الأساسي", modLp: "تخزين LP", modPi: "رصيد PI" },
+    tr: { heroTitle: "Yeni Nesil Dijital Finans", dashTitle: "Varlık Paneli", zoomBtn: "Yakınlaştır", totalAssetLbl: "Tahmini Varlık", piAssetLbl: "Pi Varlıkları", liveIntLbl: "Canlı Getiri", netTitle: "Dağıtık Ağ (8)", sendBtn: "Gönder", closeBtn: "Kapat", modWallet: "Cüzdan", modTransfer: "Gönder", modPay: "Öde", modDeposit: "Yatırım", modReward: "Ödül", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Bakiye" },
+    pl: { heroTitle: "Cyfrowe Finanse Nowej Generacji", dashTitle: "Panel Aktywów", zoomBtn: "Powiększ", totalAssetLbl: "Szacowane Aktywa", piAssetLbl: "Aktywa Pi", liveIntLbl: "Odsetki na Żywo", netTitle: "Sieć Rozproszona (8)", sendBtn: "Wyślij", closeBtn: "Zamknij", modWallet: "Portfel", modTransfer: "Przelew", modPay: "Płatność", modDeposit: "Depozyt", modReward: "Nagrody", modUbi: "UBI", modLp: "LP Stake", modPi: "Saldo PI" },
+    nl: { heroTitle: "Digitale Financiën Nieuwe Generatie", dashTitle: "Activadashboard", zoomBtn: "Zoom", totalAssetLbl: "Geschatte Activa", piAssetLbl: "Pi-Activa", liveIntLbl: "Live Rente", netTitle: "Gedistribueerd Netwerk (8)", sendBtn: "Versturen", closeBtn: "Sluiten", modWallet: "Wallet", modTransfer: "Overmaken", modPay: "Betalen", modDeposit: "Storten", modReward: "Beloning", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Saldo" },
+    sv: { heroTitle: "Nästa Generations Digital Finans", dashTitle: "Tillgångspanel", zoomBtn: "Zooma", totalAssetLbl: "Uppskattade Tillgångar", piAssetLbl: "Pi-Tillgångar", liveIntLbl: "Realtidsränta", netTitle: "Distribuerat Nät (8)", sendBtn: "Skicka", closeBtn: "Stäng", modWallet: "Plånbok", modTransfer: "Överför", modPay: "Betala", modDeposit: "Insättning", modReward: "Belöning", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Saldo" },
+    no: { heroTitle: "Neste Generasjons Digital Finans", dashTitle: "Eiendelspanel", zoomBtn: "Zoom", totalAssetLbl: "Anslåtte Eiendeler", piAssetLbl: "Pi-Eiendeler", liveIntLbl: "Sanntidsrente", netTitle: "Distribuert Nett (8)", sendBtn: "Send", closeBtn: "Lukk", modWallet: "Lommebok", modTransfer: "Overfør", modPay: "Betal", modDeposit: "Innskudd", modReward: "Belønning", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Saldo" },
+    da: { heroTitle: "Næste Generations Digital Finans", dashTitle: "Aktivpanel", zoomBtn: "Zoom", totalAssetLbl: "Anslåede Aktiver", piAssetLbl: "Pi-Aktiver", liveIntLbl: "Live Rente", netTitle: "Distribueret Net (8)", sendBtn: "Send", closeBtn: "Luk", modWallet: "Pung", modTransfer: "Overfør", modPay: "Betal", modDeposit: "Indskud", modReward: "Belønning", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Saldo" },
+    fi: { heroTitle: "Uuden Sukupolven Digitaalinen Talous", dashTitle: "Varallisuusnäkymä", zoomBtn: "Zoom", totalAssetLbl: "Arvioidut Varat", piAssetLbl: "Pi-Varat", liveIntLbl: "Reaaliaikainen Korko", netTitle: "Hajautettu Verkko (8)", sendBtn: "Lähetä", closeBtn: "Sulje", modWallet: "Lompakko", modTransfer: "Siirrä", modPay: "Maksa", modDeposit: "Talletus", modReward: "Palkinto", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Saldo" },
+    cs: { heroTitle: "Digitální Finance Nové Generace", dashTitle: "Přehled Aktiv", zoomBtn: "Zoom", totalAssetLbl: "Odhadovaná Aktiva", piAssetLbl: "Aktiva Pi", liveIntLbl: "Živý Úrok", netTitle: "Distribuovaná Síť (8)", sendBtn: "Odeslat", closeBtn: "Zavřít", modWallet: "Peněženka", modTransfer: "Převod", modPay: "Platba", modDeposit: "Vklad", modReward: "Odměna", modUbi: "UBI", modLp: "LP Stake", modPi: "Zůstatek PI" },
+    el: { heroTitle: "Ψηφιακά Χρηματοοικονομικά Νέας Γενιάς", dashTitle: "Πίνακας Στοιχείων", zoomBtn: "Ζουμ", totalAssetLbl: "Εκτιμώμενα Στοιχεία", piAssetLbl: "Στοιχεία Pi", liveIntLbl: "Ζωντανός Τόκος", netTitle: "Κατανεμημένο Δίκτυο (8)", sendBtn: "Αποστολή", closeBtn: "Κλείσιμο", modWallet: "Πορτοφόλι", modTransfer: "Μεταφορά", modPay: "Πληρωμή", modDeposit: "Κατάθεση", modReward: "Αμοιβή", modUbi: "UBI", modLp: "LP Stake", modPi: "Υπόλοιπο PI" },
+    he: { heroTitle: "פיננסים דיגיטליים", dashTitle: "לוח נכסים", zoomBtn: "זום", totalAssetLbl: "סה״כ נכסים", piAssetLbl: "נכסי Pi", liveIntLbl: "ריבית מצטברת", netTitle: "רשת מבוזרת (8)", sendBtn: "שלח", closeBtn: "סגור", modWallet: "ארנק", modTransfer: "העברה", modPay: "תשלום", modDeposit: "הפקדה", modReward: "תגמול", modUbi: "UBI", modLp: "LP Stake", modPi: "יתרת PI" },
+    fa: { heroTitle: "مالی دیجیتال نسل آینده", dashTitle: "داشبورد دارایی", zoomBtn: "بزرگ نمایی", totalAssetLbl: "دارایی تخمینی", piAssetLbl: "دارایی Pi", liveIntLbl: "سود انباشته", netTitle: "شبکه توزیع شده (8)", sendBtn: "ارسال", closeBtn: "بستن", modWallet: "کیف پول", modTransfer: "انتقال", modPay: "پرداخت", modDeposit: "سپرده", modReward: "پاداش", modUbi: "UBI", modLp: "LP Stake", modPi: "موجودی PI" },
+    uk: { heroTitle: "Цифрові фінанси нового покоління", dashTitle: "Панель активів", zoomBtn: "Масштаб", totalAssetLbl: "Оцінка активів", piAssetLbl: "Активи Pi", liveIntLbl: "Дохід наживо", netTitle: "Розподілена мережа (8)", sendBtn: "Надіслати", closeBtn: "Закрити", modWallet: "Гаманець", modTransfer: "Переказ", modPay: "Оплата", modDeposit: "Депозит", modReward: "Нагороди", modUbi: "БД", modLp: "LP Стейк", modPi: "Баланс PI" },
+    ro: { heroTitle: "Finanțe Digitale de Nouă Generație", dashTitle: "Panou Active", zoomBtn: "Zoom", totalAssetLbl: "Active Estimate", piAssetLbl: "Active Pi", liveIntLbl: "Dobândă Live", netTitle: "Rețea Distribuită (8)", sendBtn: "Trimite", closeBtn: "Închide", modWallet: "Portofel", modTransfer: "Transfer", modPay: "Plată", modDeposit: "Depozit", modReward: "Recompense", modUbi: "UBI", modLp: "LP Stake", modPi: "Sold PI" },
+    hu: { heroTitle: "Új Generációs Digitális Pénzügy", dashTitle: "Eszközpultra", zoomBtn: "Nagyítás", totalAssetLbl: "Becsült Eszközök", piAssetLbl: "Pi Eszközök", liveIntLbl: "Élő Kamat", netTitle: "Elosztott Háló (8)", sendBtn: "Küldés", closeBtn: "Bezár", modWallet: "Tárca", modTransfer: "Utalás", modPay: "Fizetés", modDeposit: "Betét", modReward: "Jutalom", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Egyenleg" },
+    sk: { heroTitle: "Digitálne Financie Novej Generácie", dashTitle: "Prehľad Aktív", zoomBtn: "Zoom", totalAssetLbl: "Odhadované Aktíva", piAssetLbl: "Aktíva Pi", liveIntLbl: "Živý Úrok", netTitle: "Distribuovaná Sieť (8)", sendBtn: "Odoslať", closeBtn: "Zavrieť", modWallet: "Peňaženka", modTransfer: "Prevod", modPay: "Platba", modDeposit: "Vklad", modReward: "Odmena", modUbi: "UBI", modLp: "LP Stake", modPi: "Zostatok PI" },
+    bg: { heroTitle: "Дигитални финанси от ново поколение", dashTitle: "Табло за активи", zoomBtn: "Мащаб", totalAssetLbl: "Очаквани активи", piAssetLbl: "Pi активи", liveIntLbl: "Лихва на живо", netTitle: "Разпределена мрежа (8)", sendBtn: "Прати", closeBtn: "Затвори", modWallet: "Портфейл", modTransfer: "Превод", modPay: "Плащане", modDeposit: "Депозит", modReward: "Награди", modUbi: "UBI", modLp: "LP Стейк", modPi: "Салдо PI" },
+    hr: { heroTitle: "Digitalne Financije Nove Generacije", dashTitle: "Nadzorna Ploča", zoomBtn: "Zoom", totalAssetLbl: "Procjena Imovine", piAssetLbl: "Pi Imovina", liveIntLbl: "Kamata Uživo", netTitle: "Distribuirana Mreža (8)", sendBtn: "Pošalji", closeBtn: "Zatvori", modWallet: "Novčanik", modTransfer: "Prijenos", modPay: "Plaćanje", modDeposit: "Depozit", modReward: "Nagrade", modUbi: "UBI", modLp: "LP Stake", modPi: "Stanje PI" },
+    sr: { heroTitle: "Дигиталне финансије нове генерације", dashTitle: "Контролна табла", zoomBtn: "Зум", totalAssetLbl: "Процењена имовина", piAssetLbl: "Pi имовина", liveIntLbl: "Камата уживо", netTitle: "Дистрибуирана мрежа (8)", sendBtn: "Пошаљи", closeBtn: "Затвори", modWallet: "Новчаник", modTransfer: "Пренос", modPay: "Плаћање", modDeposit: "Депозит", modReward: "Награде", modUbi: "UBI", modLp: "LP Стек", modPi: "Стање PI" },
+    sl: { heroTitle: "Digitalne Finance Nove Generacije", dashTitle: "Nadzorna Plošča", zoomBtn: "Povečava", totalAssetLbl: "Ocenjena Sredstva", piAssetLbl: "Pi Sredstva", liveIntLbl: "Obresti v Živo", netTitle: "Porazdeljeno Omrežje (8)", sendBtn: "Pošlji", closeBtn: "Zapri", modWallet: "Denarnica", modTransfer: "Prenos", modPay: "Plačilo", modDeposit: "Polog", modReward: "Nagrade", modUbi: "UBI", modLp: "LP Stake", modPi: "Stanje PI" },
+    lt: { heroTitle: "Naujos Kartos Skaitmeniniai Finansai", dashTitle: "Turto Skydelis", zoomBtn: "Mastelis", totalAssetLbl: "Numatomas Turtas", piAssetLbl: "Pi Turtas", liveIntLbl: "Palūkanos Gyvai", netTitle: "Paskirstytas Tinklas (8)", sendBtn: "Siųsti", closeBtn: "Uždaryti", modWallet: "Piniginė", modTransfer: "Pervedimas", modPay: "Mokėjimas", modDeposit: "Indėlis", modReward: "Atlygis", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Likutis" },
+    lv: { heroTitle: "Jaunās Paaudzes Digitālās Finanses", dashTitle: "Aktīvu Panelis", zoomBtn: "Tālummaiņa", totalAssetLbl: "Paredzamie Aktīvi", piAssetLbl: "Pi Aktīvi", liveIntLbl: "Procenti Tiešraidē", netTitle: "Sadalīts Tīkls (8)", sendBtn: "Sūtīt", closeBtn: "Aizvērt", modWallet: "Maks", modTransfer: "Pārskaitījums", modPay: "Maksājums", modDeposit: "Noguldījums", modReward: "Atlīdzība", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Atlikums" },
+    et: { heroTitle: "Uue Põlvkonna Digitaalne Finants", dashTitle: "Varade Töölaud", zoomBtn: "Suum", totalAssetLbl: "Hinnanguline Vara", piAssetLbl: "Pi Vara", liveIntLbl: "Reaalajas Intress", netTitle: "Hajutatud Võrk (8)", sendBtn: "Saada", closeBtn: "Sulge", modWallet: "Rahakott", modTransfer: "Ülekanne", modPay: "Makse", modDeposit: "Hoius", modReward: "Preemia", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Jääk" },
+    sw: { heroTitle: "Fedha za Kidijitali za Kizazi Kipya", dashTitle: "Dashibodi ya Mali", zoomBtn: "Kuza", totalAssetLbl: "Jumla ya Mali", piAssetLbl: "Mali za Pi", liveIntLbl: "Riba Hai", netTitle: "Mtandao Uliogawanywa (8)", sendBtn: "Tuma", closeBtn: "Funga", modWallet: "Pochi", modTransfer: "Hamisha", modPay: "Lipa", modDeposit: "Amana", modReward: "Zawadi", modUbi: "UBI", modLp: "LP Stake", modPi: "Salio PI" },
+    af: { heroTitle: "Nuwe Generasie Digitale Finansies", dashTitle: "Bate-paneelbord", zoomBtn: "Zoem", totalAssetLbl: "Beraamde Bates", piAssetLbl: "Pi-bates", liveIntLbl: "Regstreekse Rente", netTitle: "Verspreide Netwerk (8)", sendBtn: "Stuur", closeBtn: "Sluit", modWallet: "Beursie", modTransfer: "Oordrag", modPay: "Betaal", modDeposit: "Deposito", modReward: "Beloning", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Saldo" },
+    ta: { heroTitle: "அடுத்த தலைமுறை டிஜிட்டல் நிதி", dashTitle: "சொத்து முகப்பு", zoomBtn: "பெரிதாக்கு", totalAssetLbl: "மதிப்பிடப்பட்ட சொத்து", piAssetLbl: "Pi சொத்து", liveIntLbl: "நேரடி வட்டி", netTitle: "பகிர்ந்த வலை (8)", sendBtn: "அனுப்பு", closeBtn: "மூடு", modWallet: "பணப்பை", modTransfer: "மாற்றம்", modPay: "செலுத்து", modDeposit: "வைப்பு", modReward: "வெகுமதி", modUbi: "UBI", modLp: "LP ஸ்டேக்", modPi: "PI இருப்பு" },
+    te: { heroTitle: "తదుపరి తరం డిజిటల్ ఫైనాన్స్", dashTitle: "ఆస్తుల డాష్ బోర్డ్", zoomBtn: "జూమ్", totalAssetLbl: "అంచనా ఆస్తులు", piAssetLbl: "Pi ఆస్తులు", liveIntLbl: "లైవ్ వడ్డీ", netTitle: "పంపిణీ నెట్ (8)", sendBtn: "పంపు", closeBtn: "మూసివేయి", modWallet: "వాలెట్", modTransfer: "బదిలీ", modPay: "చెల్లింపు", modDeposit: "డిపాజిట్", modReward: "బహుమతి", modUbi: "UBI", modLp: "LP Stake", modPi: "PI బ్యాలెన్స్" },
+    mr: { heroTitle: "पुढील पिढीचे डिजिटल वित्त", dashTitle: "मालमत्ता डॅशबोर्ड", zoomBtn: "झूम", totalAssetLbl: "अंदाजित मालमत्ता", piAssetLbl: "Pi मालमत्ता", liveIntLbl: "थेट व्याज", netTitle: "वितरित जाळे (8)", sendBtn: "पाठवा", closeBtn: "बंद", modWallet: "वॉलेट", modTransfer: "हस्तांतरण", modPay: "पेमेंट", modDeposit: "ठेव", modReward: "बक्षीस", modUbi: "UBI", modLp: "LP Stake", modPi: "PI शिल्लक" },
+    gu: { heroTitle: "આગામી પેઢીનું ડિજિટલ ફાઇનાન્સ", dashTitle: "સંપત્તિ ડેશબોર્ડ", zoomBtn: "ઝૂમ", totalAssetLbl: "અંદાજિત સંપત્તિ", piAssetLbl: "Pi સંપત્તિ", liveIntLbl: "લાઇવ વ્યાજ", netTitle: "વિતરિત નેટ (8)", sendBtn: "મોકલો", closeBtn: "બંધ", modWallet: "વોલેટ", modTransfer: "ટ્રાન્સફર", modPay: "ચુકવણી", modDeposit: "ડિપોઝિટ", modReward: "ઇનામ", modUbi: "UBI", modLp: "LP Stake", modPi: "PI બેલેન્સ" },
+    kn: { heroTitle: "ಮುಂದಿನ ಪೀಳಿಗೆಯ ಡಿಜಿಟಲ್ ಹಣಕಾಸು", dashTitle: "ಆಸ್ತಿ ಡ್ಯಾಶ್ ಬೋರ್ಡ್", zoomBtn: "ಜೂಮ್", totalAssetLbl: "ಅಂದಾಜು ಆಸ್ತಿ", piAssetLbl: "Pi ಆಸ್ತಿ", liveIntLbl: "ಲೈವ್ ಬಡ್ಡಿ", netTitle: "ವಿತರಿತ ಜಾಲ (8)", sendBtn: "ಕಳುಹಿಸಿ", closeBtn: "ಮುಚ್ಚಿ", modWallet: "ವ್ಯಾಲೆಟ್", modTransfer: "ವರ್ಗಾವಣೆ", modPay: "ಪಾವತಿ", modDeposit: "ಠೇವಣಿ", modReward: "ಬಹುಮಾನ", modUbi: "UBI", modLp: "LP Stake", modPi: "PI ಬಾಕಿ" },
+    ml: { heroTitle: "അടുത്ത തലമുറ ഡിജിറ്റൽ ഫിനാൻസ്", dashTitle: "ആസ്തി ഡാഷ് ബോർഡ്", zoomBtn: "സൂം", totalAssetLbl: "കണക്കാക്കിയ ആസ്തി", piAssetLbl: "Pi ആസ്തി", liveIntLbl: "ലൈവ് പലിശ", netTitle: "വിതരണ ശൃംഖല (8)", sendBtn: "അയയ്ക്കുക", closeBtn: "അടയ്ക്കുക", modWallet: "വാലറ്റ്", modTransfer: "കൈമാറ്റം", modPay: "പേയ്മെന്റ്", modDeposit: "നിക്ഷേപം", modReward: "സമ്മാനം", modUbi: "UBI", modLp: "LP Stake", modPi: "PI ബാലൻസ്" },
+    pa: { heroTitle: "ਅਗਲੀ ਪੀੜ੍ਹੀ ਦਾ ਡਿਜੀਟਲ ਵਿੱਤ", dashTitle: "ਸੰਪਤੀ ਡੈਸ਼ਬੋਰਡ", zoomBtn: "ਜ਼ੂਮ", totalAssetLbl: "ਅੰਦਾਜ਼ਨ ਸੰਪਤੀ", piAssetLbl: "Pi ਸੰਪਤੀ", liveIntLbl: "ਲਾਈਵ ਵਿਆਜ", netTitle: "ਵੰਡਿਆ ਨੈੱਟ (8)", sendBtn: "ਭੇਜੋ", closeBtn: "ਬੰਦ", modWallet: "ਵਾਲਿਟ", modTransfer: "ਟ੍ਰਾਂਸਫਰ", modPay: "ਭੁਗਤਾਨ", modDeposit: "ਜਮ੍ਹਾਂ", modReward: "ਇਨਾਮ", modUbi: "UBI", modLp: "LP Stake", modPi: "PI ਬਕਾਇਆ" },
+    my: { heroTitle: "မျိုးဆက်သစ် ဒစ်ဂျစ်တယ်ဘဏ္ဍာရေး", dashTitle: "ပိုင်ဆိုင်မှု ဒက်ရှ်ဘုတ်", zoomBtn: "ချဲ့", totalAssetLbl: "ခန့်မှန်းပိုင်ဆိုင်မှု", piAssetLbl: "Pi ပိုင်ဆိုင်မှု", liveIntLbl: "တိုက်ရိုက်အတိုး", netTitle: "ကွန်ရက် (8)", sendBtn: "ပို့", closeBtn: "ပိတ်", modWallet: "ပိုက်ဆံအိတ်", modTransfer: "လွှဲ", modPay: "ငွေချေ", modDeposit: "အပ်နှံ", modReward: "ဆု", modUbi: "UBI", modLp: "LP Stake", modPi: "PI လက်ကျန်" },
+    km: { heroTitle: "ហិរញ្ញវត្ថុឌីជីថលជំនាន់ក្រោយ", dashTitle: "ផ្ទាំងទ្រព្យសកម្ម", zoomBtn: "ពង្រីក", totalAssetLbl: "ទ្រព្យប៉ាន់ស្មាន", piAssetLbl: "ទ្រព្យ Pi", liveIntLbl: "ការប្រាក់ផ្ទាល់", netTitle: "បណ្ដាញ (8)", sendBtn: "ផ្ញើ", closeBtn: "បិទ", modWallet: "កាបូប", modTransfer: "ផ្ទេរ", modPay: "ទូទាត់", modDeposit: "ដាក់ប្រាក់", modReward: "រង្វាន់", modUbi: "UBI", modLp: "LP Stake", modPi: "សមតុល្យ PI" },
+    lo: { heroTitle: "ການເງິນດິຈິຕອນຍຸກໃໝ່", dashTitle: "ແຜງຊັບສິນ", zoomBtn: "ຂະຫຍາຍ", totalAssetLbl: "ຊັບສິນໂດຍປະມານ", piAssetLbl: "ຊັບສິນ Pi", liveIntLbl: "ດອກເບ້ຍສົດ", netTitle: "ເຄືອຂ່າຍ (8)", sendBtn: "ສົ່ງ", closeBtn: "ປິດ", modWallet: "ກະເປົາ", modTransfer: "ໂອນ", modPay: "ຈ່າຍ", modDeposit: "ຝາກ", modReward: "ລາງວັນ", modUbi: "UBI", modLp: "LP Stake", modPi: "ຍອດ PI" },
+    mn: { heroTitle: "Дараагийн үеийн дижитал санхүү", dashTitle: "Хөрөнгийн самбар", zoomBtn: "Томруулах", totalAssetLbl: "Тооцоолсон хөрөнгө", piAssetLbl: "Pi хөрөнгө", liveIntLbl: "Шууд хүү", netTitle: "Түгээмэл сүлжээ (8)", sendBtn: "Илгээх", closeBtn: "Хаах", modWallet: "Хэтэвч", modTransfer: "Шилжүүлэх", modPay: "Төлөх", modDeposit: "Хадгаламж", modReward: "Шагнал", modUbi: "UBI", modLp: "LP Stake", modPi: "PI үлдэгдэл" },
+    ka: { heroTitle: "ახალი თაობის ციფრული ფინანსები", dashTitle: "აქტივების დაფა", zoomBtn: "გადიდება", totalAssetLbl: "სავარაუდო აქტივები", piAssetLbl: "Pi აქტივები", liveIntLbl: "ცოცხალი სარგებელი", netTitle: "ქსელი (8)", sendBtn: "გაგზავნა", closeBtn: "დახურვა", modWallet: "საფულე", modTransfer: "გადარიცხვა", modPay: "გადახდა", modDeposit: "ანაბარი", modReward: "ჯილდო", modUbi: "UBI", modLp: "LP Stake", modPi: "PI ბალანსი" },
+    am: { heroTitle: "ቀጣይ ትውልድ ዲጂታል ፋይናንስ", dashTitle: "የንብረት ዳሽቦርድ", zoomBtn: "አጉላ", totalAssetLbl: "ጠቅላላ ንብረት", piAssetLbl: "Pi ንብረት", liveIntLbl: "ቀጥታ ወለድ", netTitle: "መረብ (8)", sendBtn: "ላክ", closeBtn: "ዝጋ", modWallet: "ቦርሳ", modTransfer: "ማስተላለፍ", modPay: "ክፍያ", modDeposit: "ተቀማጭ", modReward: "ሽልማት", modUbi: "UBI", modLp: "LP Stake", modPi: "PI ቀሪ" },
+    ne: { heroTitle: "नयाँ पुस्ताको डिजिटल वित्त", dashTitle: "सम्पत्ति ड्यासबोर्ड", zoomBtn: "जुम", totalAssetLbl: "अनुमानित सम्पत्ति", piAssetLbl: "Pi सम्पत्ति", liveIntLbl: "प्रत्यक्ष ब्याज", netTitle: "सञ्जाल (8)", sendBtn: "पठाउनुहोस्", closeBtn: "बन्द", modWallet: "वालेट", modTransfer: "स्थानान्तरण", modPay: "भुक्तानी", modDeposit: "जम्मा", modReward: "पुरस्कार", modUbi: "UBI", modLp: "LP Stake", modPi: "PI ब्यालेन्स" },
+    si: { heroTitle: "ඊළඟ පරම්පරාවේ ඩිජිටල් මූල් ය", dashTitle: "වත්කම් පුවරුව", zoomBtn: "විශාලනය", totalAssetLbl: "ඇස්තමේන්තුගත වත්කම්", piAssetLbl: "Pi වත්කම්", liveIntLbl: "සජීවී පොලී", netTitle: "ජාලය (8)", sendBtn: "යවන්න", closeBtn: "වසන්න", modWallet: "පසුම්බිය", modTransfer: "මාරු", modPay: "ගෙවීම්", modDeposit: "තැන්පතු", modReward: "ත් යාග", modUbi: "UBI", modLp: "LP Stake", modPi: "PI ශේෂය" },
+    is: { heroTitle: "Ný kynslóð stafrænna fjármála", dashTitle: "Eignayfirlit", zoomBtn: "Aðdráttur", totalAssetLbl: "Áætlaðar eignir", piAssetLbl: "Pi-eignir", liveIntLbl: "Vextir í rauntíma", netTitle: "Dreift net (8)", sendBtn: "Senda", closeBtn: "Loka", modWallet: "Vesper", modTransfer: "Millifæra", modPay: "Greiða", modDeposit: "Innlán", modReward: "Verðlaun", modUbi: "UBI", modLp: "LP Stake", modPi: "PI Staða" }
   };
 
   const I18N_60 = {};
   LANGS_60.forEach(([code, label]) => {
-    I18N_60[code] = { ...BASE_KO, _langLabel: label };
+    const base = code === "ko" ? BASE_KO : { ...BASE_KO, ...(CORE_PACKS_60.en || {}) };
+    const pack = CORE_PACKS_60[code] || {};
+    I18N_60[code] = { ...base, ...pack, _langLabel: label };
   });
 
   let currentLang = localStorage.getItem("hkwb_lang") || "ko";
   if (!I18N_60[currentLang]) currentLang = "ko";
   let activePopupNodeId = null, popupMethod = "PI", liveInterestVal = 482658.5782;
+  let pendingAuthAction = null, authStep = 1, authFirstSeq = null;
+  let savedPatternSeq = localStorage.getItem("hkwb_pat_seq") || null;
 
   function t(key) { return (I18N_60[currentLang] && I18N_60[currentLang][key]) || BASE_KO[key] || key; }
-  function nodeTitle(id) { return (NODES_8_CONFIG[id] && NODES_8_CONFIG[id].name) || id; }
+  function nodeTitle(id) { const cfg = NODES_8_CONFIG[id]; return cfg ? t(cfg.nameKey) : id; }
 
   function initLangSelect() {
     const sel = document.getElementById("langSelect");
     sel.innerHTML = LANGS_60.map(([code, label]) => `<option value="${code}">${label}</option>`).join("");
     sel.value = currentLang;
   }
+
   function setLanguage(lang) {
     currentLang = I18N_60[lang] ? lang : "ko";
     localStorage.setItem("hkwb_lang", currentLang);
     document.documentElement.lang = currentLang;
-    document.documentElement.dir = RTL_CODES.has(currentLang) ? "rtl" : "ltr";
+    document.documentElement.dir = RTL_LANGS.has(currentLang) ? "rtl" : "ltr";
+    const sel = document.getElementById("langSelect");
+    if (sel) sel.value = currentLang;
     document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.getAttribute("data-i18n")); });
     document.querySelectorAll("[data-i18n-placeholder]").forEach(el => { el.placeholder = t(el.getAttribute("data-i18n-placeholder")); });
+    syncPatternLabels();
+    syncAuthBadge();
     renderNodes();
+    renderWpAndFaq();
     if (activePopupNodeId && document.getElementById("nodePopupBackdrop").classList.contains("open")) {
       openNodePopup(activePopupNodeId, true);
     }
   }
+
+  function syncPatternLabels() {
+    const badge = document.getElementById("patternStepBadge");
+    if (!badge) return;
+    if (savedPatternSeq) badge.textContent = t("patSaved");
+    else badge.textContent = patStep === 2 ? t("patStep2") : t("patStep1");
+  }
+
   function toggleDrawer(open) {
     document.getElementById("drawer").classList.toggle("open", open);
     document.getElementById("drawerBackdrop").classList.toggle("open", open);
@@ -633,8 +666,8 @@
     document.getElementById("netGrid").innerHTML = NODES_10.map(n => `
       <button type="button" class="net-tile" id="node_${n.id}" onclick="openNodePopup('${n.id}')">
         <div class="net-icon">${n.icon}</div>
-        <div class="net-name">${nodeTitle(n.id)}</div>
-        <div class="net-desc">${n.desc}</div>
+        <div class="net-name">${t(n.nameKey)}</div>
+        <div class="net-desc">${t(n.descKey)}</div>
       </button>
     `).join("");
   }
@@ -644,8 +677,9 @@
     if (!cfg) return;
     activePopupNodeId = nodeId;
     const title = nodeTitle(nodeId);
+    const actionLabel = t(cfg.actionKey);
     document.querySelectorAll(".net-tile").forEach(el => el.classList.toggle("active", el.id === "node_" + nodeId));
-    document.getElementById("nodePopupTitle").textContent = `${cfg.icon} ${title} — 전용 팝업창`;
+    document.getElementById("nodePopupTitle").textContent = `${cfg.icon} ${title}`;
 
     if (cfg.flow === "onion") {
       const isLp = nodeId === "lp";
@@ -655,15 +689,15 @@
           <div class="asset-method-row">
             ${["KRW","USD","PI","CARD"].map(m => `<button type="button" class="method-btn ${popupMethod===m?'active':''}" onclick="popupMethod='${m}';refreshMethodBtns();calcPopupOnion()">${m}</button>`).join("")}
           </div>
-          <label class="field-lbl" for="popAmt">${isLp ? "기준 자산 수량 (1:1 HKWB 페어 자동 계산)" : "예치 수량"}</label>
+          <label class="field-lbl" for="popAmt">${isLp ? "1:1 HKWB" : t("keyVal")}</label>
           <input type="number" id="popAmt" class="input-field" value="${cfg.defaultVal}" oninput="calcPopupOnion()" />
-          <label class="field-lbl" for="popPeriod">기간 선택</label>
+          <label class="field-lbl" for="popPeriod">${t("thPeriod")}</label>
           <select id="popPeriod" class="select-field" onchange="calcPopupOnion()">
-            <option value="6m|8|2|6~9%">6개월 · HKWB 6~9%</option>
-            <option value="1y|10|2|8~12%" selected>1년 · HKWB 8~12%</option>
-            <option value="2y|13|2|10~16%">2년 · HKWB 10~16%</option>
-            <option value="3y|16|2|12~20%">3년 · HKWB 12~20%</option>
-            <option value="5y|21|2|17~25%">5년 · HKWB 17~25%</option>
+            <option value="6m|8|2|6~9%">6M · +2%</option>
+            <option value="1y|10|2|8~12%" selected>1Y · +2%</option>
+            <option value="2y|13|2|10~16%">2Y · +2%</option>
+            <option value="3y|16|2|12~20%">3Y · +2%</option>
+            <option value="5y|21|2|17~25%">5Y · +2%</option>
           </select>
         </div>
         <div class="onion-card">
@@ -673,79 +707,40 @@
         <div class="onion-card">
           <div class="onion-head">${t("layer3")}</div>
           <div class="btn-row-3">
-            <button type="button" class="btn-gold" onclick="execOnionPopup('${nodeId}')">${cfg.actionLabel}</button>
+            <button type="button" class="btn-gold" onclick="requestPatternAuth(()=>execOnionPopup('${nodeId}'))">${actionLabel}</button>
             <button type="button" class="btn-dark" onclick="closeNodePopup();scrollToBottomSec();">${t("patternBtn")}</button>
-            <button type="button" class="btn-dark" onclick="execEarlyPopup('${nodeId}')">${t("earlyBtn")}</button>
+            <button type="button" class="btn-dark" onclick="requestPatternAuth(()=>execEarlyPopup('${nodeId}'))">${t("earlyBtn")}</button>
           </div>
         </div>
       `;
       calcPopupOnion();
     } else if (cfg.flow === "transfer") {
       document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>송금 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popTo">수신자 (받는 사람 지갑 주소 또는 계정)</label>
-        <input type="text" id="popTo" class="input-field" value="GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ" placeholder="받는 분 주소 입력" />
-        <label class="field-lbl" for="popVal">송금 수량</label>
+        <div class="meta-box" style="margin-bottom:10px;"><strong>API</strong><span>${cfg.endpoint}</span></div>
+        <label class="field-lbl" for="popTo">${t("keyTo")}</label>
+        <input type="text" id="popTo" class="input-field" value="GBDZQSKO6I5VH5KUUEXQAQWPBHPEJVISH4N2K2AQERDKQYMPRKLNSVFQ" />
+        <label class="field-lbl" for="popVal">${t("keyVal")}</label>
         <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="메모 (추천인 ljw2358)" />
+        <label class="field-lbl" for="popMemo">${t("keyMemo")}</label>
+        <input type="text" id="popMemo" class="input-field" placeholder="ljw2358" />
         <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execTransferPopup('${nodeId}')">${cfg.actionLabel}</button>
-          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>
-      `;
-    } else if (cfg.flow === "wallet") {
-      document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>지갑 연동 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popVal">지갑 주소</label>
-        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="메모 (추천인 ljw2358)" />
-        <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
-          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>
-      `;
-    } else if (cfg.flow === "pay") {
-      document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>결제 승인 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popVal">주문/결제 코드</label>
-        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">결제 메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="가맹점·결제 메모" />
-        <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
-          <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
-        </div>
-      `;
-    } else if (cfg.flow === "claim") {
-      document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>수령 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <label class="field-lbl" for="popVal">수령 대상 (추천인 코드 또는 지갑 주소)</label>
-        <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">수령 메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="수령 메모" />
-        <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
+          <button type="button" class="btn-gold" onclick="requestPatternAuth(()=>execTransferPopup('${nodeId}'))">${actionLabel}</button>
           <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
         </div>
       `;
     } else {
       document.getElementById("nodePopupBody").innerHTML = `
-        <div class="meta-box" style="margin-bottom:10px;"><strong>원장 조회 엔드포인트</strong><span>${cfg.endpoint}</span></div>
-        <div class="meta-box" style="margin-bottom:10px;"><strong>현재 연동 잔고</strong><span>11,778.8954 π</span></div>
-        <label class="field-lbl" for="popVal">조회 대상 주소</label>
+        <div class="meta-box" style="margin-bottom:10px;"><strong>API</strong><span>${cfg.endpoint}</span></div>
         <input type="text" id="popVal" class="input-field" value="${cfg.defaultVal}" />
-        <label class="field-lbl" for="popMemo">조회 메모</label>
-        <input type="text" id="popMemo" class="input-field" placeholder="조회 메모" />
+        <input type="text" id="popMemo" class="input-field" placeholder="ljw2358" />
         <div class="btn-row">
-          <button type="button" class="btn-gold" onclick="execSimplePopup('${nodeId}')">${cfg.actionLabel}</button>
+          <button type="button" class="btn-gold" onclick="requestPatternAuth(()=>execSimplePopup('${nodeId}'))">${actionLabel}</button>
           <button type="button" class="btn-dark" onclick="closeNodePopup()">${t("closeBtn")}</button>
         </div>
       `;
     }
     if (!keepLog) {
-      const initLog = { [t("keyMod")]: nodeId, [t("keyName")]: title, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
+      const initLog = { [t("keyMod")]: nodeId, [t("keyName")]: title, lang: currentLang, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
       document.getElementById("nodePopupLog").textContent = JSON.stringify(initLog, null, 2);
     }
     document.getElementById("nodePopupBackdrop").classList.add("open");
@@ -756,79 +751,38 @@
       btn.classList.toggle("active", btn.textContent.trim() === popupMethod);
     });
   }
-
   function calcPopupOnion() {
     const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
     const raw = (document.getElementById("popPeriod")?.value || "1y|10|2|8~12%").split("|");
     const rate = parseFloat(raw[1]) || 10;
     const el = document.getElementById("popCalc");
     const isLp = activePopupNodeId === "lp";
-    const lpLine = isLp
-      ? `<div>• <strong>1:1 매칭 페어</strong>: ${amt.toLocaleString()} ${popupMethod} + ${amt.toLocaleString()} HKWB (총 ${amt.toLocaleString()}쌍)</div>`
-      : "";
-    if (el) {
-      el.innerHTML = `
-        ${lpLine}
-        <div>• 만기 예상 이자 (~${rate}%): <strong>+${(amt*rate/100).toLocaleString()} ${popupMethod}</strong></div>
-        <div>• 중도 해지 (2%): <strong>${(amt*0.02).toLocaleString()} ${popupMethod}</strong></div>
-      `;
-    }
+    const lpLine = isLp ? `<div>• <strong>1:1</strong>: ${amt.toLocaleString()} ${popupMethod} + ${amt.toLocaleString()} HKWB</div>` : "";
+    if (el) el.innerHTML = `${lpLine}<div>• ~${rate}%: <strong>+${(amt*rate/100).toLocaleString()} ${popupMethod}</strong></div><div>• 2%: <strong>${(amt*0.02).toLocaleString()} ${popupMethod}</strong></div>`;
   }
-
   function execOnionPopup(nodeId) {
     const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
     const raw = (document.getElementById("popPeriod")?.value || "1y|10|2|8~12%").split("|");
     const gain = amt * (parseFloat(raw[1]) || 10) / 100;
-    const isLp = nodeId === "lp";
     liveInterestVal += gain;
     document.getElementById("liveInterestView").textContent = "₩ " + liveInterestVal.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
-    const out = isLp
-      ? {
-          [t("keyMod")]: nodeId,
-          [t("keyName")]: nodeTitle(nodeId),
-          매칭비율: "1:1",
-          자산A: `${amt} ${popupMethod}`,
-          자산B: `${amt} HKWB`,
-          예상이자: `${gain} ${popupMethod}`,
-          [t("keyRef")]: "ljw2358",
-          [t("keyTime")]: new Date().toISOString()
-        }
-      : {
-          [t("keyMod")]: nodeId,
-          [t("keyName")]: nodeTitle(nodeId),
-          [t("keyVal")]: amt,
-          단위: popupMethod,
-          예상이자: `${gain} ${popupMethod}`,
-          [t("keyRef")]: "ljw2358",
-          [t("keyTime")]: new Date().toISOString()
-        };
-    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
-    document.getElementById("testPiLog").innerHTML = `<strong>${nodeTitle(nodeId)}:</strong><span>${isLp ? `1:1 (${amt} ${popupMethod} + ${amt} HKWB)` : `${amt} ${popupMethod}`} (+${gain})</span>`;
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), [t("keyVal")]: amt, gain, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() }, null, 2);
   }
-
   function execEarlyPopup(nodeId) {
     const amt = Math.max(0, parseFloat(document.getElementById("popAmt")?.value) || 0);
-    const out = { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), 중도해지2퍼센트: amt * 0.02, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
-    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ [t("keyMod")]: nodeId, exit2: amt * 0.02, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() }, null, 2);
   }
-
   function execTransferPopup(nodeId) {
     const to = document.getElementById("popTo")?.value.trim() || "";
     const val = document.getElementById("popVal")?.value.trim() || "";
     const memo = document.getElementById("popMemo")?.value.trim() || "";
-    const out = { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), [t("keyTo")]: to, [t("keyVal")]: val, [t("keyMemo")]: memo, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
-    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
-    document.getElementById("testPiLog").innerHTML = `<strong>${nodeTitle(nodeId)}:</strong><span>${to || "수신자 미입력"} · ${val}</span>`;
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ [t("keyMod")]: nodeId, [t("keyTo")]: to, [t("keyVal")]: val, [t("keyMemo")]: memo, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() }, null, 2);
   }
-
   function execSimplePopup(nodeId) {
     const val = document.getElementById("popVal")?.value.trim() || "";
     const memo = document.getElementById("popMemo")?.value.trim() || "";
-    const out = { [t("keyMod")]: nodeId, [t("keyName")]: nodeTitle(nodeId), [t("keyVal")]: val, [t("keyMemo")]: memo, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() };
-    document.getElementById("nodePopupLog").textContent = JSON.stringify(out, null, 2);
-    document.getElementById("testPiLog").innerHTML = `<strong>${nodeTitle(nodeId)}:</strong><span>${val}</span>`;
+    document.getElementById("nodePopupLog").textContent = JSON.stringify({ [t("keyMod")]: nodeId, [t("keyVal")]: val, [t("keyMemo")]: memo, [t("keyRef")]: "ljw2358", [t("keyTime")]: new Date().toISOString() }, null, 2);
   }
-
   function openDetachedPopup() {
     if (!activePopupNodeId) return;
     const cfg = NODES_8_CONFIG[activePopupNodeId];
@@ -843,64 +797,119 @@
       document.querySelectorAll(".net-tile").forEach(el => el.classList.remove("active"));
       document.getElementById("node_" + n.id)?.classList.add("active");
     }, i * 60));
-    document.getElementById("testPiLog").innerHTML = `<strong>테스트 파이:</strong><span>8 / 8 정상</span>`;
+    document.getElementById("testPiLog").innerHTML = `<strong>${t("testPiStatusLbl")}</strong><span>8 / 8 OK</span>`;
   }
-
   function sendPinni() {
     const inp = document.getElementById("pinniInput"), q = inp.value.trim();
     if (!q) return;
-    document.getElementById("pinniBox").innerHTML = `<strong>삐니:</strong> <span>${q}</span>`;
+    document.getElementById("pinniBox").innerHTML = `<strong>${t("pinniTitle")}:</strong> <span>${q}</span>`;
     inp.value = "";
   }
 
   function renderWpAndFaq() {
-    document.getElementById("accWp").innerHTML = Array.from({ length: 6 }, (_, s) => `
-      <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('wp_${s}')"><span>백서 섹션 #${s+1}</span><span>▼</span></button>
-        <div class="acc-body-2" id="wp_${s}">백서 100선 섹션 ${s+1}</div>
-      </div>`).join("");
-    document.getElementById("accFaq").innerHTML = Array.from({ length: 4 }, (_, f) => `
-      <div class="acc-layer-2">
-        <button class="acc-btn-2" onclick="toggleAcc('faq_${f}')"><span>FAQ #${f+1}</span><span>▼</span></button>
-        <div class="acc-body-2" id="faq_${f}">UBI 30% · HK홀딩스 30% · 중도 해지 2%</div>
-      </div>`).join("");
+    const chapters = t("wpChapters") || BASE_KO.wpChapters;
+    const prefix = t("wpItemPrefix") || BASE_KO.wpItemPrefix;
+    let idx = 1;
+    document.getElementById("accWp").innerHTML = chapters.map((ch, s) => {
+      const count = s === 5 ? 20 : 16;
+      const items = [];
+      for (let k = 0; k < count; k++) {
+        items.push(`<div class="wp-item">${idx}. ${prefix} #${idx} · ${ch}</div>`);
+        idx++;
+      }
+      return `<div class="acc-layer-2"><button class="acc-btn-2" onclick="toggleAcc('wp_${s}')"><span>${ch}</span><span>▼</span></button><div class="acc-body-2" id="wp_${s}">${items.join("")}</div></div>`;
+    }).join("");
+
+    const faqs = BASE_KO.faqItems;
+    const fPrefix = t("faqPrefix") || BASE_KO.faqPrefix;
+    document.getElementById("accFaq").innerHTML = faqs.map((qa, f) =>
+      `<div class="acc-layer-2"><button class="acc-btn-2" onclick="toggleAcc('faq_${f}')"><span>${fPrefix} #${f + 1}</span><span>▼</span></button><div class="acc-body-2" id="faq_${f}">${qa}</div></div>`
+    ).join("");
   }
 
   let patStep = 1, firstPattern = null, currentStroke = [], isDrawing = false;
+  let authStroke = [], authDrawing = false;
   const DOT_COORDS = [[32,32],[96,32],[160,32],[32,96],[96,96],[160,96],[32,160],[96,160],[160,160]];
-  function initPatternLock() {
-    const layer = document.getElementById("patternDotsLayer"), wrap = document.getElementById("patternWrap");
+
+  function bindPatternPad(layerId, wrapId, polyId, getState, setState, onComplete) {
+    const layer = document.getElementById(layerId), wrap = document.getElementById(wrapId);
     layer.innerHTML = "";
     for (let i = 0; i < 9; i++) {
       const dot = document.createElement("div");
       dot.className = "dot-node";
-      dot.addEventListener("pointerdown", e => { e.preventDefault(); isDrawing = true; currentStroke = [i]; updatePatternVisuals(); });
-      dot.addEventListener("pointerenter", () => { if (isDrawing && !currentStroke.includes(i)) { currentStroke.push(i); updatePatternVisuals(); } });
+      dot.addEventListener("pointerdown", e => { e.preventDefault(); setState(true, [i]); paintPad(layerId, polyId, [i]); });
+      dot.addEventListener("pointerenter", () => {
+        const st = getState();
+        if (st.drawing && !st.stroke.includes(i)) { const next = st.stroke.concat(i); setState(true, next); paintPad(layerId, polyId, next); }
+      });
       layer.appendChild(dot);
     }
     wrap.addEventListener("pointermove", e => {
-      if (!isDrawing) return;
+      const st = getState();
+      if (!st.drawing) return;
       const r = wrap.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let next = st.stroke.slice(), changed = false;
       for (let i = 0; i < DOT_COORDS.length; i++) {
-        if (Math.hypot(x - DOT_COORDS[i][0], y - DOT_COORDS[i][1]) <= 22 && !currentStroke.includes(i)) { currentStroke.push(i); updatePatternVisuals(); }
+        if (Math.hypot(x - DOT_COORDS[i][0], y - DOT_COORDS[i][1]) <= 22 && !next.includes(i)) { next.push(i); changed = true; }
       }
+      if (changed) { setState(true, next); paintPad(layerId, polyId, next); }
     });
-    window.addEventListener("pointerup", () => { if (isDrawing) { isDrawing = false; evaluateStrokeComplete(); } });
+    window.addEventListener("pointerup", () => {
+      const st = getState();
+      if (st.drawing) { setState(false, st.stroke); onComplete(st.stroke); }
+    });
   }
-  function updatePatternVisuals() {
-    document.querySelectorAll("#patternDotsLayer .dot-node").forEach((d, i) => d.classList.toggle("active", currentStroke.includes(i)));
-    document.getElementById("patternPolyline").setAttribute("points", currentStroke.map(i => DOT_COORDS[i].join(",")).join(" "));
+  function paintPad(layerId, polyId, stroke) {
+    document.querySelectorAll(`#${layerId} .dot-node`).forEach((d, i) => d.classList.toggle("active", stroke.includes(i)));
+    document.getElementById(polyId).setAttribute("points", stroke.map(i => DOT_COORDS[i].join(",")).join(" "));
+  }
+  function initPatternLock() {
+    bindPatternPad("patternDotsLayer", "patternWrap", "patternPolyline",
+      () => ({ drawing: isDrawing, stroke: currentStroke }), (d, s) => { isDrawing = d; currentStroke = s; }, evaluateStrokeComplete);
+    bindPatternPad("authDotsLayer", "authPatternWrap", "authPolyline",
+      () => ({ drawing: authDrawing, stroke: authStroke }), (d, s) => { authDrawing = d; authStroke = s; }, evaluateAuthComplete);
+    syncPatternLabels();
   }
   function evaluateStrokeComplete() {
-    if (currentStroke.length < 3) { currentStroke = []; updatePatternVisuals(); return; }
+    if (currentStroke.length < 3) { currentStroke = []; paintPad("patternDotsLayer", "patternPolyline", []); return; }
     const seq = currentStroke.join("-");
     const fb = document.getElementById("patternFeedback"), badge = document.getElementById("patternStepBadge");
-    if (patStep === 1) { firstPattern = seq; patStep = 2; badge.textContent = "2단계: 같은 패턴을 다시 그리세요"; fb.textContent = seq; }
-    else { fb.textContent = (seq === firstPattern ? "패턴 등록 완료: " : "불일치: ") + seq; patStep = 1; firstPattern = null; badge.textContent = "1단계: 새 패턴을 선으로 이어 그리세요"; }
-    currentStroke = []; updatePatternVisuals();
+    if (!savedPatternSeq) {
+      if (patStep === 1) { firstPattern = seq; patStep = 2; badge.textContent = t("patStep2"); fb.textContent = seq; }
+      else if (seq === firstPattern) { savedPatternSeq = seq; localStorage.setItem("hkwb_pat_seq", seq); patStep = 1; firstPattern = null; badge.textContent = t("patSaved"); fb.textContent = "OK: " + seq; }
+      else { patStep = 1; firstPattern = null; badge.textContent = t("patStep1"); fb.textContent = "ERR: " + seq; }
+    } else {
+      fb.textContent = (seq === savedPatternSeq ? "OK: " : "ERR: ") + seq;
+    }
+    currentStroke = []; paintPad("patternDotsLayer", "patternPolyline", []);
   }
-  function resetCurrentStroke() { currentStroke = []; isDrawing = false; updatePatternVisuals(); }
-  function fullResetPattern() { patStep = 1; firstPattern = null; resetCurrentStroke(); }
+  function resetCurrentStroke() { currentStroke = []; isDrawing = false; paintPad("patternDotsLayer", "patternPolyline", []); }
+  function fullResetPattern() { patStep = 1; firstPattern = null; savedPatternSeq = null; localStorage.removeItem("hkwb_pat_seq"); resetCurrentStroke(); resetAuthStroke(); syncPatternLabels(); }
+  function requestPatternAuth(fn) {
+    pendingAuthAction = fn; authStep = 1; authFirstSeq = null; resetAuthStroke(); syncAuthBadge();
+    document.getElementById("authPatternBackdrop").classList.add("open");
+  }
+  function syncAuthBadge() {
+    const b = document.getElementById("authPatternBadge");
+    if (!b) return;
+    if (savedPatternSeq) b.textContent = t("patSaved");
+    else b.textContent = authStep === 1 ? t("patStep1") : t("patStep2");
+  }
+  function resetAuthStroke() { authStroke = []; authDrawing = false; paintPad("authDotsLayer", "authPolyline", []); }
+  function cancelAuthPattern() { pendingAuthAction = null; resetAuthStroke(); document.getElementById("authPatternBackdrop").classList.remove("open"); }
+  function evaluateAuthComplete() {
+    if (authStroke.length < 3) { resetAuthStroke(); return; }
+    const seq = authStroke.join("-");
+    const msg = document.getElementById("authPatternMsg");
+    if (!savedPatternSeq) {
+      if (authStep === 1) { authFirstSeq = seq; authStep = 2; msg.textContent = "2/2: " + seq; syncAuthBadge(); resetAuthStroke(); return; }
+      if (seq !== authFirstSeq) { authStep = 1; authFirstSeq = null; msg.textContent = "ERR: " + seq; syncAuthBadge(); resetAuthStroke(); return; }
+      savedPatternSeq = seq; localStorage.setItem("hkwb_pat_seq", seq); syncPatternLabels();
+    } else if (seq !== savedPatternSeq) {
+      msg.textContent = "ERR: " + seq; resetAuthStroke(); return;
+    }
+    const fn = pendingAuthAction; cancelAuthPattern(); if (typeof fn === "function") fn();
+  }
 
   setInterval(() => {
     liveInterestVal += 0.0042;
@@ -908,7 +917,7 @@
     if (el) el.textContent = "₩ " + liveInterestVal.toLocaleString(undefined, { minimumFractionDigits: 4, maximumFractionDigits: 4 });
   }, 1000);
 
-  initLangSelect(); renderWpAndFaq(); initPatternLock(); setLanguage(currentLang);
+  initLangSelect(); initPatternLock(); setLanguage(currentLang);
 </script>
 </body>
 </html>
