@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HKWB · 파이 채굴 &amp; UBI 투명 장부 콘솔</title>
+  <title>HK-WEB3 · 파이 채굴 &amp; UBI 투명 장부 콘솔 (60개국어 · QR · FAQ)</title>
   <style>
     :root {
       --bg-navy: #070b1a;
       --bg-purple: #1b1138;
-      --card-bg: rgba(18, 25, 54, 0.88);
-      --border-gold: rgba(240, 198, 95, 0.42);
+      --card-bg: rgba(18, 25, 54, 0.9);
+      --border-gold: rgba(240, 198, 95, 0.45);
       --gold: #f5c85c;
       --gold-soft: #ffe59e;
       --purple-glow: #8f6bff;
@@ -21,29 +21,31 @@
 
     * { box-sizing: border-box; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       margin: 0;
       min-height: 100vh;
       font-family: "Malgun Gothic", "Apple SD Gothic Neo", system-ui, -apple-system, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 15% 10%, rgba(143, 107, 255, 0.28), transparent 42%),
+        radial-gradient(circle at 15% 10%, rgba(143, 107, 255, 0.3), transparent 42%),
         radial-gradient(circle at 85% 20%, rgba(245, 200, 92, 0.18), transparent 38%),
         linear-gradient(160deg, var(--bg-navy) 0%, var(--bg-purple) 55%, #090e22 100%);
-      padding-bottom: 84px;
+      padding-bottom: 88px;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 30;
       backdrop-filter: blur(12px);
-      background: rgba(8, 13, 30, 0.86);
+      background: rgba(8, 13, 30, 0.88);
       border-bottom: 1px solid var(--border-gold);
-      padding: 14px 20px;
+      padding: 12px 18px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
     }
@@ -68,14 +70,13 @@
 
     .brand h1 {
       margin: 0;
-      font-size: 1.05rem;
-      letter-spacing: 0.02em;
+      font-size: 1.02rem;
       color: var(--gold-soft);
     }
 
     .brand p {
       margin: 2px 0 0;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
     }
 
@@ -86,14 +87,23 @@
       align-items: center;
     }
 
+    select, input {
+      background: rgba(9, 13, 28, 0.92);
+      color: var(--text-main);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+
     button {
       cursor: pointer;
       border: 1px solid var(--border-gold);
-      background: rgba(31, 41, 86, 0.85);
+      background: rgba(31, 41, 86, 0.88);
       color: var(--text-main);
-      padding: 9px 14px;
+      padding: 8px 13px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       transition: transform 0.12s ease, background 0.15s ease;
     }
@@ -110,15 +120,16 @@
     }
 
     .container {
-      max-width: 1240px;
-      margin: 22px auto;
+      max-width: 1280px;
+      margin: 20px auto;
       padding: 0 16px;
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.4fr 1fr;
       gap: 18px;
+      align-items: start;
     }
 
-    @media (max-width: 920px) {
+    @media (max-width: 960px) {
       .container { grid-template-columns: 1fr; }
     }
 
@@ -128,9 +139,8 @@
       border-radius: 16px;
       padding: 18px;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+      margin-bottom: 16px;
     }
-
-    .card + .card { margin-top: 16px; }
 
     .card-title {
       margin: 0 0 14px;
@@ -140,6 +150,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .grid-2x3 {
@@ -153,17 +164,17 @@
     }
 
     .kpi {
-      background: rgba(10, 15, 34, 0.78);
+      background: rgba(10, 15, 34, 0.8);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 12px;
       padding: 12px;
     }
 
-    .kpi .label { font-size: 0.76rem; color: var(--text-muted); }
-    .kpi .value { margin-top: 6px; font-size: 1.15rem; font-weight: 700; color: var(--gold-soft); }
-    .kpi .sub { margin-top: 4px; font-size: 0.74rem; color: var(--ok); }
+    .kpi .label { font-size: 0.75rem; color: var(--text-muted); }
+    .kpi .value { margin-top: 6px; font-size: 1.12rem; font-weight: 700; color: var(--gold-soft); }
+    .kpi .sub { margin-top: 4px; font-size: 0.73rem; color: var(--ok); }
 
-    .mining-controls {
+    .controls-row {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
@@ -173,11 +184,10 @@
     .alloc-bars {
       display: grid;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 14px;
     }
 
-    .bar-row { font-size: 0.85rem; }
-    .bar-head { display: flex; justify-content: space-between; margin-bottom: 5px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.84rem; margin-bottom: 4px; }
     .bar-track {
       height: 9px;
       border-radius: 999px;
@@ -189,28 +199,9 @@
       background: linear-gradient(90deg, var(--purple-glow), var(--gold));
     }
 
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      background: rgba(9, 13, 28, 0.85);
-      border: 1px dashed var(--border-gold);
-    }
-
-    .qr-meta {
-      width: 100%;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      word-break: break-all;
-      text-align: center;
-    }
-
     .table-wrap {
       overflow-x: auto;
-      max-height: 340px;
+      max-height: 310px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.09);
     }
@@ -235,11 +226,30 @@
       color: var(--gold-soft);
     }
 
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(9, 13, 28, 0.88);
+      border: 1px dashed var(--border-gold);
+    }
+
+    .qr-meta {
+      width: 100%;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      word-break: break-all;
+      text-align: center;
+    }
+
     details {
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       padding: 10px 14px;
-      background: rgba(11, 16, 36, 0.72);
+      background: rgba(11, 16, 36, 0.74);
       margin-top: 10px;
     }
 
@@ -247,19 +257,27 @@
       cursor: pointer;
       font-weight: 700;
       color: var(--gold-soft);
+      font-size: 0.88rem;
+    }
+
+    details p {
+      margin: 8px 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .pattern-grid {
       display: grid;
-      grid-template-columns: repeat(3, 56px);
+      grid-template-columns: repeat(3, 52px);
       gap: 10px;
       justify-content: center;
-      margin: 14px 0 8px;
+      margin: 12px 0 8px;
     }
 
     .pattern-dot {
-      width: 56px;
-      height: 56px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
       border: 2px solid var(--border-gold);
       background: rgba(20, 27, 58, 0.9);
@@ -273,7 +291,7 @@
     }
 
     .chat-log {
-      max-height: 220px;
+      max-height: 200px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -284,47 +302,37 @@
     .msg {
       padding: 9px 12px;
       border-radius: 12px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       line-height: 1.45;
     }
 
-    .msg.bot { background: rgba(143, 107, 255, 0.2); border: 1px solid rgba(143, 107, 255, 0.45); }
-    .msg.user { background: rgba(245, 200, 92, 0.16); border: 1px solid rgba(245, 200, 92, 0.4); align-self: flex-end; }
+    .msg.bot { background: rgba(143, 107, 255, 0.22); border: 1px solid rgba(143, 107, 255, 0.45); }
+    .msg.user { background: rgba(245, 200, 92, 0.18); border: 1px solid rgba(245, 200, 92, 0.42); align-self: flex-end; }
 
     .chat-row { display: flex; gap: 8px; }
-    .chat-row input {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-gold);
-      background: rgba(9, 13, 28, 0.9);
-      color: var(--text-main);
-    }
+    .chat-row input { flex: 1; }
 
     .bottom-nav {
       position: fixed;
       left: 0;
       right: 0;
       bottom: 0;
-      z-index: 30;
+      z-index: 40;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       padding: 8px 12px;
-      background: rgba(7, 11, 26, 0.94);
+      background: rgba(7, 11, 26, 0.95);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border-gold);
     }
 
-    .bottom-nav button {
-      padding: 8px 6px;
-      font-size: 0.8rem;
-    }
+    .bottom-nav button { padding: 8px 6px; font-size: 0.8rem; }
 
     .toast {
       position: fixed;
       right: 18px;
-      bottom: 76px;
+      bottom: 78px;
       z-index: 50;
       padding: 10px 14px;
       border-radius: 10px;
@@ -345,14 +353,15 @@
     <div class="brand">
       <div class="brand-badge">HK</div>
       <div>
-        <h1>HKWB 파이 채굴 &amp; UBI 투명 장부</h1>
-        <p>10대 분산 연동망 제외 · 추천코드 ljw2358 · hkwb.world</p>
+        <h1 id="uiTitle">HK-WEB3 파이 채굴 &amp; UBI 투명 장부</h1>
+        <p id="uiSubtitle">10대 분산 연동망 제외 · 단일 노드 직접 운영 · 추천코드 ljw2358 · 코드 6790</p>
       </div>
     </div>
     <div class="header-actions">
+      <select id="langSelect" aria-label="60개국어 선택"></select>
       <button class="gold" id="btnToggleMining">채굴 시작</button>
       <button id="btnClaimReward">보상 적립</button>
-      <button id="btnExportCsv">장부 CSV 내보내기</button>
+      <button id="btnExportCsv">CSV 내보내기</button>
     </div>
   </header>
 
@@ -360,8 +369,8 @@
     <section>
       <div class="card" id="secMining">
         <h2 class="card-title">
-          <span>파이 채굴 엔진 (단일 노드 직접 연동)</span>
-          <span id="miningStatus" style="font-size:0.82rem;color:var(--warn);">대기 중</span>
+          <span>파이 채굴 엔진 (ASAP 직접 관리)</span>
+          <span id="miningStatus" style="font-size:0.84rem;color:var(--warn);">대기 중</span>
         </h2>
 
         <div class="grid-2x3">
@@ -373,46 +382,46 @@
           <div class="kpi">
             <div class="label">시간당 채굴 속도</div>
             <div class="value" id="kpiRate">0.2400 π/h</div>
-            <div class="sub">추천 부스트 포함</div>
+            <div class="sub">부스트 반영</div>
           </div>
           <div class="kpi">
             <div class="label">UBI 적립 풀 (30%)</div>
             <div class="value" id="kpiUbi">0.0000 π</div>
-            <div class="sub">순이익 30% 배분</div>
+            <div class="sub">순이익 30%</div>
           </div>
           <div class="kpi">
             <div class="label">HK 홀딩스 (30%)</div>
             <div class="value" id="kpiHoldings">0.0000 π</div>
-            <div class="sub">순이익 30% 배분</div>
+            <div class="sub">순이익 30%</div>
           </div>
           <div class="kpi">
             <div class="label">운영·유동성 (40%)</div>
             <div class="value" id="kpiOps">0.0000 π</div>
-            <div class="sub">순이익 40% 배분</div>
+            <div class="sub">순이익 40%</div>
           </div>
           <div class="kpi">
             <div class="label">연속 채굴 시간</div>
             <div class="value" id="kpiUptime">00:00:00</div>
-            <div class="sub">로컬 저장 자동백업</div>
+            <div class="sub">로컬 자동 저장</div>
           </div>
         </div>
 
-        <div class="mining-controls">
+        <div class="controls-row">
           <button class="gold" id="btnBoost">채굴 부스트 (+15%)</button>
-          <button id="btnDistribute">UBI·홀딩스·운영 정산 기록</button>
+          <button id="btnDistribute">30/30/40 정산 기록</button>
           <button id="btnResetState">상태 초기화</button>
         </div>
 
         <div class="alloc-bars">
-          <div class="bar-row">
-            <div class="bar-head"><span>기본소득(UBI) 배분</span><span>30%</span></div>
+          <div>
+            <div class="bar-head"><span>기본소득(UBI)</span><span>30%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
           </div>
-          <div class="bar-row">
-            <div class="bar-head"><span>HK 홀딩스 배분</span><span>30%</span></div>
+          <div>
+            <div class="bar-head"><span>HK 홀딩스</span><span>30%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:30%"></div></div>
           </div>
-          <div class="bar-row">
+          <div>
             <div class="bar-head"><span>기업 운영·유동성</span><span>40%</span></div>
             <div class="bar-track"><div class="bar-fill" style="width:40%"></div></div>
           </div>
@@ -422,7 +431,7 @@
       <div class="card" id="secLedger">
         <h2 class="card-title">
           <span>투명 장부 (채굴 · UBI · 홀딩스 · 운영)</span>
-          <span id="ledgerCount" style="font-size:0.82rem;color:var(--text-muted);">0건</span>
+          <span id="ledgerCount" style="font-size:0.84rem;color:var(--text-muted);">0건</span>
         </h2>
         <div class="table-wrap">
           <table>
@@ -441,17 +450,41 @@
           </table>
         </div>
       </div>
+
+      <div class="card" id="secFaq">
+        <h2 class="card-title"><span>자주 묻는 질문 (FAQ)</span></h2>
+        <details open>
+          <summary>Q1. 10대 분산 연동망은 왜 빠졌나요?</summary>
+          <p>혜공 형님 요청에 따라 중복 노드 연동망을 제거하고, 파이 채굴과 UBI·홀딩스·운영 정산만 즉시 실행되도록 단순화했습니다.</p>
+        </details>
+        <details>
+          <summary>Q2. 수익 배분 비율은 어떻게 되나요?</summary>
+          <p>기본소득(UBI) 30%, HK 홀딩스 30%, 기업 운영·유동성 40%로 투명 장부에 자동 계산되어 기록됩니다.</p>
+        </details>
+        <details>
+          <summary>Q3. 60개국어 선택기는 어디서 바꾸나요?</summary>
+          <p>상단 헤더의 언어 드롭다운에서 60개 언어를 선택할 수 있으며, 화면과 QR 메타데이터에 즉시 반영됩니다.</p>
+        </details>
+        <details>
+          <summary>Q4. 장부 데이터는 어디에 저장되고 내보낼 수 있나요?</summary>
+          <p>브라우저 localStorage에 자동 저장되며, 상단 ‘CSV 내보내기’ 버튼으로 엑셀·시트 분석용 파일로 내려받을 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>Q5. 모바일이나 좁은 창에서 QR과 FAQ가 안 보일 때는요?</summary>
+          <p>하단 4버튼 내비게이션(채굴 · 장부 · QR·FAQ · 삐니)을 누르면 해당 섹션으로 바로 이동합니다.</p>
+        </details>
+      </div>
     </section>
 
     <aside>
       <div class="card" id="secQr">
         <h2 class="card-title"><span>오른쪽 지갑 QR 코드</span></h2>
         <div class="qr-box">
-          <canvas id="qrCanvas" width="180" height="180" aria-label="지갑 QR 코드"></canvas>
-          <div class="qr-meta" id="qrText">HKWB:PI:ljw2358:DIRECT-MINING</div>
+          <canvas id="qrCanvas" width="184" height="184" aria-label="지갑 QR 코드"></canvas>
+          <div class="qr-meta" id="qrText">HKWB:PI:ljw2358:6790:DIRECT-MINING:KO</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
             <button id="btnCopyWallet">주소 복사</button>
-            <button id="btnCycleQr">QR 갱신</button>
+            <button id="btnCycleQr">QR 전환</button>
           </div>
         </div>
 
@@ -468,10 +501,10 @@
       <div class="card" id="secAssistant">
         <h2 class="card-title"><span>고객센터 ASI 삐니</span></h2>
         <div class="chat-log" id="chatLog">
-          <div class="msg bot">혜공 형님, 10대 분산 연동망은 제외하고 파이 채굴과 UBI·홀딩스·운영 투명 장부만 깔끔하게 맞춰 두었습니다.</div>
+          <div class="msg bot">혜공 형님, 10대 분산 연동망은 제외했고 QR 코드·FAQ·60개국어 선택기·투명 장부까지 한 파일로 정리했습니다.</div>
         </div>
         <div class="chat-row">
-          <input id="chatInput" type="text" placeholder="채굴, UBI, 장부, QR 문의..." />
+          <input id="chatInput" type="text" placeholder="채굴, UBI, QR, FAQ 문의..." />
           <button class="gold" id="btnSendChat">전송</button>
         </div>
       </div>
@@ -481,15 +514,31 @@
   <nav class="bottom-nav" aria-label="하단 내비게이션">
     <button onclick="scrollToId('secMining')">채굴</button>
     <button onclick="scrollToId('secLedger')">장부</button>
-    <button onclick="scrollToId('secQr')">QR·보안</button>
+    <button onclick="scrollToId('secQr')">QR·FAQ</button>
     <button onclick="scrollToId('secAssistant')">삐니</button>
   </nav>
 
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "hkwb_direct_mining_ledger_v1";
+    const LANGS_60 = [
+      ["ko","한국어"],["en","English"],["ja","日本語"],["zh-CN","简体中文"],["zh-TW","繁體中文"],
+      ["es","Español"],["fr","Français"],["de","Deutsch"],["it","Italiano"],["pt","Português"],
+      ["ru","Русский"],["ar","العربية"],["hi","हिन्दी"],["vi","Tiếng Việt"],["th","ไทย"],
+      ["id","Bahasa Indonesia"],["ms","Bahasa Melayu"],["tr","Türkçe"],["nl","Nederlands"],["pl","Polski"],
+      ["sv","Svenska"],["no","Norsk"],["da","Dansk"],["fi","Suomi"],["el","Ελληνικά"],
+      ["cs","Čeština"],["hu","Magyar"],["ro","Română"],["uk","Українська"],["he","עברית"],
+      ["fa","فارسی"],["ur","اردو"],["bn","বাংলা"],["ta","தமிழ்"],["te","తెలుగు"],
+      ["mr","मराठी"],["gu","ગુજરાતી"],["kn","ಕನ್ನಡ"],["ml","മലയാളം"],["pa","ਪੰਜਾਬੀ"],
+      ["sw","Kiswahili"],["af","Afrikaans"],["am","አማርኛ"],["fil","Filipino"],["km","ខ្មែរ"],
+      ["lo","ລາວ"],["my","မြန်မာ"],["ne","नेपाली"],["si","සිංහල"],["ka","ქართული"],
+      ["hy","Հայերեն"],["az","Azərbaycan"],["kk","Қазақша"],["uz","Oʻzbek"],["sr","Српски"],
+      ["hr","Hrvatski"],["sk","Slovenčina"],["sl","Slovenščina"],["bg","Български"],["lt","Lietuvių"]
+    ];
+
+    const STORAGE_KEY = "hkwb_console_60lang_v1";
     const defaultState = {
+      lang: "ko",
       mining: false,
       minedTotal: 0,
       ubiTotal: 0,
@@ -502,10 +551,10 @@
       ledger: []
     };
 
-    const qrPayloads = [
-      "HKWB:PI:ljw2358:DIRECT-MINING",
-      "https://hkwb.world/?ref=ljw2358&mode=direct",
-      "https://ljw2358.github.io/HKWB/?tab=ledger"
+    const qrBasePayloads = [
+      "HKWB:PI:ljw2358:6790:DIRECT-MINING",
+      "https://hkwb.world/?ref=ljw2358&code=6790&mode=direct",
+      "https://ljw2358.github.io/HKWB/?tab=ledger&code=6790"
     ];
 
     let state = loadState();
@@ -537,6 +586,20 @@
       document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
+    function initLangSelect() {
+      const sel = document.getElementById("langSelect");
+      sel.innerHTML = LANGS_60.map(([code, name]) => `<option value="${code}">${name} (${code})</option>`).join("");
+      sel.value = state.lang || "ko";
+      sel.onchange = () => {
+        state.lang = sel.value;
+        document.documentElement.lang = state.lang;
+        document.documentElement.dir = ["ar", "fa", "ur", "he"].includes(state.lang) ? "rtl" : "ltr";
+        saveState();
+        render();
+        showToast(`언어 코드 ${state.lang.toUpperCase()} 적용됨`);
+      };
+    }
+
     function effectiveRate() {
       return state.baseRatePerHour * (1 + state.boostPct / 100);
     }
@@ -553,8 +616,7 @@
       state.holdingsTotal = +(state.holdingsTotal + holdings).toFixed(4);
       state.opsTotal = +(state.opsTotal + ops).toFixed(4);
 
-      const now = new Date();
-      const timeStr = now.toTimeString().slice(0, 8);
+      const timeStr = new Date().toTimeString().slice(0, 8);
       state.ledger.unshift({
         time: timeStr,
         type,
@@ -654,40 +716,43 @@
               <td>${row.note}</td>
             </tr>
           `).join("")
-        : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">아직 기록된 장부 내역이 없습니다. 채굴을 시작하거나 보상을 적립해 보세요.</td></tr>`;
+        : `<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">아직 기록된 장부 내역이 없습니다.</td></tr>`;
 
-      drawQr(qrPayloads[state.qrIndex % qrPayloads.length]);
+      const base = qrBasePayloads[state.qrIndex % qrBasePayloads.length];
+      const sep = base.includes("?") ? "&" : ":";
+      drawQr(`${base}${sep}lang=${state.lang}`);
     }
 
     document.getElementById("btnToggleMining").onclick = () => {
       state.mining = !state.mining;
       saveState();
       render();
-      showToast(state.mining ? "파이 채굴을 시작했습니다." : "파이 채굴을 일시정지했습니다.");
+      showToast(state.mining ? "채굴 시작" : "채굴 일시정지");
     };
 
     document.getElementById("btnClaimReward").onclick = () => {
-      recordLedger("수동 채굴 보상", 0.5000, "직접 채굴 적립");
-      showToast("0.5000 π 보상 및 30/30/40 정산 기록 완료");
+      recordLedger("수동 채굴 보상", 0.5000, "직접 적립");
+      showToast("0.5000 π 보상 및 30/30/40 기록 완료");
     };
 
     document.getElementById("btnBoost").onclick = () => {
       state.boostPct = state.boostPct >= 60 ? 0 : state.boostPct + 15;
       saveState();
       render();
-      showToast(`채굴 부스트 +${state.boostPct}% 적용`);
+      showToast(`채굴 부스트 +${state.boostPct}%`);
     };
 
     document.getElementById("btnDistribute").onclick = () => {
-      recordLedger("UBI·홀딩스 정산", 1.0000, "순이익 30/30/40 투명 장부 반영");
-      showToast("투명 장부에 정산 내역을 추가했습니다.");
+      recordLedger("30/30/40 정산", 1.0000, "UBI·홀딩스·운영 반영");
+      showToast("정산 내역이 장부에 추가되었습니다.");
     };
 
     document.getElementById("btnResetState").onclick = () => {
-      state = structuredClone(defaultState);
+      const lang = state.lang;
+      state = { ...structuredClone(defaultState), lang };
       saveState();
       render();
-      showToast("채굴 및 장부 상태를 초기화했습니다.");
+      showToast("상태를 초기화했습니다.");
     };
 
     document.getElementById("btnExportCsv").onclick = () => {
@@ -700,27 +765,27 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "hkwb-transparent-ledger.csv";
+      a.download = "hk-web3-ledger.csv";
       a.click();
       URL.revokeObjectURL(url);
-      showToast("투명 장부 CSV 파일을 내려받았습니다.");
+      showToast("CSV 파일을 내려받았습니다.");
     };
 
     document.getElementById("btnCopyWallet").onclick = async () => {
       const text = document.getElementById("qrText").textContent;
       try {
         await navigator.clipboard.writeText(text);
-        showToast("지갑 주소가 복사되었습니다.");
+        showToast("QR 주소가 복사되었습니다.");
       } catch {
         showToast(text);
       }
     };
 
     document.getElementById("btnCycleQr").onclick = () => {
-      state.qrIndex = (state.qrIndex + 1) % qrPayloads.length;
+      state.qrIndex = (state.qrIndex + 1) % qrBasePayloads.length;
       saveState();
       render();
-      showToast("QR 코드를 갱신했습니다.");
+      showToast("QR 코드를 전환했습니다.");
     };
 
     document.getElementById("btnClearPattern").onclick = () => {
@@ -736,11 +801,11 @@
       const log = document.getElementById("chatLog");
       log.insertAdjacentHTML("beforeend", `<div class="msg user">${text.replace(/</g, "&lt;")}</div>`);
 
-      let reply = "10대 분산 연동망은 제외되어 있으며, 현재 채굴량과 30/30/40 투명 장부가 로컬에 자동 저장됩니다.";
-      if (text.includes("채굴")) reply = `현재 시간당 채굴 속도는 ${effectiveRate().toFixed(4)} π/h 입니다.`;
-      else if (text.includes("ubi") || text.includes("홀딩스") || text.includes("장부")) {
-        reply = `누적 UBI ${state.ubiTotal.toFixed(4)} π, 홀딩스 ${state.holdingsTotal.toFixed(4)} π, 운영 ${state.opsTotal.toFixed(4)} π 입니다.`;
-      }
+      let reply = `현재 언어는 ${state.lang.toUpperCase()}이며, 10대 분산 연동망 없이 채굴·UBI(30%)·홀딩스(30%)·운영(40%) 장부가 동작합니다.`;
+      if (text.includes("qr") || text.includes("QR")) reply = document.getElementById("qrText").textContent;
+      else if (text.includes("faq") || text.includes("FAQ")) reply = "중앙 하단 FAQ 카드에 5가지 핵심 안내가 펼쳐져 있습니다.";
+      else if (text.includes("채굴")) reply = `현재 속도는 ${effectiveRate().toFixed(4)} π/h 입니다.`;
+
       log.insertAdjacentHTML("beforeend", `<div class="msg bot">${reply}</div>`);
       log.scrollTop = log.scrollHeight;
       input.value = "";
@@ -767,9 +832,11 @@
       }
     }, 1000);
 
+    initLangSelect();
     renderPatternGrid();
     render();
   </script>
 </body>
 </html>
+
 
