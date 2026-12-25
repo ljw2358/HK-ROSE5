@@ -43,7 +43,7 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding-bottom: 32px;
+      padding-bottom: 88px;
     }
 
     /* 상단 헤더 */
@@ -386,7 +386,7 @@
 
     .modal {
       width: 100%;
-      max-width: 360px;
+      max-width: 380px;
       background: #161c33;
       border: 1px solid var(--gold);
       border-radius: 16px;
@@ -421,6 +421,95 @@
       background: var(--gold);
       color: #131624;
       border-color: #fff;
+    }
+
+    /* ASI 삐니 안내자 플로팅 버튼 & 패널 */
+    .asi-fab {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #2b3564, #141931);
+      color: var(--gold);
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .asi-panel {
+      position: fixed;
+      right: 18px;
+      bottom: 74px;
+      width: min(360px, calc(100vw - 36px));
+      background: #151b32;
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 14px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 960;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .asi-panel.open {
+      display: flex;
+    }
+
+    .asi-msgs {
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .asi-msg {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: #0f1324;
+      border: 1px solid var(--card-border);
+      color: #e8eeff;
+    }
+
+    .asi-msg.user {
+      background: #273263;
+      border-color: #4f63d8;
+      align-self: flex-end;
+    }
+
+    .asi-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .asi-chip {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: #1d2647;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .asi-input-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .asi-input-row input {
+      flex: 1;
+      min-width: 0;
     }
 
     /* 제일 밑 유튜브 & 틱톡 푸터 */
@@ -477,7 +566,7 @@
 
     .toast {
       position: fixed;
-      bottom: 20px;
+      bottom: 76px;
       left: 50%;
       transform: translateX(-50%);
       background: #232c4d;
@@ -516,6 +605,7 @@
         <button class="btn btn-gold" id="btnStartTop" data-lang-ko="채굴 시작" data-lang-en="Start Mining">채굴 시작</button>
         <button class="btn btn-blue" id="btnClaimTop" data-lang-ko="보상 적립" data-lang-en="Claim Reward">보상 적립</button>
         <button class="btn btn-outline" id="btnCsv" data-lang-ko="CSV 내보내기" data-lang-en="Export CSV">CSV 내보내기</button>
+        <button class="btn btn-outline" id="btnOpenAsiTop" data-lang-ko="ASI 삐니 안내자" data-lang-en="ASI Pinni Guide">ASI 삐니 안내자</button>
       </div>
     </header>
 
@@ -597,7 +687,7 @@
     <div class="two-col">
       <section class="card">
         <div class="card-head">
-          <div class="card-title" data-lang-ko="⛏️ 파이 채굴 (시뮬레이터)" data-lang-en="⛏️ Pi Mining (Simulator)">⛏️ 파이 채굴 (시뮬레이터)</div>
+          <div class="card-title" data-lang-ko="⛏️ 파이 채굴 엔진 (실시간 세션)" data-lang-en="⛏️ Pi Mining Engine (Live Session)">⛏️ 파이 채굴 엔진 (실시간 세션)</div>
           <span class="pill" id="miningPill" data-lang-ko="대기 중" data-lang-en="Idle">대기 중</span>
         </div>
 
@@ -707,6 +797,29 @@
     </footer>
   </div>
 
+  <!-- ASI 삐니 안내자 패널 -->
+  <div class="asi-panel" id="asiPanel" aria-label="ASI 삐니 안내자">
+    <div class="card-head">
+      <div class="card-title" style="font-size: 14px;">✨ ASI 삐니 안내자</div>
+      <button class="btn btn-outline" style="padding: 4px 10px; font-size: 11px;" id="btnCloseAsi">닫기</button>
+    </div>
+    <div class="asi-msgs" id="asiMsgs">
+      <div class="asi-msg">혜공 형님, 삐니입니다! 채굴 시작·부스트·보상 적립·30/30/40 배분까지 바로 도와드릴게요.</div>
+    </div>
+    <div class="asi-quick">
+      <button class="asi-chip" data-cmd="mine">채굴 시작</button>
+      <button class="asi-chip" data-cmd="boost">부스트 +15%</button>
+      <button class="asi-chip" data-cmd="claim">보상 적립</button>
+      <button class="asi-chip" data-cmd="status">현재 현황</button>
+    </div>
+    <div class="asi-input-row">
+      <input type="text" id="asiInput" placeholder="삐니에게 물어보세요..." />
+      <button class="btn btn-gold" id="btnSendAsi">전송</button>
+    </div>
+  </div>
+
+  <button class="asi-fab" id="btnFabAsi" type="button">✨ ASI 삐니</button>
+
   <!-- 패턴 모달 -->
   <div class="modal-bg" id="patternModal">
     <div class="modal">
@@ -744,7 +857,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const KEY = "hk_web3_hanmaeul_v4";
+    const KEY = "hk_web3_hanmaeul_v5";
     const initial = {
       mined: 128.45,
       wallet: 1250.0,
@@ -836,19 +949,15 @@
       toast(state.lang === "ko" ? "한국어로 변경되었습니다." : "Switched to English.");
     };
 
-    function toggleMining() {
+    function setMining(running) {
       const pill = document.getElementById("miningPill");
       const b1 = document.getElementById("btnStartTop");
       const b2 = document.getElementById("btnToggleMining");
       if (miningTimer) {
         clearInterval(miningTimer);
         miningTimer = null;
-        pill.textContent = state.lang === "ko" ? "일시 정지" : "Paused";
-        b1.textContent = state.lang === "ko" ? "채굴 시작" : "Start Mining";
-        b2.textContent = state.lang === "ko" ? "채굴 시작" : "Start Mining";
-        log(state.lang === "ko" ? "채굴 일시 정지" : "Mining Paused");
-        toast(state.lang === "ko" ? "채굴이 일시 정지되었습니다." : "Mining paused.");
-      } else {
+      }
+      if (running) {
         miningTimer = setInterval(() => {
           const curRate = state.boosted ? state.rate * 1.15 : state.rate;
           state.mined += curRate / 3600;
@@ -859,15 +968,22 @@
         pill.textContent = state.lang === "ko" ? "채굴 중" : "Mining";
         b1.textContent = state.lang === "ko" ? "채굴 중지" : "Stop Mining";
         b2.textContent = state.lang === "ko" ? "채굴 중지" : "Stop Mining";
-        log(state.lang === "ko" ? "채굴 시작" : "Mining Started");
-        toast(state.lang === "ko" ? "실시간 채굴을 시작합니다." : "Started live mining.");
+        log(state.lang === "ko" ? "파이 채굴 시작" : "Mining Started");
+        toast(state.lang === "ko" ? "실시간 파이 채굴 가동!" : "Live Pi mining started!");
+      } else {
+        pill.textContent = state.lang === "ko" ? "일시 정지" : "Paused";
+        b1.textContent = state.lang === "ko" ? "채굴 시작" : "Start Mining";
+        b2.textContent = state.lang === "ko" ? "채굴 시작" : "Start Mining";
+        log(state.lang === "ko" ? "파이 채굴 정지" : "Mining Paused");
+        toast(state.lang === "ko" ? "채굴이 일시 정지되었습니다." : "Mining paused.");
       }
     }
 
-    document.getElementById("btnStartTop").onclick = toggleMining;
-    document.getElementById("btnToggleMining").onclick = toggleMining;
+    function toggleMining() {
+      setMining(!miningTimer);
+    }
 
-    document.getElementById("btnClaimTop").onclick = () => {
+    function claimReward() {
       if (state.mined <= 0) return toast(state.lang === "ko" ? "적립할 채굴량이 없습니다." : "No reward to claim.");
       const amt = state.mined;
       state.wallet += amt;
@@ -876,15 +992,20 @@
       render();
       log(`보상 적립 +${amt.toFixed(4)} π`);
       toast(`${amt.toFixed(4)} π ${state.lang === "ko" ? "지갑 적립 완료!" : "credited to wallet!"}`);
-    };
+    }
 
-    document.getElementById("btnBoost").onclick = () => {
+    function toggleBoost() {
       state.boosted = !state.boosted;
       save();
       render();
       log(state.lang === "ko" ? (state.boosted ? "부스트 +15% 활성화" : "부스트 해제") : (state.boosted ? "Boost +15% Enabled" : "Boost Disabled"));
       toast(state.lang === "ko" ? (state.boosted ? "채굴 속도 +15% 적용" : "기본 속도로 전환") : (state.boosted ? "Mining rate +15%" : "Switched to base rate"));
-    };
+    }
+
+    document.getElementById("btnStartTop").onclick = toggleMining;
+    document.getElementById("btnToggleMining").onclick = toggleMining;
+    document.getElementById("btnClaimTop").onclick = claimReward;
+    document.getElementById("btnBoost").onclick = toggleBoost;
 
     document.getElementById("btnPayRobot").onclick = () => {
       const [name] = document.getElementById("robotSelect").value.split("|");
@@ -970,13 +1091,61 @@
     };
 
     document.getElementById("btnReset").onclick = () => {
-      if (miningTimer) toggleMining();
+      setMining(false);
       state = { ...initial, logs: [{ msg: state.lang === "ko" ? "상태 초기화 완료" : "Reset Complete", time: state.lang === "ko" ? "초기화" : "Reset" }] };
       save();
       render();
       toast(state.lang === "ko" ? "초기화 완료" : "Reset complete");
     };
 
+    /* ASI 삐니 안내자 */
+    const asiPanel = document.getElementById("asiPanel");
+    function appendAsiMsg(text, who = "bot") {
+      const box = document.getElementById("asiMsgs");
+      const div = document.createElement("div");
+      div.className = `asi-msg ${who === "user" ? "user" : ""}`;
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function runAsiCmd(raw) {
+      const q = raw.trim().toLowerCase();
+      if (!q) return;
+      appendAsiMsg(raw, "user");
+      if (q === "mine" || q.includes("채굴")) {
+        setMining(true);
+        appendAsiMsg("파이 채굴 엔진을 가동했어요! 30% UBI · 30% HK 홀딩스 · 40% 운영으로 자동 계산됩니다.");
+      } else if (q === "boost" || q.includes("부스트")) {
+        toggleBoost();
+        appendAsiMsg(state.boosted ? "부스트 +15%를 켰어요!" : "부스트를 끄고 기본 속도로 돌렸어요.");
+      } else if (q === "claim" || q.includes("적립") || q.includes("보상")) {
+        claimReward();
+        appendAsiMsg(`연동 파이 잔액이 ${state.wallet.toFixed(2)} π로 반영되었어요.`);
+      } else {
+        appendAsiMsg(`현재 누적 ${state.mined.toFixed(4)} π, 지갑 ${state.wallet.toFixed(2)} π, 투표 ${state.yes}:${state.no}입니다.`);
+      }
+    }
+
+    document.getElementById("btnFabAsi").onclick = () => asiPanel.classList.toggle("open");
+    document.getElementById("btnOpenAsiTop").onclick = () => asiPanel.classList.add("open");
+    document.getElementById("btnCloseAsi").onclick = () => asiPanel.classList.remove("open");
+    document.getElementById("btnSendAsi").onclick = () => {
+      const inp = document.getElementById("asiInput");
+      runAsiCmd(inp.value);
+      inp.value = "";
+    };
+    document.getElementById("asiInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        runAsiCmd(e.target.value);
+        e.target.value = "";
+      }
+    });
+    document.querySelectorAll(".asi-chip").forEach(chip => {
+      chip.onclick = () => runAsiCmd(chip.dataset.cmd);
+    });
+
+    /* 패턴 잠금 모달 */
     const grid = document.getElementById("patternGrid");
     for (let n = 1; n <= 9; n++) {
       const d = document.createElement("button");
@@ -1016,3 +1185,4 @@
   </script>
 </body>
 </html>
+
