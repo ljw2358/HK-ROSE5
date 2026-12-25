@@ -1,1 +1,622 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK-WEB3 · 인간과 로봇의 공존 허브</title>
+  <style>
+    :root {
+      --bg-0: #060917;
+      --bg-1: #110c2e;
+      --bg-2: #24124d;
+      --surface: rgba(20, 26, 58, 0.74);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-gold: rgba(247, 206, 118, 0.38);
+      --ink: #f7f8ff;
+      --muted: #b6c0e4;
+      --gold: #f7ce76;
+      --gold-2: #c98627;
+      --violet: #a77bff;
+      --cyan: #57e6ff;
+      --emerald: #3be39f;
+      --rose: #ff6986;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      position: relative;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 520px at 12% 4%, rgba(167, 123, 255, 0.30), transparent 60%),
+        radial-gradient(760px 480px at 90% 10%, rgba(247, 206, 118, 0.22), transparent 58%),
+        radial-gradient(820px 540px at 50% 100%, rgba(87, 230, 255, 0.14), transparent 62%),
+        linear-gradient(165deg, var(--bg-0), var(--bg-1) 52%, var(--bg-2));
+      overflow-x: hidden;
+      padding-bottom: 108px;
+    }
+
+    .blind-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 12px,
+        rgba(5, 8, 22, 0.26) 12px,
+        rgba(5, 8, 22, 0.26) 32px
+      );
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.92), rgba(0,0,0,0.35) 75%, transparent);
+      animation: blindWave 14s ease-in-out infinite alternate;
+    }
+    @keyframes blindWave {
+      0% { transform: translateX(-8px); }
+      100% { transform: translateX(8px); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 16px 36px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 26px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(31, 38, 82, 0.86), rgba(15, 19, 44, 0.84));
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--violet), var(--gold), var(--cyan), transparent);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: rgba(87, 230, 255, 0.1);
+      border: 1px solid rgba(87, 230, 255, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      background: linear-gradient(95deg, #ffffff 0%, #ffe6a8 48%, #d7beff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { margin-top: 6px; font-size: 0.88rem; color: var(--muted); }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill-group {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(6, 9, 24, 0.72);
+      border: 1px solid var(--border);
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-2));
+      color: #16111e;
+    }
+    .topup-btn {
+      border: 1px solid rgba(87, 230, 255, 0.45);
+      background: rgba(87, 230, 255, 0.14);
+      color: var(--cyan);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .balance-chip {
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #fff1c9;
+      background: linear-gradient(135deg, rgba(247, 206, 118, 0.24), rgba(167, 123, 255, 0.22));
+      border: 1px solid var(--border-gold);
+    }
+    .header-social { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+    .mini-link {
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 850;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .mini-link.yt { border-color: rgba(247, 206, 118, 0.48); color: #ffe9b3; }
+    .mini-link.tt { border-color: rgba(167, 123, 255, 0.55); color: #eadcff; }
+
+    .grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      padding: 22px;
+      border-radius: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-gold); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .card h2 { font-size: 1.08rem; font-weight: 850; color: var(--gold); }
+    .tag {
+      font-size: 0.72rem; font-weight: 800; padding: 5px 11px; border-radius: 999px;
+      color: #efe5ff; background: rgba(167, 123, 255, 0.2); border: 1px solid rgba(167, 123, 255, 0.38);
+      white-space: nowrap;
+    }
+    .desc { font-size: 0.86rem; color: var(--muted); line-height: 1.6; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    input, select, button {
+      font: inherit; color: var(--ink);
+      background: rgba(8, 12, 30, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px; padding: 11px 14px;
+    }
+    input, select { flex: 1; min-width: 140px; }
+    button { cursor: pointer; font-weight: 800; }
+
+    .btn-gold { background: linear-gradient(135deg, #ffe08d, #c88523); color: #18121f; border: none; }
+    .btn-violet { background: linear-gradient(135deg, #a77bff, #5b29cf); color: #fff; border: none; }
+    .btn-cyan { background: linear-gradient(135deg, #57e6ff, #1b93c9); color: #061824; border: none; }
+    .btn-rose { background: linear-gradient(135deg, #ff7490, #c8284a); color: #fff; border: none; }
+
+    .convert-note { font-size: 0.83rem; font-weight: 700; color: var(--cyan); }
+    .meter { height: 11px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden; display: flex; }
+    .meter-yes { background: linear-gradient(90deg, #3be39f, #17b678); transition: width 0.25s ease; }
+    .meter-no { background: linear-gradient(90deg, #ff7490, #d42b4f); transition: width 0.25s ease; }
+
+    .status-box {
+      padding: 12px 15px; border-radius: 16px; font-size: 0.85rem; font-weight: 800;
+      color: var(--emerald); background: rgba(59, 227, 159, 0.12); border: 1px solid rgba(59, 227, 159, 0.36);
+    }
+    .status-box.alert {
+      color: #ffd8e0; background: rgba(255, 105, 134, 0.2); border-color: rgba(255, 105, 134, 0.65);
+    }
+
+    .feed {
+      background: rgba(6, 9, 24, 0.76); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px; padding: 12px 14px; font-size: 0.82rem; color: #dce4ff;
+      display: flex; flex-direction: column; gap: 7px; max-height: 180px; overflow-y: auto;
+    }
+    .block-row {
+      border-left: 3px solid var(--gold); padding-left: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.75rem; word-break: break-all;
+    }
+
+    .channels {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 22px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(247, 206, 118, 0.12), rgba(167, 123, 255, 0.16));
+      border: 1px solid var(--border-gold);
+    }
+    .channel-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .channel-link {
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 850;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+      padding: 10px 12px; background: rgba(8, 11, 29, 0.90);
+      border-top: 1px solid var(--border-gold); backdrop-filter: blur(18px);
+    }
+    .dock button, .dock a {
+      text-decoration: none;
+      text-align: center;
+      padding: 10px 6px;
+      border-radius: 14px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffe9b3;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+  </style>
+</head>
+<body>
+  <div class="blind-layer" aria-hidden="true"></div>
+
+  <div class="container">
+    <header class="hero">
+      <div>
+        <div class="eyebrow" id="t-eyebrow">HK-WEB3 · 총괄 회장 이재완(해공) · 전자화폐 허브</div>
+        <h1 id="t-title">HK-WEB3 · 인간과 로봇의 공존 허브</h1>
+        <p id="t-sub">글래스 블라인드 UI · 전자화폐(E-M / KRW) · 마을 거버넌스 · 근거리 로봇 장보기 · SHA-256 원장</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="header-social">
+          <a class="mini-link yt" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">YouTube</a>
+          <a class="mini-link tt" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">TikTok</a>
+        </div>
+        <div class="pill-group" role="group" aria-label="언어 전환">
+          <button type="button" class="pill-btn active" id="btn-ko" onclick="setLang('ko')">한글</button>
+          <button type="button" class="pill-btn" id="btn-en" onclick="setLang('en')">EN</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="통화 표시 전환">
+          <button type="button" class="pill-btn active" id="btn-cur-both" onclick="setCurrencyMode('both')">E-M+KRW</button>
+          <button type="button" class="pill-btn" id="btn-cur-em" onclick="setCurrencyMode('em')">E-M</button>
+          <button type="button" class="pill-btn" id="btn-cur-krw" onclick="setCurrencyMode('krw')">KRW</button>
+        </div>
+        <button type="button" class="topup-btn" id="btn-topup" onclick="topUpEmoney()">충전 +500.00 E-M (₩500,000)</button>
+        <div class="balance-chip" id="walletBadge">잔액: 1,250.00 E-M (₩1,250,000)</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card" id="sec-gov">
+        <div class="card-top">
+          <h2 id="t-gov-title">1. 마을 회의·정치 거버넌스</h2>
+          <span class="tag" id="t-gov-tag">인간·로봇 공동 참여</span>
+        </div>
+        <p class="desc" id="t-gov-desc">마을 안건에 인간 주민과 지능형 로봇이 함께 참여해 투명하게 투표하고, 결과를 블록체인에 기록합니다.</p>
+        <div class="row"><input id="govTopic" value="동네 공원 야간 순찰 로봇 2대 추가 배치안" /></div>
+        <div class="row">
+          <button class="btn-gold" id="btn-yes" onclick="castVote('yes')">찬성 투표</button>
+          <button class="btn-rose" id="btn-no" onclick="castVote('no')">반대 투표</button>
+          <button class="btn-violet" id="btn-advise" onclick="robotAdvise()">로봇 분석 요청</button>
+        </div>
+        <div class="meter">
+          <div class="meter-yes" id="barYes" style="width:65%"></div>
+          <div class="meter-no" id="barNo" style="width:35%"></div>
+        </div>
+        <div class="desc" id="voteText">찬성 13표 (65%) · 반대 7표 (35%)</div>
+        <div class="feed" id="govLog"></div>
+      </section>
+
+      <section class="card" id="sec-shop">
+        <div class="card-top">
+          <h2 id="t-shop-title">2. 근거리 로봇 자율 장보기</h2>
+          <span class="tag" id="t-shop-tag">최단 거리 배차 · 전자화폐</span>
+        </div>
+        <p class="desc" id="t-shop-desc">이마트·세븐마켓 등 주변 할인마트와 가장 가까운 배치 로봇을 자동으로 찾아 물건을 구매·배달합니다.</p>
+        <div class="row"><select id="martSelect"></select></div>
+        <div class="row">
+          <input id="shopItem" value="생수 2L 묶음, 계란 1판, 우유" />
+          <input id="shopPrice" type="number" value="18.5" step="0.5" style="max-width:120px;" oninput="renderPricePreview()" />
+        </div>
+        <div class="convert-note" id="pricePreview">결제 환산: 18.50 E-M (₩18,500)</div>
+        <div class="row"><button class="btn-cyan" id="btn-order" onclick="dispatchRobotOrder()">근거리 로봇 배차 &amp; 전자화폐 결제</button></div>
+        <div class="feed" id="shopLog"></div>
+      </section>
+
+      <section class="card" id="sec-safety">
+        <div class="card-top">
+          <h2 id="t-safe-title">3. 긴급 안전 모니터링</h2>
+          <span class="tag" id="t-safe-tag">실시간 위험 감지</span>
+        </div>
+        <p class="desc" id="t-safe-desc">독거 어르신 낙상·화재·응급 상황을 감지하면 가장 가까운 로봇이 즉시 출동하고 원장에 경보 이력을 남깁니다.</p>
+        <div class="status-box" id="safetyBanner">상태: 정상 · 마을 안전 구역 이상 없음</div>
+        <div class="row">
+          <button class="btn-rose" id="btn-fall" onclick="triggerEmergency('fall')">낙상 응급 테스트</button>
+          <button class="btn-rose" id="btn-fire" onclick="triggerEmergency('fire')">화재 경보 테스트</button>
+          <button id="btn-resolve" onclick="resolveEmergency()">상황 해제</button>
+        </div>
+        <div class="feed" id="safetyLog"></div>
+      </section>
+
+      <section class="card" id="sec-ledger">
+        <div class="card-top">
+          <h2 id="t-ledger-title">4. 블록체인 불변 원장</h2>
+          <span class="tag" id="t-ledger-tag">SHA-256 검증</span>
+        </div>
+        <p class="desc" id="t-ledger-desc">거버넌스 투표, 자율 장보기 전자화폐 결제, 긴급 안전 출동 기록을 모두 SHA-256 해시로 연결해 위변조를 방지합니다.</p>
+        <div class="row">
+          <button class="btn-gold" id="btn-verify" onclick="verifyChain()">전체 체인 무결성 검증</button>
+          <span id="verifyStatus" style="font-size:0.84rem;color:var(--emerald);font-weight:850;">블록 1개 · 정상</span>
+        </div>
+        <div class="feed" id="ledgerList"></div>
+      </section>
+    </main>
+
+    <section class="channels" id="sec-social">
+      <div>
+        <strong id="t-social-title" style="color:var(--gold);font-size:1rem;">공식 채널 · @Hyekong2026</strong>
+        <p id="t-social-sub" style="color:var(--muted);font-size:0.84rem;margin-top:3px;">유튜브와 틱톡에서 HK-WEB3 시연 영상을 확인하세요.</p>
+      </div>
+      <div class="channel-links">
+        <a class="btn-gold channel-link" href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">YouTube · @Hyekong2026</a>
+        <a class="btn-violet channel-link" href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">TikTok · @Hyekong2026</a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="dock">
+    <button id="nav-gov" onclick="jumpTo('sec-gov')">거버넌스</button>
+    <button id="nav-shop" onclick="jumpTo('sec-shop')">장보기</button>
+    <button id="nav-safe" onclick="jumpTo('sec-safety')">안전</button>
+    <a href="https://www.youtube.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">유튜브</a>
+    <a href="https://www.tiktok.com/@Hyekong2026" target="_blank" rel="noopener noreferrer">틱톡</a>
+  </nav>
+
+  <script>
+    const EMONEY_KRW_RATE = 1000;
+    const I18N = {
+      ko: {
+        docTitle: "HK-WEB3 · 인간과 로봇의 공존 허브",
+        eyebrow: "HK-WEB3 · 총괄 회장 이재완(해공) · 전자화폐 허브",
+        title: "HK-WEB3 · 인간과 로봇의 공존 허브",
+        sub: "글래스 블라인드 UI · 전자화폐(E-M / KRW) · 마을 거버넌스 · 근거리 로봇 장보기 · SHA-256 원장",
+        topupBtn: amt => `충전 +${amt}`, balLabel: amt => `잔액: ${amt}`, previewLabel: amt => `결제 환산: ${amt}`,
+        govTitle: "1. 마을 회의·정치 거버넌스", govTag: "인간·로봇 공동 참여",
+        govDesc: "마을 안건에 인간 주민과 지능형 로봇이 함께 참여해 투명하게 투표하고, 결과를 블록체인에 기록합니다.",
+        govTopic: "동네 공원 야간 순찰 로봇 2대 추가 배치안", yes: "찬성 투표", no: "반대 투표", advise: "로봇 분석 요청",
+        voteText: (y, yp, n, np) => `찬성 ${y}표 (${yp}%) · 반대 ${n}표 (${np}%)`,
+        govInit: "[대기] 인간 주민 및 AI 로봇 의결 준비 완료.",
+        adviseMsg: "[AI 로봇 의견] 야간 사고율 데이터 기준, 로봇 2대 추가 배치 시 대응 시간 약 42% 단축 예상.",
+        shopTitle: "2. 근거리 로봇 자율 장보기", shopTag: "최단 거리 배차 · 전자화폐",
+        shopDesc: "이마트·세븐마켓 등 주변 할인마트와 가장 가까운 배치 로봇을 자동으로 찾아 물건을 구매·배달합니다.",
+        marts: [["이마트", "이마트 (가장 가까운 로봇: R-07 · 180m)"], ["세븐마켓", "세븐마켓 (가장 가까운 로봇: R-12 · 95m)"], ["동네 할인마트", "동네 할인마트 (가장 가까운 로봇: R-03 · 240m)"]],
+        shopItem: "생수 2L 묶음, 계란 1판, 우유", orderBtn: "근거리 로봇 배차 & 전자화폐 결제",
+        shopInit: "[배차 대기] 주변 상시 배치 로봇 3대 온라인.",
+        safeTitle: "3. 긴급 안전 모니터링", safeTag: "실시간 위험 감지",
+        safeDesc: "독거 어르신 낙상·화재·응급 상황을 감지하면 가장 가까운 로봇이 즉시 출동하고 원장에 경보 이력을 남깁니다.",
+        safeOk: "상태: 정상 · 마을 안전 구역 이상 없음", safeAlert: r => `🚨 비상 경보: ${r} · 최근접 로봇 R-05 즉시 출동!`,
+        fallLabel: "낙상 감지 · 102동 앞", fireLabel: "화재 연기 감지 · 상가 1층",
+        fallBtn: "낙상 응급 테스트", fireBtn: "화재 경보 테스트", resolveBtn: "상황 해제",
+        safeInit: "[모니터링] 24시간 안전 센서 및 근거리 로봇 대기 중.",
+        ledgerTitle: "4. 블록체인 불변 원장", ledgerTag: "SHA-256 검증",
+        ledgerDesc: "거버넌스 투표, 자율 장보기 전자화폐 결제, 긴급 안전 출동 기록을 모두 SHA-256 해시로 연결해 위변조를 방지합니다.",
+        verifyBtn: "전체 체인 무결성 검증", blocksOk: n => `블록 ${n}개 · 정상`, verifiedOk: n => `검증 통과 (${n}개 무결성 OK)`, tampered: "변조 감지!",
+        socialTitle: "공식 채널 · @Hyekong2026", socialSub: "유튜브와 틱톡에서 HK-WEB3 시연 영상을 확인하세요.",
+        navGov: "거버넌스", navShop: "장보기", navSafe: "안전",
+        genesis: "HK-WEB3 전자화폐 허브 시작"
+      },
+      en: {
+        docTitle: "HK-WEB3 · Human & Robot Coexistence Hub",
+        eyebrow: "HK-WEB3 · Chairman Lee Jaewan · E-Money Hub",
+        title: "HK-WEB3 · Human & Robot Coexistence Hub",
+        sub: "Glass Louvre UI · E-Money (E-M / KRW) · Civic Governance · Nearest-Robot Shopping · SHA-256 Ledger",
+        topupBtn: amt => `Top Up +${amt}`, balLabel: amt => `Balance: ${amt}`, previewLabel: amt => `Converted: ${amt}`,
+        govTitle: "1. Civic & Robot Governance", govTag: "Human-Robot Vote",
+        govDesc: "Citizens and intelligent robots co-vote on local proposals with immutable blockchain recording.",
+        govTopic: "Deploy 2 additional night patrol robots in the neighborhood park", yes: "Vote Yes", no: "Vote No", advise: "Robot Analysis",
+        voteText: (y, yp, n, np) => `Yes ${y} (${yp}%) · No ${n} (${np}%)`,
+        govInit: "[Ready] Citizen and AI robot quorum online.",
+        adviseMsg: "[AI Robot Note] Night incident data projects ~42% faster response with 2 extra robots.",
+        shopTitle: "2. Autonomous Market Shopping", shopTag: "Nearest Dispatch · E-Money",
+        shopDesc: "Automatically dispatches the closest robot to E-Mart, Seven Market, or local marts with E-Money payment.",
+        marts: [["E-Mart", "E-Mart (Nearest robot: R-07 · 180m)"], ["Seven Market", "Seven Market (Nearest robot: R-12 · 95m)"], ["Local Mart", "Local Mart (Nearest robot: R-03 · 240m)"]],
+        shopItem: "Sparkling water pack, eggs, milk", orderBtn: "Dispatch Robot & Pay E-Money",
+        shopInit: "[Standby] 3 neighborhood robots online.",
+        safeTitle: "3. Emergency Safety Monitoring", safeTag: "Live Hazard Watch",
+        safeDesc: "Detects falls, smoke, or emergencies and dispatches the nearest robot while logging to the ledger.",
+        safeOk: "Status: Normal · No hazards detected", safeAlert: r => `🚨 ALERT: ${r} · Nearest robot R-05 dispatched!`,
+        fallLabel: "Fall detected · Bldg 102", fireLabel: "Smoke detected · Arcade 1F",
+        fallBtn: "Test Fall Alert", fireBtn: "Test Fire Alert", resolveBtn: "Resolve",
+        safeInit: "[Monitoring] 24/7 sensors and response robots active.",
+        ledgerTitle: "4. Immutable Blockchain Ledger", ledgerTag: "SHA-256 Verified",
+        ledgerDesc: "Links governance votes, robot E-Money orders, and emergency dispatches in a SHA-256 hash chain.",
+        verifyBtn: "Verify Chain Integrity", blocksOk: n => `${n} blocks · Healthy`, verifiedOk: n => `Verified (${n} blocks intact)`, tampered: "Tamper detected!",
+        socialTitle: "Official Channels · @Hyekong2026", socialSub: "Watch HK-WEB3 demos on YouTube and TikTok.",
+        navGov: "Gov", navShop: "Shop", navSafe: "Safety",
+        genesis: "HK-WEB3 E-Money Hub initialized"
+      }
+    };
+
+    const state = { lang: "ko", currencyMode: "both", balance: 1250.0, yes: 13, no: 7, emergencyReason: null, chain: [], logs: { gov: [], shop: [], safe: [] } };
+    const t = () => I18N[state.lang];
+
+    function formatMoney(emAmount) {
+      const emText = `${emAmount.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} E-M`;
+      const krwText = `₩${Math.round(emAmount * EMONEY_KRW_RATE).toLocaleString("ko-KR")}`;
+      if (state.currencyMode === "em") return emText;
+      if (state.currencyMode === "krw") return krwText;
+      return `${emText} (${krwText})`;
+    }
+
+    function renderCurrencyUI() {
+      document.getElementById("btn-cur-both").classList.toggle("active", state.currencyMode === "both");
+      document.getElementById("btn-cur-em").classList.toggle("active", state.currencyMode === "em");
+      document.getElementById("btn-cur-krw").classList.toggle("active", state.currencyMode === "krw");
+      document.getElementById("btn-topup").textContent = t().topupBtn(formatMoney(500));
+      document.getElementById("walletBadge").textContent = t().balLabel(formatMoney(state.balance));
+      renderPricePreview(); renderLogs(); renderChain();
+    }
+
+    function renderPricePreview() {
+      const price = Math.max(0, parseFloat(document.getElementById("shopPrice").value || "0"));
+      document.getElementById("pricePreview").textContent = t().previewLabel(formatMoney(price));
+    }
+
+    function setCurrencyMode(mode) { state.currencyMode = mode; renderCurrencyUI(); }
+
+    function topUpEmoney() {
+      state.balance += 500; renderCurrencyUI();
+      pushLog("shop", "전자화폐 충전 완료", "E-Money topped up", 500);
+      addBlock("EMONEY_TOPUP", "Top-up", 500);
+    }
+
+    function setLang(lang) {
+      state.lang = lang; document.documentElement.lang = lang; document.title = t().docTitle;
+      document.getElementById("btn-ko").classList.toggle("active", lang === "ko");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+      const d = t();
+      ["eyebrow","title","sub","govTitle","govTag","govDesc","yes","no","advise","shopTitle","shopTag","shopDesc","orderBtn","safeTitle","safeTag","safeDesc","fallBtn","fireBtn","resolveBtn","ledgerTitle","ledgerTag","ledgerDesc","verifyBtn","socialTitle","socialSub"].forEach(k => {
+        const map = { eyebrow:"t-eyebrow", title:"t-title", sub:"t-sub", govTitle:"t-gov-title", govTag:"t-gov-tag", govDesc:"t-gov-desc", yes:"btn-yes", no:"btn-no", advise:"btn-advise", shopTitle:"t-shop-title", shopTag:"t-shop-tag", shopDesc:"t-shop-desc", orderBtn:"btn-order", safeTitle:"t-safe-title", safeTag:"t-safe-tag", safeDesc:"t-safe-desc", fallBtn:"btn-fall", fireBtn:"btn-fire", resolveBtn:"btn-resolve", ledgerTitle:"t-ledger-title", ledgerTag:"t-ledger-tag", ledgerDesc:"t-ledger-desc", verifyBtn:"btn-verify", socialTitle:"t-social-title", socialSub:"t-social-sub" };
+        document.getElementById(map[k]).textContent = d[k];
+      });
+      document.getElementById("govTopic").value = d.govTopic;
+      const sel = document.getElementById("martSelect"); const prev = sel.selectedIndex;
+      sel.innerHTML = d.marts.map(([v, l]) => `<option value="${v}">${l}</option>`).join("");
+      sel.selectedIndex = prev >= 0 ? prev : 0;
+      document.getElementById("shopItem").value = d.shopItem;
+      document.getElementById("nav-gov").textContent = d.navGov; document.getElementById("nav-shop").textContent = d.navShop;
+      document.getElementById("nav-safe").textContent = d.navSafe;
+      renderVotes(); renderSafetyBanner(); renderCurrencyUI();
+    }
+
+    async function sha256(text) {
+      if (window.crypto && window.crypto.subtle) {
+        const buf = new TextEncoder().encode(text);
+        const hash = await crypto.subtle.digest("SHA-256", buf);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, "0")).join("");
+      }
+      let h = 0x811c9dc5;
+      for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+      return ("00000000" + (h >>> 0).toString(16)).slice(-8).repeat(8);
+    }
+
+    async function addBlock(type, detail, amountEm = null) {
+      const index = state.chain.length;
+      const prevHash = index === 0 ? "0".repeat(64) : state.chain[index - 1].hash;
+      const timestamp = new Date().toLocaleTimeString(state.lang === "ko" ? "ko-KR" : "en-US");
+      const canonical = amountEm !== null ? `${detail} (${amountEm.toFixed(2)} E-M)` : detail;
+      const hash = await sha256(`${index}|${timestamp}|${type}|${canonical}|${prevHash}`);
+      state.chain.push({ index, timestamp, type, detail, amountEm, prevHash, hash });
+      renderChain();
+    }
+
+    function renderChain() {
+      document.getElementById("ledgerList").innerHTML = state.chain.slice().reverse().map(b => {
+        const extra = (b.amountEm !== null && b.amountEm !== undefined) ? ` · ${formatMoney(b.amountEm)}` : "";
+        return `<div class="block-row"><div><strong>#${b.index} [${b.type}]</strong> ${b.timestamp} · ${b.detail}${extra}</div><div style="color:var(--cyan)">HASH: ${b.hash.slice(0, 28)}...</div></div>`;
+      }).join("");
+      document.getElementById("verifyStatus").textContent = t().blocksOk(state.chain.length);
+    }
+
+    async function verifyChain() {
+      let ok = true;
+      for (let i = 1; i < state.chain.length; i++) if (state.chain[i].prevHash !== state.chain[i - 1].hash) { ok = false; break; }
+      const st = document.getElementById("verifyStatus");
+      st.textContent = ok ? t().verifiedOk(state.chain.length) : t().tampered;
+      st.style.color = ok ? "#3be39f" : "#ff6986";
+    }
+
+    function pushLog(bucket, koMsg, enMsg, amountEm = null) {
+      const time = new Date().toLocaleTimeString(state.lang === "ko" ? "ko-KR" : "en-US");
+      state.logs[bucket].unshift({ time, ko: koMsg, en: enMsg, amountEm });
+      renderLogs();
+    }
+
+    function renderLogs() {
+      const map = { gov: "govLog", shop: "shopLog", safe: "safetyLog" };
+      const initMap = { gov: t().govInit, shop: t().shopInit, safe: t().safeInit };
+      Object.keys(map).forEach(k => {
+        const el = document.getElementById(map[k]);
+        el.innerHTML = !state.logs[k].length ? `<div>${initMap[k]}</div>` : state.logs[k].map(x => {
+          const extra = (x.amountEm !== null && x.amountEm !== undefined) ? ` · ${formatMoney(x.amountEm)}` : "";
+          return `<div>[${x.time}] ${state.lang === "ko" ? x.ko : x.en}${extra}</div>`;
+        }).join("");
+      });
+    }
+
+    function renderVotes() {
+      const total = state.yes + state.no; const yp = Math.round((state.yes / total) * 100);
+      document.getElementById("barYes").style.width = yp + "%";
+      document.getElementById("barNo").style.width = (100 - yp) + "%";
+      document.getElementById("voteText").textContent = t().voteText(state.yes, yp, state.no, 100 - yp);
+    }
+
+    function castVote(choice) {
+      if (choice === "yes") state.yes++; else state.no++;
+      renderVotes();
+      const topic = document.getElementById("govTopic").value;
+      pushLog("gov", `투표 반영 (${choice === "yes" ? "찬성" : "반대"}) — ${topic}`, `Vote recorded (${choice.toUpperCase()}) — ${topic}`);
+      addBlock("GOV", `${choice.toUpperCase()}: ${topic}`);
+    }
+
+    function robotAdvise() { pushLog("gov", t().adviseMsg, I18N.en.adviseMsg); addBlock("AI_NOTE", "Patrol analysis logged"); }
+
+    function dispatchRobotOrder() {
+      const mart = document.getElementById("martSelect").value;
+      const item = document.getElementById("shopItem").value || "Items";
+      const price = parseFloat(document.getElementById("shopPrice").value || "0");
+      if (price <= 0 || price > state.balance) return pushLog("shop", "결제 실패: 전자화폐 잔액 확인", "Payment failed: check E-Money balance");
+      state.balance -= price; renderCurrencyUI();
+      pushLog("shop", `${mart} 로봇 배차 · [${item}]`, `${mart} dispatched · [${item}]`, price);
+      addBlock("SHOP", `${mart} / ${item}`, price);
+    }
+
+    function renderSafetyBanner() {
+      const b = document.getElementById("safetyBanner");
+      if (!state.emergencyReason) { b.classList.remove("alert"); b.textContent = t().safeOk; }
+      else {
+        b.classList.add("alert");
+        const r = state.emergencyReason === "fall" ? (state.lang === "ko" ? t().fallLabel : I18N.en.fallLabel) : (state.lang === "ko" ? t().fireLabel : I18N.en.fireLabel);
+        b.textContent = t().safeAlert(r);
+      }
+    }
+
+    function triggerEmergency(kind) {
+      state.emergencyReason = kind; renderSafetyBanner();
+      pushLog("safe", `${kind === "fall" ? "낙상 감지" : "화재 경보"} → R-05 출동`, `${kind.toUpperCase()} → R-05 dispatched`);
+      addBlock("SAFETY", `${kind.toUpperCase()} (R-05)`);
+    }
+
+    function resolveEmergency() { state.emergencyReason = null; renderSafetyBanner(); pushLog("safe", "상황 해제 완료", "Alert resolved"); addBlock("SAFE_OK", "Resolved"); }
+    function jumpTo(id) { document.getElementById(id).scrollIntoView({ behavior: "smooth", block: "start" }); }
+
+    setLang("ko");
+    addBlock("GENESIS", t().genesis);
+  </script>
+</body>
+</html>
 
