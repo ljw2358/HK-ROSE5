@@ -1,1 +1,863 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HK-WEB3 · 스마트 빌리지 &amp; 통합 금융</title>
+  <style>
+    :root {
+      --bg: #0f1529;
+      --card: #1a2342;
+      --card-2: #222d54;
+      --line: rgba(148, 163, 214, 0.22);
+      --text: #f1f5ff;
+      --muted: #9fb0d9;
+      --gold: #f5b935;
+      --indigo: #4f64d6;
+      --teal: #34d399;
+      --yt: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #1c2850 0%, var(--bg) 62%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 124px;
+      line-height: 1.45;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 16px 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        max-width: 560px;
+        grid-template-columns: 1fr;
+        padding: 14px 12px 24px;
+        gap: 14px;
+      }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--gold);
+      color: #161b2e;
+      font-weight: 900;
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+      font-weight: 800;
+      line-height: 1.28;
+      word-break: keep-all;
+    }
+
+    .lang-select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    button,
+    a.btn-link {
+      font-family: inherit;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease;
+    }
+
+    button:active,
+    a.btn-link:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #151929;
+      font-weight: 800;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 0.96rem;
+    }
+
+    .btn-indigo {
+      background: var(--indigo);
+      color: #fff;
+      font-weight: 800;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 0.96rem;
+    }
+
+    .btn-dark {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 0.94rem;
+    }
+
+    .btn-danger-soft {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 0.94rem;
+    }
+
+    .btn-yt {
+      background: var(--yt);
+      color: #fff;
+      font-weight: 800;
+      border-radius: 14px;
+      padding: 13px 12px;
+      font-size: 0.94rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .village-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .tile {
+      background: var(--card-2);
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+      gap: 10px;
+      text-align: left;
+      color: var(--text);
+    }
+
+    .tile.active {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 1px rgba(245, 185, 53, 0.35);
+    }
+
+    .tile-icon {
+      font-size: 1.45rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .tile-name {
+      font-weight: 800;
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+
+    .tile-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .pay-row {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .pay-row select,
+    .pay-row input {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .btn-wide {
+      width: 100%;
+      margin-bottom: 12px;
+      padding: 14px;
+      font-size: 1.02rem;
+    }
+
+    .log-strip {
+      margin-top: 12px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px 18px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .accordion-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .accordion-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .accordion-content {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .accordion-content.open {
+      display: block;
+    }
+
+    .stat-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .stat-box {
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 10px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-val {
+      font-size: 1rem;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .stat-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .log-box {
+      margin-top: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .channel-box {
+      text-align: center;
+    }
+
+    .channel-box p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .asi-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(15, 21, 41, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      z-index: 40;
+    }
+
+    .asi-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 16px 12px;
+    }
+
+    @media (max-width: 860px) {
+      .asi-inner {
+        max-width: 560px;
+        padding: 10px 12px 12px;
+      }
+      .stat-val {
+        white-space: normal;
+      }
+    }
+
+    .asi-status {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--teal);
+      margin-bottom: 6px;
+    }
+
+    .asi-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .asi-form input {
+      flex: 1;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <!-- 좌측 컬럼: 헤더 + 스마트 빌리지 + 채굴 아코디언 -->
+    <div class="col">
+      <section class="panel">
+        <div class="brand-row">
+          <div class="brand-badge">HK</div>
+          <h1 class="brand-title">HK-WEB3 · 스마트 빌리지 &amp; 통합 금융</h1>
+        </div>
+        <select class="lang-select" aria-label="언어 선택">
+          <option value="ko" selected>한국어 (KO)</option>
+        </select>
+        <div class="btn-row-2">
+          <button id="topMineBtn" class="btn-gold" type="button">채굴 시작</button>
+          <button id="topMineToggleBtn" class="btn-dark" type="button">대기 상태</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div class="section-title">🏠 스마트 빌리지 (2×3)</div>
+          <span id="demoBadge" class="pill">데모 대기</span>
+        </div>
+
+        <div class="village-grid" id="villageGrid">
+          <button class="tile active" type="button" data-robot="순찰 로봇">
+            <span class="tile-icon">🤖</span>
+            <div>
+              <div class="tile-name">순찰 로봇</div>
+              <div class="tile-desc">야간 순찰 · 자율 방범</div>
+            </div>
+          </button>
+          <button class="tile" type="button" data-robot="상점 로봇">
+            <span class="tile-icon">🛒</span>
+            <div>
+              <div class="tile-name">상점 로봇</div>
+              <div class="tile-desc">공동 배송 · 생활 물류</div>
+            </div>
+          </button>
+          <button class="tile" type="button" data-robot="안전 로봇">
+            <span class="tile-icon">🛡️</span>
+            <div>
+              <div class="tile-name">안전 로봇</div>
+              <div class="tile-desc">가스·전력 실시간 점검</div>
+            </div>
+          </button>
+          <button class="tile" type="button" data-robot="시니어 허브">
+            <span class="tile-icon">🩷</span>
+            <div>
+              <div class="tile-name">시니어 허브</div>
+              <div class="tile-desc">돌봄 센터 · 건강 케어</div>
+            </div>
+          </button>
+          <button class="tile" type="button" data-robot="투명 장부">
+            <span class="tile-icon">📒</span>
+            <div>
+              <div class="tile-name">투명 장부</div>
+              <div class="tile-desc">예산 체인 · 실시간 기록</div>
+            </div>
+          </button>
+          <button class="tile" type="button" data-robot="주민 투표">
+            <span class="tile-icon">🗳️</span>
+            <div>
+              <div class="tile-name">주민 투표 (<span id="voteYes">142</span> / <span id="voteNo">9</span>)</div>
+              <div class="tile-desc">마을 주요 안건 의결</div>
+            </div>
+          </button>
+        </div>
+
+        <div id="blockLog" class="log-strip">
+          [블록 #0104] UBI 30% 배분 완료 · [블록 #0103] 순찰 노드 동기화
+        </div>
+      </section>
+
+      <section>
+        <button
+          id="miningAccordionBtn"
+          class="accordion-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="miningAccordionBody"
+        >
+          <span class="accordion-left">⛏️ 파이 채굴 (시뮬레이터)</span>
+          <span class="accordion-right">
+            <span id="miningStatusPill" class="pill">대기 중</span>
+            <span id="accordionIcon" class="pill">펼치기 ▼</span>
+          </span>
+        </button>
+
+        <div id="miningAccordionBody" class="accordion-content">
+          <div class="panel">
+            <div class="stat-grid-3">
+              <div class="stat-box">
+                <div class="stat-label">누적 채굴량</div>
+                <div class="stat-val" id="totalMined">128.4500 π</div>
+                <div class="stat-sub">실시간 적립</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">채굴 속도</div>
+                <div class="stat-val" id="mineRate">0.2500 π/h</div>
+                <div class="stat-sub">10-노드 기준</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">연속 가동</div>
+                <div class="stat-val" id="uptimeText">00:00:00</div>
+                <div class="stat-sub">자동 저장</div>
+              </div>
+            </div>
+
+            <div class="stat-grid-3">
+              <div class="stat-box">
+                <div class="stat-label">30% UBI 풀</div>
+                <div class="stat-val" id="poolUbi">38.5350 π</div>
+                <div class="stat-sub">주민 기본소득</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">30% HK 홀딩스</div>
+                <div class="stat-val" id="poolHoldings">38.5350 π</div>
+                <div class="stat-sub">지주 적립</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">40% 운영·R&amp;D</div>
+                <div class="stat-val" id="poolOps">51.3800 π</div>
+                <div class="stat-sub">로봇·유동성</div>
+              </div>
+            </div>
+
+            <div class="bars">
+              <div>
+                <div class="bar-head"><span>기본소득(UBI)</span><span>30%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:30%;background:#f59e0b;"></div></div>
+              </div>
+              <div>
+                <div class="bar-head"><span>HK 홀딩스</span><span>30%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:30%;background:#fbbf24;"></div></div>
+              </div>
+              <div>
+                <div class="bar-head"><span>운영·유동성</span><span>40%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:40%;background:#2dd4bf;"></div></div>
+              </div>
+            </div>
+
+            <div class="btn-row-3">
+              <button id="boostBtn" class="btn-gold" type="button">부스트 (+15%)</button>
+              <button id="mineToggleBtn" class="btn-dark" type="button">채굴 시작</button>
+              <button id="resetMineBtn" class="btn-danger-soft" type="button">초기화</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 우측 컬럼: 로봇 결제·투표 + 잠금/자산 + 공식 채널 -->
+    <div class="col">
+      <section class="panel">
+        <div class="section-head">
+          <div class="section-title">💳 로봇 결제 &amp; 주민 투표</div>
+          <span class="pill">실시간</span>
+        </div>
+
+        <div class="pay-row">
+          <select id="robotSelect" aria-label="결제 대상 로봇">
+            <option value="순찰 로봇">순찰 로봇 (2.00 π)</option>
+            <option value="상점 로봇">상점 로봇 (1.50 π)</option>
+            <option value="안전 로봇">안전 로봇 (1.80 π)</option>
+            <option value="시니어 허브">시니어 허브 (2.50 π)</option>
+          </select>
+          <input id="payAmount" type="number" step="0.5" min="0.5" value="5.0" aria-label="결제 금액" />
+        </div>
+
+        <button id="payRobotBtn" class="btn-gold btn-wide" type="button">로봇 결제 (π)</button>
+
+        <div class="btn-row-3">
+          <button id="autoDemoBtn" class="btn-gold" type="button">자동 데모</button>
+          <button id="voteYesBtn" class="btn-indigo" type="button">찬성 (<span id="voteYesBtnCount">142</span>)</button>
+          <button id="voteNoBtn" class="btn-dark" type="button">반대 (<span id="voteNoBtnCount">9</span>)</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div class="section-title">🔐 QR &amp; 패턴 잠금 / 자산</div>
+          <button id="lockToggleBtn" class="pill" type="button">잠금 해제</button>
+        </div>
+
+        <div class="btn-row-2" style="margin-bottom:12px;">
+          <button id="patternLockBtn" class="btn-gold" type="button">패턴 잠금</button>
+          <button id="qrWalletBtn" class="btn-indigo" type="button">지갑 QR</button>
+        </div>
+
+        <div class="stat-grid-3">
+          <div class="stat-box">
+            <div class="stat-label">신용 등급</div>
+            <div class="stat-val">AAA (940)</div>
+            <div class="stat-sub">최상위</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">연동 파이</div>
+            <div class="stat-val" id="linkedPi">1,250.00 π</div>
+            <div class="stat-sub">HKWB 은행</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">예금 우대</div>
+            <div class="stat-val">+2.0%p</div>
+            <div class="stat-sub">Web3 상향</div>
+          </div>
+        </div>
+
+        <div class="section-title" style="font-size:1rem;margin-top:14px;">📒 자산 및 활동 로그</div>
+        <div class="log-box">
+          <span id="activityLog">HK-WEB3 스마트 빌리지 준비 완료</span>
+          <button id="clearLogBtn" class="pill" type="button">초기화</button>
+        </div>
+      </section>
+
+      <section class="panel channel-box">
+        <p>HK-WEB3 · 한마을 공식 채널 바로가기 (추천코드: ljw2358)</p>
+        <div class="btn-row-2">
+          <a class="btn-link btn-yt" href="https://youtube.com" target="_blank" rel="noopener noreferrer">▶ 유튜브 채널</a>
+          <a class="btn-link btn-dark" href="https://tiktok.com" target="_blank" rel="noopener noreferrer">♪ 틱톡 채널</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <aside class="asi-dock" aria-label="ASI 삐니">
+    <div class="asi-inner">
+      <div class="asi-status">
+        <strong>🤖 ASI 삐니</strong>
+        <span id="asiMsg">대기 중 · 아코디언을 펼쳐 채굴을 제어하세요.</span>
+      </div>
+      <form id="asiForm" class="asi-form">
+        <input id="asiInput" type="text" placeholder="ASI 삐니에게 질문하거나 명령을 입력하세요..." autocomplete="off" />
+        <button class="btn-gold" type="submit" style="padding:10px 14px;">전송</button>
+      </form>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      let mining = false;
+      let totalMined = 128.45;
+      let ratePerHour = 0.25;
+      let seconds = 0;
+      let voteYes = 142;
+      let voteNo = 9;
+      let locked = false;
+
+      const accBtn = document.getElementById("miningAccordionBtn");
+      const accBody = document.getElementById("miningAccordionBody");
+      const accIcon = document.getElementById("accordionIcon");
+
+      accBtn.addEventListener("click", () => {
+        const open = accBody.classList.toggle("open");
+        accBtn.setAttribute("aria-expanded", String(open));
+        accIcon.textContent = open ? "접기 ▲" : "펼치기 ▼";
+      });
+
+      function fmtTime(s) {
+        const h = String(Math.floor(s / 3600)).padStart(2, "0");
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+        const sec = String(s % 60).padStart(2, "0");
+        return `${h}:${m}:${sec}`;
+      }
+
+      function renderMining() {
+        document.getElementById("totalMined").textContent = `${totalMined.toFixed(4)} π`;
+        document.getElementById("mineRate").textContent = `${ratePerHour.toFixed(4)} π/h`;
+        document.getElementById("uptimeText").textContent = fmtTime(seconds);
+        document.getElementById("poolUbi").textContent = `${(totalMined * 0.3).toFixed(4)} π`;
+        document.getElementById("poolHoldings").textContent = `${(totalMined * 0.3).toFixed(4)} π`;
+        document.getElementById("poolOps").textContent = `${(totalMined * 0.4).toFixed(4)} π`;
+
+        const pill = document.getElementById("miningStatusPill");
+        pill.textContent = mining ? "가동 중" : "대기 중";
+        pill.style.color = mining ? "#34d399" : "#9fb0d9";
+
+        document.getElementById("mineToggleBtn").textContent = mining ? "일시정지" : "채굴 시작";
+        document.getElementById("topMineToggleBtn").textContent = mining ? "가동 중" : "대기 상태";
+      }
+
+      function setLog(msg) {
+        document.getElementById("activityLog").textContent = msg;
+        document.getElementById("blockLog").textContent = `[블록 #0105] ${msg}`;
+      }
+
+      setInterval(() => {
+        if (!mining) return;
+        seconds += 1;
+        totalMined += ratePerHour / 3600;
+        renderMining();
+      }, 1000);
+
+      function toggleMining(forceState) {
+        mining = typeof forceState === "boolean" ? forceState : !mining;
+        setLog(mining ? "파이 채굴 시뮬레이터 가동 시작" : "파이 채굴 시뮬레이터 일시정지");
+        renderMining();
+      }
+
+      document.getElementById("topMineBtn").addEventListener("click", () => toggleMining(true));
+      document.getElementById("topMineToggleBtn").addEventListener("click", () => toggleMining());
+      document.getElementById("mineToggleBtn").addEventListener("click", () => toggleMining());
+
+      document.getElementById("boostBtn").addEventListener("click", () => {
+        ratePerHour *= 1.15;
+        setLog(`해시 부스트 적용 (${ratePerHour.toFixed(4)} π/h)`);
+        renderMining();
+      });
+
+      document.getElementById("resetMineBtn").addEventListener("click", () => {
+        mining = false;
+        totalMined = 128.45;
+        ratePerHour = 0.25;
+        seconds = 0;
+        setLog("채굴 시뮬레이터 초기화 완료");
+        renderMining();
+      });
+
+      document.querySelectorAll(".tile").forEach((tile) => {
+        tile.addEventListener("click", () => {
+          document.querySelectorAll(".tile").forEach((t) => t.classList.remove("active"));
+          tile.classList.add("active");
+          const name = tile.dataset.robot;
+          setLog(`${name} 모듈 선택됨`);
+        });
+      });
+
+      document.getElementById("payRobotBtn").addEventListener("click", () => {
+        const robot = document.getElementById("robotSelect").value;
+        const amt = Number(document.getElementById("payAmount").value || 0).toFixed(2);
+        setLog(`${robot} 결제 완료 (${amt} π)`);
+      });
+
+      document.getElementById("autoDemoBtn").addEventListener("click", () => {
+        document.getElementById("demoBadge").textContent = "데모 실행 중";
+        toggleMining(true);
+        setLog("자동 데모 시퀀스 실행 (순찰·UBI 배분)");
+      });
+
+      function renderVotes() {
+        document.getElementById("voteYes").textContent = voteYes;
+        document.getElementById("voteNo").textContent = voteNo;
+        document.getElementById("voteYesBtnCount").textContent = voteYes;
+        document.getElementById("voteNoBtnCount").textContent = voteNo;
+      }
+
+      document.getElementById("voteYesBtn").addEventListener("click", () => {
+        voteYes += 1;
+        renderVotes();
+        setLog(`주민 투표 찬성 반영 (${voteYes}/${voteNo})`);
+      });
+
+      document.getElementById("voteNoBtn").addEventListener("click", () => {
+        voteNo += 1;
+        renderVotes();
+        setLog(`주민 투표 반대 반영 (${voteYes}/${voteNo})`);
+      });
+
+      document.getElementById("lockToggleBtn").addEventListener("click", () => {
+        locked = !locked;
+        document.getElementById("lockToggleBtn").textContent = locked ? "잠김" : "잠금 해제";
+        setLog(locked ? "자산 보안 잠금 활성화" : "자산 보안 잠금 해제");
+      });
+
+      document.getElementById("patternLockBtn").addEventListener("click", () => {
+        locked = true;
+        document.getElementById("lockToggleBtn").textContent = "잠김";
+        setLog("패턴 잠금 설정 완료");
+      });
+
+      document.getElementById("qrWalletBtn").addEventListener("click", () => {
+        setLog("HKWB 지갑 QR 코드 준비 완료 (ljw2358)");
+      });
+
+      document.getElementById("clearLogBtn").addEventListener("click", () => {
+        document.getElementById("activityLog").textContent = "로그가 비워졌습니다.";
+      });
+
+      document.getElementById("asiForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("asiInput");
+        const q = input.value.trim();
+        if (!q) return;
+        document.getElementById("asiMsg").textContent =
+          `채굴 ${totalMined.toFixed(2)}π · 투표 ${voteYes}/${voteNo} · "${q}" 처리 완료`;
+        input.value = "";
+      });
+
+      renderMining();
+      renderVotes();
+    })();
+  </script>
+</body>
+</html>
 
