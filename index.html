@@ -15,7 +15,6 @@
       --gold: #f5b935;
       --indigo: #4f64d6;
       --teal: #34d399;
-      --danger: #f43f5e;
       --yt: #e11d48;
     }
 
@@ -30,7 +29,7 @@
       background: linear-gradient(180deg, #131b36 0%, var(--bg) 100%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 118px;
+      padding-bottom: 120px;
       line-height: 1.45;
     }
 
@@ -51,7 +50,6 @@
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     }
 
-    /* 상단 헤더 */
     .brand-row {
       display: flex;
       align-items: center;
@@ -107,7 +105,7 @@
       font-family: inherit;
       border: none;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      transition: transform 0.08s ease;
     }
 
     button:active {
@@ -179,7 +177,6 @@
       white-space: nowrap;
     }
 
-    /* 스마트 빌리지 2x3 */
     .village-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -261,7 +258,6 @@
       text-overflow: ellipsis;
     }
 
-    /* 아코디언: 파이 채굴 시뮬레이터 */
     .accordion-trigger {
       width: 100%;
       background: var(--card);
@@ -360,7 +356,6 @@
       border-radius: 999px;
     }
 
-    /* 자산 및 활동 로그 */
     .log-box {
       margin-top: 14px;
       background: var(--card-2);
@@ -394,7 +389,6 @@
       font-size: 0.95rem;
     }
 
-    /* 하단 ASI 삐니 */
     .asi-dock {
       position: fixed;
       left: 0;
@@ -439,7 +433,6 @@
 </head>
 <body>
   <main class="app">
-    <!-- 상단 헤더 -->
     <section class="panel">
       <div class="brand-row">
         <div class="brand-badge">HK</div>
@@ -454,7 +447,6 @@
       </div>
     </section>
 
-    <!-- 스마트 빌리지 (2x3) -->
     <section class="panel">
       <div class="section-head">
         <div class="section-title">🏠 스마트 빌리지 (2×3)</div>
@@ -529,7 +521,6 @@
       </div>
     </section>
 
-    <!-- 파이 채굴 (시뮬레이터) - 기본 접힘 아코디언 -->
     <section>
       <button
         id="miningAccordionBtn"
@@ -607,7 +598,6 @@
       </div>
     </section>
 
-    <!-- QR & 패턴 잠금 / 자산 -->
     <section class="panel">
       <div class="section-head">
         <div class="section-title">🔐 QR &amp; 패턴 잠금 / 자산</div>
@@ -644,7 +634,6 @@
       </div>
     </section>
 
-    <!-- 공식 채널 -->
     <section class="panel channel-box">
       <p>HK-WEB3 · 한마을 공식 채널 바로가기 (추천코드: ljw2358)</p>
       <div class="btn-row-2">
@@ -654,7 +643,6 @@
     </section>
   </main>
 
-  <!-- 하단 ASI 삐니 -->
   <aside class="asi-dock" aria-label="ASI 삐니">
     <div class="asi-inner">
       <div class="asi-status">
