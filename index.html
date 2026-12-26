@@ -58,7 +58,7 @@
       background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg) 72%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      transition: background 0.4s ease;
+      transition: background 0.45s ease;
     }
 
     .app {
@@ -94,6 +94,7 @@
       flex-direction: column;
       gap: 14px;
       min-width: 0;
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
     .top-brand {
@@ -155,6 +156,7 @@
       cursor: pointer;
       text-decoration: none;
       min-width: 0;
+      transition: background 0.25s ease, transform 0.12s ease;
     }
     button:active, a.btn:active { transform: scale(0.98); }
     .btn-gold { background: var(--gold); color: #111827; }
@@ -440,9 +442,9 @@
           <div class="row-2">
             <select id="langSelect" aria-label="언어 선택">
               <option value="ko" selected>한국어 (KO)</option>
-              <option value="en">English (EN)</option>
-              <option value="ja">日本語 (JA)</option>
-              <option value="zh">中文 (ZH)</option>
+              <option value="en">영어 (EN)</option>
+              <option value="ja">일본어 (JA)</option>
+              <option value="zh">중국어 (ZH)</option>
             </select>
             <select id="themeSelect" aria-label="테마 선택">
               <option value="navy" selected>테마: 네이비 골드</option>
@@ -525,7 +527,7 @@
           <button class="btn-gold" id="payRobotBtn" type="button">로봇 결제 (π)</button>
 
           <div class="row-3">
-            <button class="btn-gold" id="autoDemoBtn" type="button">자동 데모 (4단계)</button>
+            <button class="btn-gold" id="autoDemoBtn" type="button">자동 데모 (무한 순환)</button>
             <button class="btn-indigo" id="voteYesBtn" type="button">찬성 (142)</button>
             <button class="btn-dark" id="voteNoBtn" type="button">반대 (9)</button>
           </div>
@@ -693,50 +695,50 @@
 
   <script>
     (function () {
-      const KEY = "hk_web3_kasam_v2";
+      const KEY = "hk_web3_kasam_loop_v3";
       const TITLE_TEXT = "HK-WEB3 · 까삼한 마을";
       const THEMES = ["navy", "emerald", "royal", "sunrise"];
 
       const I18N = {
         ko: {
-          brand: "HK-WEB3 · 까삼한 마을",
           mineStart: "채굴 시작",
           mineStop: "채굴 중지",
           reward: "보상 적립",
           csv: "CSV 내보내기",
-          demoBtn: "자동 데모 (4단계)",
+          demoStart: "자동 데모 (무한 순환)",
+          demoStop: "자동 데모 정지",
           payBtn: "로봇 결제 (π)",
           channel: "HK-WEB3 · 까삼한 마을 공식 채널 바로가기 (추천코드: "
         },
         en: {
-          brand: "HK-WEB3 · Kasam Village",
-          mineStart: "Start Mining",
-          mineStop: "Stop Mining",
-          reward: "Claim Reward",
-          csv: "Export CSV",
-          demoBtn: "Auto Demo (4-Step)",
-          payBtn: "Pay Robot (π)",
-          channel: "HK-WEB3 · Kasam Village Official Channels (Referral: "
+          mineStart: "채굴 시작 (EN)",
+          mineStop: "채굴 중지 (EN)",
+          reward: "보상 적립 (EN)",
+          csv: "CSV 내보내기 (EN)",
+          demoStart: "자동 데모 순환 (EN)",
+          demoStop: "자동 데모 정지 (EN)",
+          payBtn: "로봇 결제 (EN)",
+          channel: "HK-WEB3 · 까삼한 마을 채널 (추천코드: "
         },
         ja: {
-          brand: "HK-WEB3 · カサム村",
-          mineStart: "採掘開始",
-          mineStop: "採掘停止",
-          reward: "報酬積立",
-          csv: "CSV出力",
-          demoBtn: "自動デモ (4段階)",
-          payBtn: "ロボット決済 (π)",
-          channel: "HK-WEB3 · カサム村 公式チャンネル (招待コード: "
+          mineStart: "채굴 시작 (JP)",
+          mineStop: "채굴 중지 (JP)",
+          reward: "보상 적립 (JP)",
+          csv: "CSV 내보내기 (JP)",
+          demoStart: "자동 데모 순환 (JP)",
+          demoStop: "자동 데모 정지 (JP)",
+          payBtn: "로봇 결제 (JP)",
+          channel: "HK-WEB3 · 까삼한 마을 채널 (추천코드: "
         },
         zh: {
-          brand: "HK-WEB3 · 嘎三村",
-          mineStart: "开始挖矿",
-          mineStop: "停止挖矿",
-          reward: "领取奖励",
-          csv: "导出 CSV",
-          demoBtn: "自动演示 (4步)",
-          payBtn: "机器人支付 (π)",
-          channel: "HK-WEB3 · 嘎三村 官方频道 (推荐码: "
+          mineStart: "채굴 시작 (CN)",
+          mineStop: "채굴 중지 (CN)",
+          reward: "보상 적립 (CN)",
+          csv: "CSV 내보내기 (CN)",
+          demoStart: "자동 데모 순환 (CN)",
+          demoStop: "자동 데모 정지 (CN)",
+          payBtn: "로봇 결제 (CN)",
+          channel: "HK-WEB3 · 까삼한 마을 채널 (추천코드: "
         }
       };
 
@@ -784,13 +786,58 @@
         return `${h}:${m}:${s}`;
       }
 
+      let demoInterval = null;
+      let demoStepIdx = 0;
+
+      const demoSteps = [
+        { theme: "navy", service: "순찰 로봇", addMined: 1.5, msg: "1/4 순환(5초): 순찰 로봇 점검 · 네이비 골드 테마" },
+        { theme: "emerald", service: "안전 로봇", addMined: 2.0, msg: "2/4 순환(5초): UBI 30% 분배 · 에메랄드 마을 테마" },
+        { theme: "royal", service: "투명 장부", addMined: 2.5, msg: "3/4 순환(5초): HK 홀딩스 30% 적립 · 로얄 퍼플 테마" },
+        { theme: "sunrise", service: "주민 투표", addMined: 3.0, yesAdd: 1, msg: "4/4 순환(5초): 운영·R&D 40% 정산 · 선라이즈 오렌지 테마" }
+      ];
+
+      function stopAutoDemo(silent = false) {
+        if (demoInterval) {
+          clearInterval(demoInterval);
+          demoInterval = null;
+        }
+        $("demoBadge").textContent = "데모 대기";
+        $("demoBadge").classList.remove("live");
+        applyLang();
+        if (!silent) toast("자동 데모 순환 정지");
+      }
+
+      function runDemoStep() {
+        const step = demoSteps[demoStepIdx % demoSteps.length];
+        state.theme = step.theme;
+        state.service = step.service;
+        state.block += 1;
+        state.mined += step.addMined;
+        if (step.yesAdd) state.yes += step.yesAdd;
+        const b = String(state.block).padStart(4, "0");
+        state.blockLog = `[블록 #${b}] ${step.msg}`;
+        state.activity = step.msg;
+        render();
+        toast(step.msg, 4200);
+        demoStepIdx = (demoStepIdx + 1) % demoSteps.length;
+      }
+
+      function startAutoDemo() {
+        stopAutoDemo(true);
+        $("demoBadge").textContent = "5초 순환 중";
+        $("demoBadge").classList.add("live");
+        applyLang();
+        runDemoStep();
+        demoInterval = setInterval(runDemoStep, 5000);
+      }
+
       function applyLang() {
         const t = I18N[state.lang] || I18N.ko;
         $("brandTitle").textContent = TITLE_TEXT;
         document.title = TITLE_TEXT;
         $("rewardBtn").textContent = t.reward;
         $("csvBtn").textContent = t.csv;
-        $("autoDemoBtn").textContent = t.demoBtn;
+        $("autoDemoBtn").textContent = demoInterval ? t.demoStop : t.demoStart;
         $("payRobotBtn").textContent = t.payBtn;
         $("topMineBtn").textContent = state.mining ? t.mineStop : t.mineStart;
         $("mineToggleBtn").textContent = state.mining ? t.mineStop : t.mineStart;
@@ -890,49 +937,16 @@
         const b = String(state.block).padStart(4, "0");
         state.blockLog = `[블록 #${b}] ${svc} ${amt.toFixed(1)} π 결제 · UBI 30% 배분 완료`;
         state.activity = `${svc} ${amt.toFixed(1)} π 결제 완료`;
-        $("demoBadge").textContent = "시연 활성";
-        $("demoBadge").classList.add("live");
         render();
         toast(`${svc} 결제 완료`);
       });
 
-      // 자동 데모: 4단계 × 5초 간격 + 자동 테마 전환
-      let demoTimers = [];
-      function clearDemoTimers() {
-        demoTimers.forEach((id) => clearTimeout(id));
-        demoTimers = [];
-      }
-
-      const demoSteps = [
-        { theme: "navy", service: "순찰 로봇", addMined: 1.5, msg: "1/4 단계(5초): 순찰 로봇 점검 및 네이비 테마 적용" },
-        { theme: "emerald", service: "안전 로봇", addMined: 2.0, msg: "2/4 단계(5초): UBI 30% 분배 및 에메랄드 테마 적용" },
-        { theme: "royal", service: "투명 장부", addMined: 2.5, msg: "3/4 단계(5초): HK 홀딩스 30% 적립 및 로얄 테마 적용" },
-        { theme: "sunrise", service: "주민 투표", addMined: 3.0, yesAdd: 2, msg: "4/4 단계(5초): 운영·R&D 40% 정산 및 선라이즈 테마 완료" }
-      ];
-
       $("autoDemoBtn").addEventListener("click", () => {
-        clearDemoTimers();
-        $("demoBadge").textContent = "데모 진행중";
-        $("demoBadge").classList.add("live");
-
-        demoSteps.forEach((step, idx) => {
-          const timerId = setTimeout(() => {
-            state.theme = step.theme;
-            state.service = step.service;
-            state.block += 1;
-            state.mined += step.addMined;
-            if (step.yesAdd) state.yes += step.yesAdd;
-            const b = String(state.block).padStart(4, "0");
-            state.blockLog = `[블록 #${b}] ${step.msg}`;
-            state.activity = step.msg;
-            render();
-            toast(step.msg, 4500);
-            if (idx === demoSteps.length - 1) {
-              $("demoBadge").textContent = "데모 완료";
-            }
-          }, idx * 5000);
-          demoTimers.push(timerId);
-        });
+        if (demoInterval) {
+          stopAutoDemo(false);
+        } else {
+          startAutoDemo();
+        }
       });
 
       $("voteYesBtn").addEventListener("click", () => {
@@ -955,7 +969,7 @@
       });
 
       $("resetMineBtn").addEventListener("click", () => {
-        clearDemoTimers();
+        stopAutoDemo(true);
         state.mining = false;
         state.rate = 0.25;
         state.uptimeSec = 0;
