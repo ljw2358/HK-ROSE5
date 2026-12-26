@@ -65,7 +65,7 @@
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 20px 16px 64px;
+      padding: 20px 14px 64px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -89,12 +89,18 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       gap: 14px;
       min-width: 0;
-      transition: background 0.35s ease, border-color 0.35s ease;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.35s ease, transform 0.35s ease, background 0.35s ease, border-color 0.35s ease;
+    }
+    .card.in-view {
+      opacity: 1;
+      transform: translateY(0);
     }
 
     .top-brand {
@@ -104,8 +110,8 @@
       min-width: 0;
     }
     .brand-badge {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 14px;
       background: var(--gold);
       color: #111827;
@@ -130,8 +136,8 @@
       color: var(--text);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px 14px;
-      font-size: 15px;
+      padding: 12px 12px;
+      font-size: 14px;
       font-weight: 700;
       outline: none;
     }
@@ -144,8 +150,8 @@
       width: 100%;
       border: none;
       border-radius: 14px;
-      padding: 13px 12px;
-      font-size: 14px;
+      padding: 13px 10px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text);
       background: var(--card-2);
@@ -184,14 +190,14 @@
       gap: 8px;
     }
     .sec-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 900;
       display: flex;
       align-items: center;
       gap: 8px;
     }
     .pill {
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
@@ -202,40 +208,41 @@
     }
     .pill.live { color: #86efac; border-color: rgba(34, 197, 94, 0.55); }
 
+    /* 스마트 빌리지: PC/모바일 모두 2×3 유지 */
     .village-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      gap: 10px;
     }
     .v-tile {
       background: var(--card-2);
       border: 1.5px solid var(--line);
       border-radius: 16px;
-      padding: 16px 14px;
+      padding: 13px 11px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-align: left;
-      min-height: 102px;
+      min-height: 92px;
     }
     .v-tile.active {
       border-color: var(--gold);
       box-shadow: 0 0 0 1px var(--gold) inset;
     }
     .v-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
       background: #0c1326;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 24px;
+      font-size: 20px;
       flex-shrink: 0;
     }
-    .v-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .v-name { font-size: 16px; font-weight: 900; line-height: 1.25; }
-    .v-desc { font-size: 13px; color: var(--muted); line-height: 1.3; }
+    .v-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .v-name { font-size: 14px; font-weight: 900; line-height: 1.2; }
+    .v-desc { font-size: 11px; color: var(--muted); line-height: 1.25; }
 
     .log-strip {
       background: #0c1326;
@@ -263,25 +270,32 @@
     }
     details.accordion summary::-webkit-details-marker { display: none; }
 
-    .stat-grid {
+    /* 파이 채굴 통계: 2×3 (3열 × 2행, 모바일도 3열 축소 유지) */
+    .stat-grid-2x3 {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
+      gap: 8px;
+    }
+    /* QR 밑 자산 한 줄(2열) */
+    .asset-row-1x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
     .stat-box {
       background: var(--card-2);
       border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px 12px;
+      border-radius: 15px;
+      padding: 12px 10px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
       min-width: 0;
     }
-    .stat-k { font-size: 12px; color: var(--muted); line-height: 1.25; }
-    .stat-v { font-size: 17px; font-weight: 900; line-height: 1.2; word-break: break-word; }
-    .stat-u { font-size: 13px; font-weight: 800; color: var(--gold); }
-    .stat-s { font-size: 11px; color: var(--cyan); }
+    .stat-k { font-size: 11px; color: var(--muted); line-height: 1.2; }
+    .stat-v { font-size: 15px; font-weight: 900; line-height: 1.2; word-break: break-word; }
+    .stat-u { font-size: 12px; font-weight: 800; color: var(--gold); }
+    .stat-s { font-size: 10px; color: var(--cyan); }
 
     .bar-wrap { display: flex; flex-direction: column; gap: 8px; }
     .bar-label {
@@ -307,11 +321,11 @@
       background: #0c1326;
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 14px;
+      padding: 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       font-size: 13px;
     }
     .mini-reset {
@@ -324,7 +338,7 @@
 
     .channel-note {
       text-align: center;
-      font-size: 14px;
+      font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
     }
@@ -346,7 +360,7 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: 22px;
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -425,7 +439,8 @@
       .desktop-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 600px) {
-      .village-grid, .stat-grid, .row-3, .row-2, .pay-row { grid-template-columns: 1fr; }
+      .row-3, .row-2, .pay-row { grid-template-columns: 1fr; }
+      .stat-v { font-size: 13px; }
     }
   </style>
 </head>
@@ -433,7 +448,7 @@
   <div class="app">
     <div class="desktop-grid">
       <div class="col-stack">
-        <section class="card">
+        <section class="card" data-observe>
           <div class="top-brand">
             <div class="brand-badge">HK</div>
             <div class="brand-title" id="brandTitle">HK-WEB3 · 까삼한 마을</div>
@@ -461,7 +476,7 @@
           </div>
         </section>
 
-        <section class="card">
+        <section class="card" data-observe>
           <div class="sec-head">
             <div class="sec-title">🏠 스마트 빌리지 (2×3)</div>
             <span class="pill" id="demoBadge">데모 대기</span>
@@ -527,7 +542,7 @@
           <button class="btn-gold" id="payRobotBtn" type="button">로봇 결제 (π)</button>
 
           <div class="row-3">
-            <button class="btn-gold" id="autoDemoBtn" type="button">자동 데모 (무한 순환)</button>
+            <button class="btn-gold" id="autoDemoBtn" type="button">자동 데모 (5초 순환)</button>
             <button class="btn-indigo" id="voteYesBtn" type="button">찬성 (142)</button>
             <button class="btn-dark" id="voteNoBtn" type="button">반대 (9)</button>
           </div>
@@ -537,16 +552,16 @@
       </div>
 
       <div class="col-stack">
-        <section class="card">
+        <section class="card" data-observe>
           <div class="sec-head">
             <div class="sec-title">⛏️ 파이 채굴 (시뮬레이터)</div>
             <span class="pill" id="mineStateBadge">대기 중</span>
           </div>
 
           <details class="accordion" open>
-            <summary>상세 통계 · 분배 차트 · 채굴 제어 접기/펼치기</summary>
+            <summary>아코디언: 2×3 통계 · 분배 차트 · 채굴 제어</summary>
             <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
-              <div class="stat-grid">
+              <div class="stat-grid-2x3">
                 <div class="stat-box">
                   <span class="stat-k">누적 채굴량</span>
                   <span class="stat-v" id="minedTotal">128.4500</span>
@@ -564,9 +579,6 @@
                   <span class="stat-v" id="uptimeVal">00:00:00</span>
                   <span class="stat-s">자동 저장</span>
                 </div>
-              </div>
-
-              <div class="stat-grid">
                 <div class="stat-box">
                   <span class="stat-k">30% UBI 풀</span>
                   <span class="stat-v" id="ubiPool">38.5350</span>
@@ -607,7 +619,7 @@
           </details>
         </section>
 
-        <section class="card">
+        <section class="card" data-observe>
           <div class="sec-head">
             <div class="sec-title">🔐 QR &amp; 패턴 잠금 / 자산</div>
             <span class="pill" id="lockBadge">잠금 해제</span>
@@ -618,17 +630,10 @@
             <button class="btn-indigo" id="openQrBtn" type="button">지갑 QR</button>
           </div>
 
-          <div class="stat-grid">
-            <div class="stat-box">
-              <span class="stat-k">신용 등급</span>
-              <span class="stat-v">AAA</span>
-              <span class="stat-v">(940)</span>
-              <span class="stat-s">최상위</span>
-            </div>
+          <div class="asset-row-1x2">
             <div class="stat-box">
               <span class="stat-k">연동 파이</span>
-              <span class="stat-v" id="linkedPi">1,250.00</span>
-              <span class="stat-u">π</span>
+              <span class="stat-v" id="linkedPi">1,250.00 π</span>
               <span class="stat-s">HKWB 은행</span>
             </div>
             <div class="stat-box">
@@ -645,7 +650,7 @@
           </div>
         </section>
 
-        <section class="card">
+        <section class="card" data-observe>
           <div class="channel-note">
             HK-WEB3 · 까삼한 마을 공식 채널 바로가기 (추천코드: <strong>ljw2358</strong>)
           </div>
@@ -695,7 +700,7 @@
 
   <script>
     (function () {
-      const KEY = "hk_web3_kasam_loop_v3";
+      const KEY = "hk_web3_kasam_final_v4";
       const TITLE_TEXT = "HK-WEB3 · 까삼한 마을";
       const THEMES = ["navy", "emerald", "royal", "sunrise"];
 
@@ -705,7 +710,7 @@
           mineStop: "채굴 중지",
           reward: "보상 적립",
           csv: "CSV 내보내기",
-          demoStart: "자동 데모 (무한 순환)",
+          demoStart: "자동 데모 (5초 순환)",
           demoStop: "자동 데모 정지",
           payBtn: "로봇 결제 (π)",
           channel: "HK-WEB3 · 까삼한 마을 공식 채널 바로가기 (추천코드: "
@@ -861,7 +866,7 @@
         $("ubiPool").textContent = (state.mined * 0.3).toFixed(4);
         $("holdPool").textContent = (state.mined * 0.3).toFixed(4);
         $("opsPool").textContent = (state.mined * 0.4).toFixed(4);
-        $("linkedPi").textContent = state.linkedPi.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        $("linkedPi").textContent = `${state.linkedPi.toLocaleString("ko-KR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} π`;
 
         $("mineStateBadge").textContent = state.mining ? "가동 중" : "대기 중";
         $("mineStateBadge").classList.toggle("live", state.mining);
@@ -1091,6 +1096,22 @@
         if (navigator.clipboard) navigator.clipboard.writeText("ljw2358").catch(() => {});
         toast("추천코드 ljw2358 복사됨");
       });
+
+      // Intersection Observer 노출 처리
+      const cards = document.querySelectorAll("[data-observe]");
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        cards.forEach((c) => io.observe(c));
+      } else {
+        cards.forEach((c) => c.classList.add("in-view"));
+      }
 
       setInterval(() => {
         if (!state.mining) return;
