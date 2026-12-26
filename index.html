@@ -7,6 +7,7 @@
   <style>
     :root {
       --bg: #070c1a;
+      --bg-glow: #172752;
       --card: #111933;
       --card-2: #182346;
       --line: rgba(148, 163, 184, 0.24);
@@ -20,6 +21,33 @@
       --radius: 20px;
     }
 
+    body[data-theme="emerald"] {
+      --bg: #061816;
+      --bg-glow: #0f3d36;
+      --card: #0d2724;
+      --card-2: #143a35;
+      --gold: #34d399;
+      --indigo: #0ea5e9;
+    }
+
+    body[data-theme="royal"] {
+      --bg: #12091f;
+      --bg-glow: #311759;
+      --card: #1f1336;
+      --card-2: #2b1a4a;
+      --gold: #fbbf24;
+      --indigo: #a855f7;
+    }
+
+    body[data-theme="sunrise"] {
+      --bg: #1b1109;
+      --bg-glow: #4d2911;
+      --card: #291a10;
+      --card-2: #3b2517;
+      --gold: #f97316;
+      --indigo: #eab308;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
@@ -27,32 +55,33 @@
       padding: 0;
       min-height: 100vh;
       overflow-x: hidden;
-      background: radial-gradient(circle at top, #172752 0%, var(--bg) 70%);
+      background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg) 72%);
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      transition: background 0.4s ease;
     }
 
     .app {
       width: 100%;
       max-width: 1280px;
       margin: 0 auto;
-      padding: 16px 14px 56px;
+      padding: 20px 16px 64px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
     .desktop-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 20px;
       align-items: start;
     }
 
     .col-stack {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       min-width: 0;
     }
 
@@ -60,10 +89,10 @@
       background: var(--card);
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 16px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       min-width: 0;
     }
 
@@ -87,7 +116,7 @@
       flex-shrink: 0;
     }
     .brand-title {
-      font-size: clamp(17px, 2vw, 22px);
+      font-size: clamp(18px, 2.2vw, 24px);
       font-weight: 900;
       line-height: 1.25;
       color: var(--text);
@@ -132,8 +161,19 @@
     .btn-indigo { background: var(--indigo); color: #fff; }
     .btn-dark { background: #141c35; border: 1px solid var(--line); }
     .btn-danger { background: #3b1924; color: #fecdd3; border: 1px solid rgba(251, 113, 133, 0.35); }
-    .btn-yt { background: #ff1e42; color: #fff; border: 1.5px solid #ff8fa3; box-shadow: 0 4px 16px rgba(255, 30, 66, 0.35); }
-    .btn-tt { background: #22f3ff; color: #07111f; border: 1.5px solid #b8fbff; font-weight: 900; box-shadow: 0 4px 16px rgba(34, 243, 255, 0.3); }
+    .btn-yt {
+      background: #ff1e42;
+      color: #ffffff;
+      border: 1.5px solid #ff99ac;
+      box-shadow: 0 4px 16px rgba(255, 30, 66, 0.38);
+    }
+    .btn-tt {
+      background: #22f3ff;
+      color: #07111f;
+      border: 1.5px solid #c6fcff;
+      font-weight: 900;
+      box-shadow: 0 4px 16px rgba(34, 243, 255, 0.35);
+    }
 
     .sec-head {
       display: flex;
@@ -142,7 +182,7 @@
       gap: 8px;
     }
     .sec-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 900;
       display: flex;
       align-items: center;
@@ -163,22 +203,22 @@
     .village-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
     .v-tile {
-      background: #141e3d;
+      background: var(--card-2);
       border: 1.5px solid var(--line);
       border-radius: 16px;
-      padding: 14px 12px;
+      padding: 16px 14px;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       text-align: left;
-      min-height: 104px;
+      min-height: 102px;
     }
     .v-tile.active {
       border-color: var(--gold);
-      background: #1c2a54;
+      box-shadow: 0 0 0 1px var(--gold) inset;
     }
     .v-icon {
       width: 44px;
@@ -188,12 +228,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
+      font-size: 24px;
       flex-shrink: 0;
     }
-    .v-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-    .v-name { font-size: 15px; font-weight: 900; line-height: 1.2; }
-    .v-desc { font-size: 12px; color: var(--muted); line-height: 1.3; }
+    .v-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .v-name { font-size: 16px; font-weight: 900; line-height: 1.25; }
+    .v-desc { font-size: 13px; color: var(--muted); line-height: 1.3; }
 
     .log-strip {
       background: #0c1326;
@@ -207,23 +247,37 @@
       text-overflow: ellipsis;
     }
 
+    details.accordion {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    details.accordion summary {
+      cursor: pointer;
+      list-style: none;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--cyan);
+      padding: 4px 0;
+    }
+    details.accordion summary::-webkit-details-marker { display: none; }
+
     .stat-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
+      gap: 12px;
     }
     .stat-box {
-      background: #141e3d;
+      background: var(--card-2);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 14px 10px;
+      padding: 14px 12px;
       display: flex;
       flex-direction: column;
       gap: 4px;
       min-width: 0;
     }
     .stat-k { font-size: 12px; color: var(--muted); line-height: 1.25; }
-    .stat-v { font-size: 16px; font-weight: 900; line-height: 1.2; word-break: break-word; }
+    .stat-v { font-size: 17px; font-weight: 900; line-height: 1.2; word-break: break-word; }
     .stat-u { font-size: 13px; font-weight: 800; color: var(--gold); }
     .stat-s { font-size: 11px; color: var(--cyan); }
 
@@ -251,11 +305,11 @@
       background: #0c1326;
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 12px 14px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       font-size: 13px;
     }
     .mini-reset {
@@ -268,15 +322,15 @@
 
     .channel-note {
       text-align: center;
-      font-size: 13px;
+      font-size: 14px;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.5;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(3, 6, 15, 0.78);
+      background: rgba(3, 6, 15, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
@@ -286,43 +340,71 @@
     .modal-backdrop.open { display: flex; }
     .modal-card {
       width: 100%;
-      max-width: 400px;
+      max-width: 420px;
       background: var(--card);
       border: 1px solid var(--line);
-      border-radius: 20px;
-      padding: 20px;
+      border-radius: 22px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
-    .pattern-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-    .p-dot {
-      aspect-ratio: 1;
-      border-radius: 14px;
+
+    .pattern-canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
       background: #0d1429;
       border: 1.5px solid var(--line);
-      font-size: 16px;
-      font-weight: 900;
+      border-radius: 18px;
+      user-select: none;
+      touch-action: none;
+      overflow: hidden;
     }
-    .p-dot.picked {
+    .pattern-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    .pattern-nodes {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: repeat(3, 1fr);
+      padding: 24px;
+    }
+    .p-node {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px solid var(--gold);
+      transition: transform 0.15s ease;
+      pointer-events: none;
+    }
+    .p-node.active .p-circle {
+      transform: scale(1.35);
       background: var(--gold);
-      color: #111827;
-      border-color: var(--gold);
+      box-shadow: 0 0 14px var(--gold);
     }
 
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 22px;
+      bottom: 24px;
       transform: translateX(-50%);
       background: #0d1429;
       border: 1px solid var(--gold);
       color: var(--text);
-      padding: 10px 18px;
+      padding: 12px 20px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 800;
@@ -331,15 +413,21 @@
       transition: opacity 0.2s;
       z-index: 300;
       white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; }
 
-    @media (max-width: 960px) {
+    @media (max-width: 1024px) {
       .desktop-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .village-grid, .stat-grid, .row-3, .row-2, .pay-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body>
+<body data-theme="navy">
   <div class="app">
     <div class="desktop-grid">
       <div class="col-stack">
@@ -349,12 +437,20 @@
             <div class="brand-title" id="brandTitle">HK-WEB3 · 까삼한 마을</div>
           </div>
 
-          <select id="langSelect" aria-label="언어 선택">
-            <option value="ko" selected>한국어 (KO)</option>
-            <option value="en">English (EN)</option>
-            <option value="ja">日本語 (JA)</option>
-            <option value="zh">中文 (ZH)</option>
-          </select>
+          <div class="row-2">
+            <select id="langSelect" aria-label="언어 선택">
+              <option value="ko" selected>한국어 (KO)</option>
+              <option value="en">English (EN)</option>
+              <option value="ja">日本語 (JA)</option>
+              <option value="zh">中文 (ZH)</option>
+            </select>
+            <select id="themeSelect" aria-label="테마 선택">
+              <option value="navy" selected>테마: 네이비 골드</option>
+              <option value="emerald">테마: 에메랄드 마을</option>
+              <option value="royal">테마: 로얄 퍼플</option>
+              <option value="sunrise">테마: 선라이즈 오렌지</option>
+            </select>
+          </div>
 
           <div class="row-3">
             <button class="btn-gold" id="topMineBtn" type="button">채굴 시작</button>
@@ -429,7 +525,7 @@
           <button class="btn-gold" id="payRobotBtn" type="button">로봇 결제 (π)</button>
 
           <div class="row-3">
-            <button class="btn-gold" id="autoDemoBtn" type="button">자동 데모</button>
+            <button class="btn-gold" id="autoDemoBtn" type="button">자동 데모 (4단계)</button>
             <button class="btn-indigo" id="voteYesBtn" type="button">찬성 (142)</button>
             <button class="btn-dark" id="voteNoBtn" type="button">반대 (9)</button>
           </div>
@@ -445,63 +541,68 @@
             <span class="pill" id="mineStateBadge">대기 중</span>
           </div>
 
-          <div class="stat-grid">
-            <div class="stat-box">
-              <span class="stat-k">누적 채굴량</span>
-              <span class="stat-v" id="minedTotal">128.4500</span>
-              <span class="stat-u">π</span>
-              <span class="stat-s">실시간 적립</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-k">채굴 속도</span>
-              <span class="stat-v" id="mineRate">0.2500</span>
-              <span class="stat-u">π/h</span>
-              <span class="stat-s">10-노드 기준</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-k">연속 가동</span>
-              <span class="stat-v" id="uptimeVal">00:00:00</span>
-              <span class="stat-s">자동 저장</span>
-            </div>
-          </div>
+          <details class="accordion" open>
+            <summary>상세 통계 · 분배 차트 · 채굴 제어 접기/펼치기</summary>
+            <div style="display:flex;flex-direction:column;gap:12px;margin-top:12px;">
+              <div class="stat-grid">
+                <div class="stat-box">
+                  <span class="stat-k">누적 채굴량</span>
+                  <span class="stat-v" id="minedTotal">128.4500</span>
+                  <span class="stat-u">π</span>
+                  <span class="stat-s">실시간 적립</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">채굴 속도</span>
+                  <span class="stat-v" id="mineRate">0.2500</span>
+                  <span class="stat-u">π/h</span>
+                  <span class="stat-s">10-노드 기준</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">연속 가동</span>
+                  <span class="stat-v" id="uptimeVal">00:00:00</span>
+                  <span class="stat-s">자동 저장</span>
+                </div>
+              </div>
 
-          <div class="stat-grid">
-            <div class="stat-box">
-              <span class="stat-k">30% UBI 풀</span>
-              <span class="stat-v" id="ubiPool">38.5350</span>
-              <span class="stat-u">π</span>
-              <span class="stat-s">주민 기본소득</span>
+              <div class="stat-grid">
+                <div class="stat-box">
+                  <span class="stat-k">30% UBI 풀</span>
+                  <span class="stat-v" id="ubiPool">38.5350</span>
+                  <span class="stat-u">π</span>
+                  <span class="stat-s">주민 기본소득</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">30% HK 홀딩스</span>
+                  <span class="stat-v" id="holdPool">38.5350</span>
+                  <span class="stat-u">π</span>
+                  <span class="stat-s">지주 적립</span>
+                </div>
+                <div class="stat-box">
+                  <span class="stat-k">40% 운영·R&amp;D</span>
+                  <span class="stat-v" id="opsPool">51.3800</span>
+                  <span class="stat-u">π</span>
+                  <span class="stat-s">로봇·유동성</span>
+                </div>
+              </div>
+
+              <div class="bar-wrap">
+                <div class="bar-label"><span>기본소득(UBI)</span><span>30%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#f5c451,#fb7185);"></div></div>
+
+                <div class="bar-label"><span>HK 홀딩스</span><span>30%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#38bdf8,#f5c451);"></div></div>
+
+                <div class="bar-label"><span>운영·유동성</span><span>40%</span></div>
+                <div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#22c55e,#38bdf8);"></div></div>
+              </div>
+
+              <div class="row-3">
+                <button class="btn-gold" id="boostBtn" type="button">부스트 (+15%)</button>
+                <button class="btn-dark" id="mineToggleBtn" type="button">채굴 시작</button>
+                <button class="btn-danger" id="resetMineBtn" type="button">초기화</button>
+              </div>
             </div>
-            <div class="stat-box">
-              <span class="stat-k">30% HK 홀딩스</span>
-              <span class="stat-v" id="holdPool">38.5350</span>
-              <span class="stat-u">π</span>
-              <span class="stat-s">지주 적립</span>
-            </div>
-            <div class="stat-box">
-              <span class="stat-k">40% 운영·R&amp;D</span>
-              <span class="stat-v" id="opsPool">51.3800</span>
-              <span class="stat-u">π</span>
-              <span class="stat-s">로봇·유동성</span>
-            </div>
-          </div>
-
-          <div class="bar-wrap">
-            <div class="bar-label"><span>기본소득(UBI)</span><span>30%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#f5c451,#fb7185);"></div></div>
-
-            <div class="bar-label"><span>HK 홀딩스</span><span>30%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:30%;background:linear-gradient(90deg,#38bdf8,#f5c451);"></div></div>
-
-            <div class="bar-label"><span>운영·유동성</span><span>40%</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:40%;background:linear-gradient(90deg,#22c55e,#38bdf8);"></div></div>
-          </div>
-
-          <div class="row-3">
-            <button class="btn-gold" id="boostBtn" type="button">부스트 (+15%)</button>
-            <button class="btn-dark" id="mineToggleBtn" type="button">채굴 시작</button>
-            <button class="btn-danger" id="resetMineBtn" type="button">초기화</button>
-          </div>
+          </details>
         </section>
 
         <section class="card">
@@ -535,7 +636,7 @@
             </div>
           </div>
 
-          <div class="sec-title" style="font-size:15px;">🧾 자산 및 활동 로그</div>
+          <div class="sec-title" style="font-size:16px;">🧾 자산 및 활동 로그</div>
           <div class="log-box-row">
             <span id="activityLog">HK-WEB3 · 까삼한 마을 준비 완료</span>
             <button class="mini-reset" id="clearActivityBtn" type="button">초기화</button>
@@ -555,20 +656,25 @@
     </div>
   </div>
 
+  <!-- 선 드래그 패턴 잠금 모달 -->
   <div class="modal-backdrop" id="patternModal">
     <div class="modal-card">
       <div class="sec-head">
-        <span class="sec-title">패턴 잠금 (3점 이상)</span>
+        <span class="sec-title">패턴 잠금 (선 드래그)</span>
         <button class="mini-reset" id="closePatternBtn" type="button">닫기</button>
       </div>
-      <div class="pattern-grid" id="patternGrid"></div>
+      <div class="pattern-canvas-wrap" id="canvasWrap">
+        <svg class="pattern-svg" id="patternSvg"></svg>
+        <div class="pattern-nodes" id="nodeContainer"></div>
+      </div>
       <div class="row-2">
-        <button class="btn-dark" id="clearPatternBtn" type="button">다시 그리기</button>
+        <button class="btn-dark" id="clearPatternBtn" type="button">초기화</button>
         <button class="btn-gold" id="savePatternBtn" type="button">잠금 적용</button>
       </div>
     </div>
   </div>
 
+  <!-- 지갑 QR 모달 -->
   <div class="modal-backdrop" id="qrModal">
     <div class="modal-card" style="text-align:center;">
       <div class="sec-head">
@@ -587,10 +693,56 @@
 
   <script>
     (function () {
-      const KEY = "hk_web3_kasam_full_v1";
+      const KEY = "hk_web3_kasam_v2";
       const TITLE_TEXT = "HK-WEB3 · 까삼한 마을";
+      const THEMES = ["navy", "emerald", "royal", "sunrise"];
+
+      const I18N = {
+        ko: {
+          brand: "HK-WEB3 · 까삼한 마을",
+          mineStart: "채굴 시작",
+          mineStop: "채굴 중지",
+          reward: "보상 적립",
+          csv: "CSV 내보내기",
+          demoBtn: "자동 데모 (4단계)",
+          payBtn: "로봇 결제 (π)",
+          channel: "HK-WEB3 · 까삼한 마을 공식 채널 바로가기 (추천코드: "
+        },
+        en: {
+          brand: "HK-WEB3 · Kasam Village",
+          mineStart: "Start Mining",
+          mineStop: "Stop Mining",
+          reward: "Claim Reward",
+          csv: "Export CSV",
+          demoBtn: "Auto Demo (4-Step)",
+          payBtn: "Pay Robot (π)",
+          channel: "HK-WEB3 · Kasam Village Official Channels (Referral: "
+        },
+        ja: {
+          brand: "HK-WEB3 · カサム村",
+          mineStart: "採掘開始",
+          mineStop: "採掘停止",
+          reward: "報酬積立",
+          csv: "CSV出力",
+          demoBtn: "自動デモ (4段階)",
+          payBtn: "ロボット決済 (π)",
+          channel: "HK-WEB3 · カサム村 公式チャンネル (招待コード: "
+        },
+        zh: {
+          brand: "HK-WEB3 · 嘎三村",
+          mineStart: "开始挖矿",
+          mineStop: "停止挖矿",
+          reward: "领取奖励",
+          csv: "导出 CSV",
+          demoBtn: "自动演示 (4步)",
+          payBtn: "机器人支付 (π)",
+          channel: "HK-WEB3 · 嘎三村 官方频道 (推荐码: "
+        }
+      };
+
       const state = {
         lang: "ko",
+        theme: "navy",
         service: "순찰 로봇",
         yes: 142,
         no: 9,
@@ -617,12 +769,12 @@
         try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {}
       }
 
-      function toast(msg) {
+      function toast(msg, ms = 2200) {
         const el = $("toast");
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(toast._t);
-        toast._t = setTimeout(() => el.classList.remove("show"), 1800);
+        toast._t = setTimeout(() => el.classList.remove("show"), ms);
       }
 
       function fmtTime(sec) {
@@ -632,10 +784,24 @@
         return `${h}:${m}:${s}`;
       }
 
-      function render() {
-        document.title = TITLE_TEXT;
+      function applyLang() {
+        const t = I18N[state.lang] || I18N.ko;
         $("brandTitle").textContent = TITLE_TEXT;
+        document.title = TITLE_TEXT;
+        $("rewardBtn").textContent = t.reward;
+        $("csvBtn").textContent = t.csv;
+        $("autoDemoBtn").textContent = t.demoBtn;
+        $("payRobotBtn").textContent = t.payBtn;
+        $("topMineBtn").textContent = state.mining ? t.mineStop : t.mineStart;
+        $("mineToggleBtn").textContent = state.mining ? t.mineStop : t.mineStart;
+        const note = document.querySelector(".channel-note");
+        if (note) note.innerHTML = `${t.channel}<strong>ljw2358</strong>)`;
+      }
+
+      function render() {
+        document.body.dataset.theme = THEMES.includes(state.theme) ? state.theme : "navy";
         $("langSelect").value = state.lang;
+        $("themeSelect").value = state.theme;
         $("voteTileTitle").textContent = `주민 투표 (${state.yes} / ${state.no})`;
         $("voteYesBtn").textContent = `찬성 (${state.yes})`;
         $("voteNoBtn").textContent = `반대 (${state.no})`;
@@ -652,8 +818,6 @@
 
         $("mineStateBadge").textContent = state.mining ? "가동 중" : "대기 중";
         $("mineStateBadge").classList.toggle("live", state.mining);
-        $("mineToggleBtn").textContent = state.mining ? "채굴 정지" : "채굴 시작";
-        $("topMineBtn").textContent = state.mining ? "채굴 중지" : "채굴 시작";
 
         $("lockBadge").textContent = state.locked ? "잠금 설정됨" : "잠금 해제";
         $("lockBadge").classList.toggle("live", state.locked);
@@ -661,6 +825,7 @@
         document.querySelectorAll("#villageGrid .v-tile").forEach((tile) => {
           tile.classList.toggle("active", tile.dataset.name === state.service);
         });
+        applyLang();
         save();
       }
 
@@ -673,8 +838,14 @@
 
       $("langSelect").addEventListener("change", (e) => {
         state.lang = e.target.value;
-        save();
-        toast(`언어: ${e.target.selectedOptions[0].textContent}`);
+        render();
+        toast(`언어 전환: ${e.target.selectedOptions[0].textContent}`);
+      });
+
+      $("themeSelect").addEventListener("change", (e) => {
+        state.theme = e.target.value;
+        render();
+        toast(`테마 전환: ${e.target.selectedOptions[0].textContent}`);
       });
 
       $("topMineBtn").addEventListener("click", toggleMining);
@@ -725,17 +896,43 @@
         toast(`${svc} 결제 완료`);
       });
 
+      // 자동 데모: 4단계 × 5초 간격 + 자동 테마 전환
+      let demoTimers = [];
+      function clearDemoTimers() {
+        demoTimers.forEach((id) => clearTimeout(id));
+        demoTimers = [];
+      }
+
+      const demoSteps = [
+        { theme: "navy", service: "순찰 로봇", addMined: 1.5, msg: "1/4 단계(5초): 순찰 로봇 점검 및 네이비 테마 적용" },
+        { theme: "emerald", service: "안전 로봇", addMined: 2.0, msg: "2/4 단계(5초): UBI 30% 분배 및 에메랄드 테마 적용" },
+        { theme: "royal", service: "투명 장부", addMined: 2.5, msg: "3/4 단계(5초): HK 홀딩스 30% 적립 및 로얄 테마 적용" },
+        { theme: "sunrise", service: "주민 투표", addMined: 3.0, yesAdd: 2, msg: "4/4 단계(5초): 운영·R&D 40% 정산 및 선라이즈 테마 완료" }
+      ];
+
       $("autoDemoBtn").addEventListener("click", () => {
-        state.block += 1;
-        state.mined += 5.0;
-        state.yes += 2;
-        const b = String(state.block).padStart(4, "0");
-        state.blockLog = `[블록 #${b}] 자동 데모 실행 · UBI/홀딩스 30% 정산`;
-        state.activity = "자동 데모 시나리오 실행 완료";
-        $("demoBadge").textContent = "데모 완료";
+        clearDemoTimers();
+        $("demoBadge").textContent = "데모 진행중";
         $("demoBadge").classList.add("live");
-        render();
-        toast("자동 데모 완료");
+
+        demoSteps.forEach((step, idx) => {
+          const timerId = setTimeout(() => {
+            state.theme = step.theme;
+            state.service = step.service;
+            state.block += 1;
+            state.mined += step.addMined;
+            if (step.yesAdd) state.yes += step.yesAdd;
+            const b = String(state.block).padStart(4, "0");
+            state.blockLog = `[블록 #${b}] ${step.msg}`;
+            state.activity = step.msg;
+            render();
+            toast(step.msg, 4500);
+            if (idx === demoSteps.length - 1) {
+              $("demoBadge").textContent = "데모 완료";
+            }
+          }, idx * 5000);
+          demoTimers.push(timerId);
+        });
       });
 
       $("voteYesBtn").addEventListener("click", () => {
@@ -758,6 +955,7 @@
       });
 
       $("resetMineBtn").addEventListener("click", () => {
+        clearDemoTimers();
         state.mining = false;
         state.rate = 0.25;
         state.uptimeSec = 0;
@@ -771,39 +969,106 @@
         render();
       });
 
-      let draftPattern = [];
-      const pGrid = $("patternGrid");
+      // 선 드래그 패턴 잠금
+      let isDrawing = false;
+      let drawnNodes = [];
+      const nodeCont = $("nodeContainer");
+      const patternSvg = $("patternSvg");
+      const nodeMap = new Map();
+
       for (let i = 1; i <= 9; i++) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "p-dot";
-        btn.textContent = String(i);
-        btn.addEventListener("click", () => {
-          if (!draftPattern.includes(i)) {
-            draftPattern.push(i);
-            btn.classList.add("picked");
-          }
+        const node = document.createElement("div");
+        node.className = "p-node";
+        node.dataset.index = String(i);
+        node.innerHTML = '<div class="p-circle"></div>';
+        nodeCont.appendChild(node);
+        nodeMap.set(i, node);
+      }
+
+      function updateSvgPath() {
+        if (drawnNodes.length === 0) {
+          patternSvg.innerHTML = "";
+          return;
+        }
+        const wrapRect = $("canvasWrap").getBoundingClientRect();
+        const points = drawnNodes.map((idx) => {
+          const el = nodeMap.get(idx);
+          const rect = el.getBoundingClientRect();
+          return `${rect.left - wrapRect.left + rect.width / 2},${rect.top - wrapRect.top + rect.height / 2}`;
         });
-        pGrid.appendChild(btn);
+        patternSvg.innerHTML = `<polyline points="${points.join(" ")}" fill="none" stroke="#f5c451" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />`;
       }
-      function resetDraftPattern() {
-        draftPattern = [];
-        pGrid.querySelectorAll(".p-dot").forEach((d) => d.classList.remove("picked"));
+
+      function addNodeToPattern(node) {
+        const idx = Number(node.dataset.index);
+        if (!drawnNodes.includes(idx)) {
+          drawnNodes.push(idx);
+          node.classList.add("active");
+          updateSvgPath();
+        }
       }
+
+      function startDraw(e) {
+        isDrawing = true;
+        drawnNodes = [];
+        nodeCont.querySelectorAll(".p-node").forEach((n) => n.classList.remove("active"));
+        updateSvgPath();
+        const target = e.target.closest(".p-node");
+        if (target) addNodeToPattern(target);
+      }
+
+      function onMove(e) {
+        if (!isDrawing) return;
+        const rect = $("canvasWrap").getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        if (clientX >= rect.left && clientX <= rect.right && clientY >= rect.top && clientY <= rect.bottom) {
+          const els = document.elementsFromPoint(clientX, clientY);
+          for (const el of els) {
+            const node = el.closest(".p-node");
+            if (node) addNodeToPattern(node);
+          }
+        }
+      }
+
+      function endDraw() {
+        if (!isDrawing) return;
+        isDrawing = false;
+        if (drawnNodes.length < 3) {
+          drawnNodes = [];
+          nodeCont.querySelectorAll(".p-node").forEach((n) => n.classList.remove("active"));
+          updateSvgPath();
+          toast("3개 이상 점을 선으로 연결하세요");
+        }
+      }
+
+      nodeCont.addEventListener("mousedown", startDraw);
+      nodeCont.addEventListener("touchstart", startDraw, { passive: true });
+      window.addEventListener("mousemove", onMove);
+      window.addEventListener("touchmove", onMove, { passive: true });
+      window.addEventListener("mouseup", endDraw);
+      window.addEventListener("touchend", endDraw);
+
       $("openPatternBtn").addEventListener("click", () => {
-        resetDraftPattern();
+        drawnNodes = [];
+        nodeCont.querySelectorAll(".p-node").forEach((n) => n.classList.remove("active"));
+        updateSvgPath();
         $("patternModal").classList.add("open");
       });
       $("closePatternBtn").addEventListener("click", () => $("patternModal").classList.remove("open"));
-      $("clearPatternBtn").addEventListener("click", resetDraftPattern);
+      $("clearPatternBtn").addEventListener("click", () => {
+        drawnNodes = [];
+        nodeCont.querySelectorAll(".p-node").forEach((n) => n.classList.remove("active"));
+        updateSvgPath();
+      });
       $("savePatternBtn").addEventListener("click", () => {
-        if (draftPattern.length < 3) return toast("3개 이상 선택하세요");
-        state.pattern = draftPattern.slice();
+        if (drawnNodes.length < 3) return toast("3개 이상 점을 연결하세요");
+        state.pattern = drawnNodes.slice();
         state.locked = true;
-        state.activity = "패턴 잠금 설정 완료";
+        state.activity = `패턴 잠금 적용 (${state.pattern.join("-")})`;
         $("patternModal").classList.remove("open");
         render();
-        toast("패턴 잠금 완료");
+        toast("패턴 잠금 적용됨");
       });
 
       $("openQrBtn").addEventListener("click", () => $("qrModal").classList.add("open"));
@@ -825,5 +1090,3 @@
   </script>
 </body>
 </html>
-
-
